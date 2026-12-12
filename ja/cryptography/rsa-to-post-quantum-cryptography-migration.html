@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ja-JP">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>RSAを使っている人のための耐量子暗号（PQC）移行ガイド</title>
+  <meta name="description" content="RSAから耐量子暗号(PQC)へ移る手順。鍵交換はハイブリッドをすぐ有効にし、署名・証明書は入れ替えに備える。">
+  <link rel="canonical" href="https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration">
+  <meta property="og:site_name" content="セキュリティ猫">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RSAを使っている人のための耐量子暗号（PQC）移行ガイド">
+  <meta property="og:url" content="https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://secu-cat.com/ja/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="RSAから耐量子暗号(PQC)へ移る手順。鍵交換はハイブリッドをすぐ有効にし、署名・証明書は入れ替えに備える。">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RSAを使っている人のための耐量子暗号（PQC）移行ガイド","description":"RSAから耐量子暗号(PQC)へ移る手順。鍵交換はハイブリッドをすぐ有効にし、署名・証明書は入れ替えに備える。","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"ja","url":"https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration","mainEntityOfPage":"https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration","image":"https://secu-cat.com/ja/index-og-image.webp","keywords":["耐量子暗号","暗号"],"author":{"@type":"Person","name":"セキュリティ猫","url":"https://secu-cat.com/ja/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/ja/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ%20UDGothic%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/ja/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="セキュリティ猫" href="https://secu-cat.com/ja/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/%EC%95%94%ED%98%B8/2026-12-06-rsa%EC%97%90%EC%84%9C-%EC%96%91%EC%9E%90%EB%82%B4%EC%84%B1%EC%95%94%ED%98%B8%EB%A1%9C-%EB%B0%94%EA%BE%B8%EB%8A%94-%EB%B2%95"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/%EC%95%94%ED%98%B8/2026-12-06-rsa%EC%97%90%EC%84%9C-%EC%96%91%EC%9E%90%EB%82%B4%EC%84%B1%EC%95%94%ED%98%B8%EB%A1%9C-%EB%B0%94%EA%BE%B8%EB%8A%94-%EB%B2%95" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore>한국어</a><span aria-hidden="true">·</span><a href="../../en/cryptography/rsa-to-post-quantum-cryptography-migration" hreflang="en" lang="en" data-lang="en" data-router-ignore>English</a><span aria-hidden="true">·</span><a href="../../ja/cryptography/rsa-to-post-quantum-cryptography-migration" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore aria-current="true">日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/ja/">セキュリティ猫</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="記事一覧" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/ja/search.json" data-empty="該当する記事はありません。">
+        <input type="search" placeholder="検索" aria-label="検索" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="ライト · ダーク" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="記事一覧">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/ja/posts">すべて見る</a>
+  <details class="folder">
+    <summary>AIエージェント</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update">Anthropic、アラインメントとAI R&amp;Dのリスク評価を引き上げ</a></li>
+      <li><a href="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory">「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法</a></li>
+    </ul>
+  </details>
+  <details class="folder" open>
+    <summary>暗号</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration" aria-current="page">RSAを使っている人のための耐量子暗号（PQC）移行ガイド</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>形式検証</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/formal-verification/why-learn-lean">Lean を学ぶ理由：法の抜け穴まで証明する時代</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>セキュリティ動向</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir">閉域網のAIはオープンモデルで、パランティアはその上に</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack">LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/security-news-november-december-2026">最近のセキュリティ動向（2026年11月〜12月初め）</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/ja/tags">タグ</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/ja/">ホーム</a> › <a href="https://secu-cat.com/ja/cryptography/">暗号</a></nav>
+<h1 class="article-title">RSAを使っている人のための耐量子暗号（PQC）移行ガイド</h1>
+<p class="content-meta"><time datetime="2026-12-06">2026-12-06</time>, 10分で読めます</p>
+<ul class="tags"><li><a href="https://secu-cat.com/ja/tags/耐量子暗号">#耐量子暗号</a></li><li><a href="https://secu-cat.com/ja/tags/暗号">#暗号</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">3行まとめ</div>
+<ul>
+<li><strong>鍵交換は今すぐハイブリッド（X25519 + ML-KEM）に切り替え、署名・証明書は棚卸しをして置き換えの準備をする。</strong></li>
+<li>RSAの鍵長を伸ばしても解決にはならない。</li>
+<li>長期間秘密にしておく必要があるデータが流れる場所から変えていく。</li>
+</ul>
+</div>
+<div class="callout" data-callout="warning">
+<div class="callout-title">注意</div>
+<ul>
+<li>2026年12月時点でまとめた。</li>
+<li>標準や政府のスケジュールはまだ変わり続けているので、実際に適用する前には末尾の原文リンクを確認すること。</li>
+<li>（未確認）と書いたものは、報道によって内容が食い違っているもの。</li>
+</ul>
+</div>
+<hr />
+<h2 id="1-なぜ今変える必要があるのか">1. なぜ今変える必要があるのか</h2>
+<ul>
+<li><strong id="1-なぜ今変える必要があるのか--rsaとeccは一緒に破られる">RSAとECCは一緒に破られる。</strong><br />
+量子コンピュータの<strong>ショアのアルゴリズム</strong>は、素因数分解（RSA）と離散対数（DH、ECDH、ECDSA、Ed25519）を高速に解く。<br />
+「RSAからECCに変えたから大丈夫」は通用しない。</li>
+<li><strong id="1-なぜ今変える必要があるのか--共通鍵と暗号学的ハッシュは比較的安全">共通鍵と暗号学的ハッシュは比較的安全。</strong><br />
+<strong>グローバーのアルゴリズム</strong>は安全性をおよそ半分にする程度なので、<strong>AES-256、SHA-384以上</strong>なら十分。</li>
+<li><strong id="1-なぜ今変える必要があるのか--今収集して後で解読するharvest-now-decrypt-later">「今収集して、後で解読する」（Harvest Now, Decrypt Later）</strong><br />
+攻撃者は今の暗号化通信を保存しておき、量子コンピュータができたときに解読する。<br />
+そのため、<strong>10年後も秘密であるべきデータ</strong>（医療・金融・国防・個人情報）は<strong>すでに危険</strong>にさらされている。</li>
+</ul>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="1-なぜ今変える必要があるのか--モスカmoscaの不等式--いつ始めるべきか">モスカ（Mosca）の不等式 — いつ始めるべきか</div>
+<p><strong>X</strong>（データを秘密にしておくべき期間）+ <strong>Y</strong>（移行にかかる期間）&gt; <strong>Z</strong>（量子コンピュータが暗号を破れるようになるまでの期間）<br />
+この式が成り立つなら、もう手遅れ。大規模なシステムの移行には普通、数年かかる。</p>
+</div>
+<h2 id="2-何を何に置き換えるか">2. 何を何に置き換えるか</h2>
+<table><thead><tr><th>今使っているもの</th><th>役割</th><th>置き換え先（米国NIST）</th><th>韓国（KpqC）</th></tr></thead><tbody>
+<tr><td data-label="今使っているもの">RSA鍵交換、RSA-OAEP暗号化、DH、ECDH、X25519</td><td data-label="役割">鍵交換・暗号化</td><td data-label="置き換え先（米国NIST）"><strong>ML-KEM</strong>（FIPS 203）</td><td data-label="韓国（KpqC）">SMAUG-T、NTRU+</td></tr>
+<tr><td data-label="今使っているもの">RSA署名、ECDSA、Ed25519</td><td data-label="役割">電子署名・証明書</td><td data-label="置き換え先（米国NIST）"><strong>ML-DSA</strong>（FIPS 204）、<strong>SLH-DSA</strong>（FIPS 205）</td><td data-label="韓国（KpqC）">HAETAE、AIMer</td></tr>
+<tr><td data-label="今使っているもの">RSA・ECDSAによるコード／ファームウェア署名</td><td data-label="役割">アップデートの署名</td><td data-label="置き換え先（米国NIST）">ML-DSA、または<strong>LMS・XMSS</strong>（ハッシュベース、SP 800-208）</td><td data-label="韓国（KpqC）">-</td></tr>
+<tr><td data-label="今使っているもの">AES-128</td><td data-label="役割">データ暗号化</td><td data-label="置き換え先（米国NIST）"><strong>AES-256</strong></td><td data-label="韓国（KpqC）">ARIA-256</td></tr>
+<tr><td data-label="今使っているもの">SHA-256</td><td data-label="役割">ハッシュ</td><td data-label="置き換え先（米国NIST）">ほとんどはそのまま、長期間使う用途は<strong>SHA-384</strong>以上</td><td data-label="韓国（KpqC）">-</td></tr>
+</tbody></table>
+<ul>
+<li><strong id="2-何を何に置き換えるか--ml-kem">ML-KEM</strong>は旧名Kyber、<strong>ML-DSA</strong>はDilithium、<strong>SLH-DSA</strong>はSPHINCS+。3つとも2024年8月に確定した米国標準。</li>
+<li><strong id="2-何を何に置き換えるか--fn-dsa">FN-DSA</strong>（Falcon、FIPS 206）は署名が小さいことで注目されているが、まだ確定前。（未確認：2026年末〜2027年に確定見込みとの報道）今新しく導入するならML-DSAを使う。</li>
+<li><strong id="2-何を何に置き換えるか--hqc">HQC</strong>は、万一ML-KEMが破られたときに備える予備の鍵交換方式として2025年3月に選ばれた。標準の確定は2027年の予定。</li>
+</ul>
+<h3 id="サイズが大きくなる">サイズが大きくなる</h3>
+<table><thead><tr><th>アルゴリズム</th><th style="text-align: right">公開鍵</th><th style="text-align: right">暗号文／署名</th></tr></thead><tbody>
+<tr><td data-label="アルゴリズム">X25519</td><td data-label="公開鍵" style="text-align: right">32 B</td><td data-label="暗号文／署名" style="text-align: right">32 B</td></tr>
+<tr><td data-label="アルゴリズム">RSA-2048</td><td data-label="公開鍵" style="text-align: right">256 B</td><td data-label="暗号文／署名" style="text-align: right">256 B</td></tr>
+<tr><td data-label="アルゴリズム"><strong>ML-KEM-768</strong></td><td data-label="公開鍵" style="text-align: right">1,184 B</td><td data-label="暗号文／署名" style="text-align: right">1,088 B（暗号文）</td></tr>
+<tr><td data-label="アルゴリズム"><strong>ML-DSA-65</strong></td><td data-label="公開鍵" style="text-align: right">1,952 B</td><td data-label="暗号文／署名" style="text-align: right">3,309 B（署名）</td></tr>
+<tr><td data-label="アルゴリズム">SLH-DSA-128s</td><td data-label="公開鍵" style="text-align: right">32 B</td><td data-label="暗号文／署名" style="text-align: right">7,856 B（署名）</td></tr>
+</tbody></table>
+<p>この差のせいで、<strong>DBのカラム長、パケットサイズ、証明書チェーンのサイズ、スマートカードやHSMの保存領域</strong>といった「サイズの前提」が崩れることがある。移行で実際に問題になるのは、ほとんどがこの部分。</p>
+<h2 id="3-スケジュール">3. スケジュール</h2>
+<table><thead><tr><th>誰が</th><th>内容</th></tr></thead><tbody>
+<tr><td data-label="誰が">米国NIST（IR 8547 最終版、2026年10月）</td><td data-label="内容">RSA・ECCなど量子に弱い公開鍵アルゴリズムは<strong>2030年以降は非推奨（deprecated）、2035年以降は使用禁止（disallowed）</strong>。草案と違い<strong>鍵長に関係なく</strong>適用される。RSA-4096も同じ</td></tr>
+<tr><td data-label="誰が">米国NSA（CNSA 2.0）</td><td data-label="内容">国家安全保障システムは2035年までに移行完了。ソフトウェア・ファームウェア署名やネットワーク機器は2030年前後からPQCのみを使うよう求める</td></tr>
+<tr><td data-label="誰が">韓国（国家情報院・科学技術情報通信部）</td><td data-label="内容">2023年のマスタープランは<strong>2035年までに国の暗号体系を移行</strong>することが目標</td></tr>
+<tr><td data-label="誰が">韓国 国家情報院（2026年9〜11月発表）</td><td data-label="内容">2027年から公共機関のサイバーセキュリティ実態評価にPQCを反映。<strong>鍵交換（KEM）は2028年1月に検証開始、2029年1月に搭載義務化</strong>。電子署名は2028年1月に検証対象を選定し、その2年後に義務化</td></tr>
+<tr><td data-label="誰が">韓国 国家情報院の検証対象7種</td><td data-label="内容">電子署名4種（ML-DSA、SLH-DSA、HAETAE、AIMer）、鍵交換3種（ML-KEM、SMAUG-T、NTRU+）</td></tr>
+<tr><td data-label="誰が">韓国（未確認）</td><td data-label="内容">国家の重要システムの移行目標を<strong>4年前倒しして2031年にした</strong>という報道があるが、年は協議中という報道もある</td></tr>
+</tbody></table>
+<ul>
+<li>2026年9月に改訂された暗号モジュール実装ガイドでは、既存のアルゴリズムにPQCを組み合わせる<strong>ハイブリッド方式</strong>が認められた。</li>
+<li>2026年11月、韓国の国家サイバー安全保障センターのウェブサイトで<strong>耐量子暗号移行ガイドブック</strong>が公開された。韓国の公共機関ならこの文書が基準になる。</li>
+</ul>
+<h2 id="4-段階ごとの移行方法">4. 段階ごとの移行方法</h2>
+<h3 id="ステップ0rsaをどこで使っているか探す暗号の棚卸し">ステップ0：RSAをどこで使っているか探す（暗号の棚卸し）</h3>
+<p>知らないものは置き換えられない。まずリストを作る。このリストは<strong>CBOM</strong>（Cryptography Bill of Materials、暗号部品表）とも呼ばれる。</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> 証明書がRSAかどうか確認</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> x509</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">in</span><span style="color: light-dark(#032F62, #9ECBFF);"> cert.pem</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">noout</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">text</span><span style="color: light-dark(#D73A49, #F97583);"> |</span><span style="color: light-dark(#6F42C1, #B392F0);"> grep</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Public Key Algorithm</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> 自分のSSH鍵の種類を確認（RSAなら &quot;(RSA)&quot; と表示される）</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">ssh-keygen</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">lf</span><span style="color: light-dark(#032F62, #9ECBFF);"> ~/.ssh/id_rsa.pub</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> サーバーがハイブリッド鍵交換に対応しているか確認（OpenSSL 3.5以上）</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">echo</span><span style="color: light-dark(#D73A49, #F97583);"> |</span><span style="color: light-dark(#6F42C1, #B392F0);"> openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> s_client</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">connect</span><span style="color: light-dark(#032F62, #9ECBFF);"> example.com:443</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">groups</span><span style="color: light-dark(#032F62, #9ECBFF);"> X25519MLKEM768</span><span style="color: light-dark(#D73A49, #F97583);"> 2</span><span style="color: light-dark(#D73A49, #F97583);">&gt;</span><span style="color: light-dark(#032F62, #9ECBFF);">/dev/null</span><span style="color: light-dark(#D73A49, #F97583);"> |</span><span style="color: light-dark(#6F42C1, #B392F0);"> grep</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Negotiated TLS1.3 group</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> → &quot;Negotiated TLS1.3 group: X25519MLKEM768&quot; なら対応</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> SSH接続で使われた鍵交換方式を確認</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">ssh</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">v</span><span style="color: light-dark(#032F62, #9ECBFF);"> user@server</span><span style="color: light-dark(#032F62, #9ECBFF);"> exit</span><span style="color: light-dark(#D73A49, #F97583);"> 2</span><span style="color: light-dark(#D73A49, #F97583);">&gt;&amp;1</span><span style="color: light-dark(#D73A49, #F97583);"> |</span><span style="color: light-dark(#6F42C1, #B392F0);"> grep</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">kex: algorithm</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> → mlkem768x25519-sha256 または sntrup761x25519-sha512 なら耐量子</span></span></code></pre>
+<p>コードでは <code>RSA</code>、<code>RSA_OAEP</code>、<code>PKCS1</code>、<code>ECDSA</code>、<code>ECDH</code>、<code>secp256r1</code>、<code>prime256v1</code> といった単語を検索する。ライブラリ、HSM、VPN機器、IoT機器、バックアップの暗号化、DBの暗号化、決済モジュールまで漏れなく書き出す。</p>
+<p><strong>優先順位</strong></p>
+<ol>
+<li>長期間秘密であるべきデータが<strong>インターネットを流れる場所</strong>（今まさに収集されているかもしれない）</li>
+<li>置き換えに時間がかかるもの（IoT、ファームウェア、ハードウェア機器、ルート証明書）</li>
+<li>それ以外</li>
+</ol>
+<h3 id="ステップ1まず鍵交換をハイブリッドにする今すぐできる">ステップ1：まず鍵交換をハイブリッドにする（今すぐできる）</h3>
+<p>「今収集して、後で解読する」を防ぐのは<strong>鍵交換</strong>だ。幸い、ほとんどのソフトウェアがすでに対応している。</p>
+<p><strong>ハイブリッド</strong>とは、従来の方式（X25519）とPQC（ML-KEM）を<strong>両方</strong>使って鍵を作ること。どちらか一方さえ安全なら通信は安全。PQCの実装にはまだ見つかっていないバグがあるかもしれないので、当面はPQC単独よりハイブリッドが推奨されている。</p>
+<table><thead><tr><th>どこで</th><th>方法</th></tr></thead><tbody>
+<tr><td data-label="どこで">ウェブブラウザ</td><td data-label="方法">Chrome、Firefox、Safariなど主要ブラウザはすでにX25519MLKEM768をデフォルトで使っている</td></tr>
+<tr><td data-label="どこで">ウェブサーバー（TLS 1.3）</td><td data-label="方法">OpenSSL <strong>3.5以上</strong>とリンクされたサーバーはデフォルトでX25519MLKEM768を使う</td></tr>
+<tr><td data-label="どこで">SSH</td><td data-label="方法">OpenSSH <strong>10.0以上</strong>はmlkem768x25519-sha256がデフォルト。9.0以上はsntrup761x25519（これも耐量子）</td></tr>
+<tr><td data-label="どこで">VPN（IPsec）</td><td data-label="方法">IKEv2の複数鍵交換（RFC 9370）に対応した製品。例：strongSwan 6.0以上</td></tr>
+</tbody></table>
+<p><strong>nginx</strong>（OpenSSL 3.5以上でビルドされている場合）</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="nginx"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">ssl_</span><span style="color: light-dark(#D73A49, #F97583);">protocols</span><span> TLSv1.2 TLSv1.3</span><span>;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">ssl_</span><span style="color: light-dark(#D73A49, #F97583);">ecdh_curve</span><span> X25519MLKEM768:X25519:prime256v1</span><span>;</span></span></code></pre>
+<p><strong>Apache</strong></p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="apache"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">SSLOpenSSLConfCmd</span><span> Groups X25519MLKEM768:X25519:prime256v1</span></span></code></pre>
+<p><strong>OpenSSH</strong>（<code>/etc/ssh/sshd_config</code>、9.9以上）</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="plain"><span class="giallo-l"><span>KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256</span></span></code></pre><div class="callout" data-callout="warning">
+<div class="callout-title" id="4-段階ごとの移行方法--気をつける点">気をつける点</div>
+<ul>
+<li><strong id="4-段階ごとの移行方法--tls-13である必要がある">TLS 1.3である必要がある。</strong><br />
+TLS 1.2以下はPQC鍵交換に対応していない。</li>
+<li>鍵交換のメッセージが大きくなり、最初のパケット（ClientHello）が1,000バイトを超える。古い<strong>ファイアウォール・IPS・ロードバランサー</strong>がこれを正しく扱えず、接続が切れる例がある。適用後は接続失敗率を必ず確認する。</li>
+<li>Ubuntu 24.04のように古いOpenSSL・OpenSSHが標準のOSはアップグレードが必要。</li>
+</ul>
+</div>
+<h3 id="ステップ2rsaで直接暗号化していたコードを置き換える">ステップ2：RSAで直接暗号化していたコードを置き換える</h3>
+<p>ML-KEMは、RSA-OAEPのように「公開鍵でデータを直接暗号化」はしない。<strong>KEM</strong>（鍵カプセル化）は、<strong>秘密の鍵（共有秘密）を1つ作って相手に安全に届けるところ</strong>までしかしない。実際のデータは、その鍵を使って<strong>AES-GCM</strong>などの共通鍵暗号で暗号化する。</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="plain"><span class="giallo-l"><span>[以前]  データ ──RSA-OAEP(相手の公開鍵)──▶ 暗号文</span></span>
+<span class="giallo-l"><span>[今]    ML-KEM(相手の公開鍵) → 32バイトの共有秘密 + カプセル(暗号文)</span></span>
+<span class="giallo-l"><span>        共有秘密 ──KDF──▶ AES-256-GCMの鍵 ──▶ データを暗号化</span></span>
+<span class="giallo-l"><span>        送るもの：カプセル + AESで暗号化したデータ</span></span></code></pre>
+<p>OpenSSL 3.5で実際に試せる。</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> 受信者：鍵ペアを作る</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> genpkey</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">algorithm</span><span style="color: light-dark(#032F62, #9ECBFF);"> ML-KEM-768</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">out</span><span style="color: light-dark(#032F62, #9ECBFF);"> kem.key</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> pkey</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">in</span><span style="color: light-dark(#032F62, #9ECBFF);"> kem.key</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">pubout</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">out</span><span style="color: light-dark(#032F62, #9ECBFF);"> kem.pub</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> 送信者：公開鍵から共有秘密を作り、カプセル（ct.bin）を送る</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> pkeyutl</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">encap</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">pubin</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">inkey</span><span style="color: light-dark(#032F62, #9ECBFF);"> kem.pub</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">out</span><span style="color: light-dark(#032F62, #9ECBFF);"> ct.bin</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">secret</span><span style="color: light-dark(#032F62, #9ECBFF);"> ss_sender.bin</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> 受信者：カプセルを開けて同じ共有秘密を得る</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> pkeyutl</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">decap</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">inkey</span><span style="color: light-dark(#032F62, #9ECBFF);"> kem.key</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">in</span><span style="color: light-dark(#032F62, #9ECBFF);"> ct.bin</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">secret</span><span style="color: light-dark(#032F62, #9ECBFF);"> ss_receiver.bin</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">cmp</span><span style="color: light-dark(#032F62, #9ECBFF);"> ss_sender.bin</span><span style="color: light-dark(#032F62, #9ECBFF);"> ss_receiver.bin</span><span> &amp;&amp;</span><span style="color: light-dark(#005CC5, #79B8FF);"> echo</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">同じ32バイトの秘密を共有できた</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span></code></pre>
+<ul>
+<li>この構造を標準としてまとめたのが<strong>HPKE</strong>（RFC 9180）。自分で組み立てるより、HPKEや検証済みのライブラリを使うほうが安全。</li>
+<li><strong id="4-段階ごとの移行方法--すでにrsaで暗号化して保存したデータ">すでにRSAで暗号化して保存したデータ</strong>は、後で解読される可能性がある。長期保管が必要なものは、新しい方式で<strong>再暗号化</strong>する計画も立てる。</li>
+</ul>
+<p><strong>言語ごとの対応（例）</strong></p>
+<ul>
+<li>Go 1.24以上：標準ライブラリの <code>crypto/mlkem</code>、TLSのハイブリッドもデフォルトで有効</li>
+<li>Java 24以上：ML-KEM（JEP 496）、ML-DSA（JEP 497）</li>
+<li>C/C++：OpenSSL 3.5以上、BoringSSL、AWS-LC、liboqs</li>
+</ul>
+<h3 id="ステップ3署名と証明書を準備する">ステップ3：署名と証明書を準備する</h3>
+<p>署名は鍵交換ほど急がない。<strong>「今収集して、後で解読する」が通用しないからだ。</strong> 偽造するには、署名するその瞬間に量子コンピュータが必要になる。だから順番は鍵交換が先、署名が後。ただし<strong>長く使うもの</strong>は例外。</p>
+<ul>
+<li><strong id="4-段階ごとの移行方法--公開ウェブ証明書">公開ウェブ証明書</strong>（HTTPS）：ブラウザや公的な認証局はまだML-DSA証明書を一般的には使っていない。今はRSA・ECDSAを維持しつつ、<strong>有効期間を短く</strong>し、<strong>ACME（Let's Encryptなど）で更新を自動化</strong>しておく。後でアルゴリズムだけ差し替えられるようにしておくのがポイント。</li>
+<li><strong id="4-段階ごとの移行方法--社内pki社内証明書">社内PKI・社内証明書</strong><br />
+ML-DSAで試験運用を始められる。<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> genpkey</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">algorithm</span><span style="color: light-dark(#032F62, #9ECBFF);"> ML-DSA-65</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">out</span><span style="color: light-dark(#032F62, #9ECBFF);"> sign.key</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> req</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">new</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">x509</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">key</span><span style="color: light-dark(#032F62, #9ECBFF);"> sign.key</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">out</span><span style="color: light-dark(#032F62, #9ECBFF);"> cert.pem</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">days</span><span style="color: light-dark(#005CC5, #79B8FF);"> 365</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">subj</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">/CN=pqc-test</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span></code></pre></li>
+<li><strong id="4-段階ごとの移行方法--ファームウェアソフトウェア署名ルート証明書">ファームウェア・ソフトウェア署名、ルート証明書</strong><br />
+数十年使うことが多いので<strong>最初に</strong>置き換えるべき。<br />
+LMS・XMSSまたはML-DSAを検討する。</li>
+<li><strong id="4-段階ごとの移行方法--sshのログイン鍵">SSHのログイン鍵</strong><br />
+OpenSSHにはまだ耐量子の署名鍵がない。<br />
+今はRSA鍵を<strong>Ed25519</strong>に変えておき（小さくて速い）、鍵交換が耐量子かどうかだけ確認する。</li>
+</ul>
+<h3 id="ステップ4また変えやすくしておく暗号アジリティ">ステップ4：また変えやすくしておく（暗号アジリティ）</h3>
+<p>今回の移行が最後とは限らない。新しいアルゴリズムにも弱点が見つかるかもしれない。<strong>暗号アジリティ</strong>（crypto agility）とは、コードを大きく書き換えずにアルゴリズムを変えられる構造のこと。</p>
+<ul>
+<li>アルゴリズム名や鍵長をコードに<strong>ハードコードせず、設定</strong>に出す。</li>
+<li>鍵・署名・暗号文の長さを<strong>固定サイズだと仮定しない</strong>（DBのカラム、プロトコルのフィールド、バッファ）。</li>
+<li>暗号機能は<strong>1つのモジュール（ライブラリ）にまとめ</strong>、そこだけ変えればよいようにする。</li>
+<li>HSM、スマートカード、セキュリティチップ、決済端末などの<strong>ハードウェアのPQC対応</strong>を、購入・更新計画に入れる。</li>
+</ul>
+<h3 id="ステップ5共通鍵とハッシュを点検する">ステップ5：共通鍵とハッシュを点検する</h3>
+<ul>
+<li>AES-128 → <strong>AES-256</strong>（韓国ではARIA-256）</li>
+<li>長期保存データのハッシュ・HMAC → <strong>SHA-384</strong>以上</li>
+</ul>
+<h2 id="5-チェックリスト">5. チェックリスト</h2>
+<ul>
+<li><input disabled="" type="checkbox"/>
+RSA・ECCを使っている場所のリスト（棚卸し）を作る</li>
+<li><input disabled="" type="checkbox"/>
+長期間秘密であるべきデータが流れる経路に印をつける</li>
+<li><input disabled="" type="checkbox"/>
+ウェブサーバーをTLS 1.3 + OpenSSL 3.5以上にアップグレード</li>
+<li><input disabled="" type="checkbox"/>
+TLS鍵交換でX25519MLKEM768を有効にし、接続失敗率を確認</li>
+<li><input disabled="" type="checkbox"/>
+SSHをOpenSSH 10以上にし、mlkem768x25519を確認</li>
+<li><input disabled="" type="checkbox"/>
+VPN機器のPQC（RFC 9370）対応を確認</li>
+<li><input disabled="" type="checkbox"/>
+RSAの直接暗号化コードをKEM + AES-GCM（またはHPKE）に置き換える計画</li>
+<li><input disabled="" type="checkbox"/>
+証明書更新の自動化（ACME）、有効期間の短縮</li>
+<li><input disabled="" type="checkbox"/>
+ファームウェア署名・ルートCAのPQC移行計画</li>
+<li><input disabled="" type="checkbox"/>
+AES-256、SHA-384以上に統一</li>
+<li><input disabled="" type="checkbox"/>
+アルゴリズムを設定で変えられる構造に整理</li>
+<li><input disabled="" type="checkbox"/>
+HSM・セキュリティハードウェアのPQC対応を確認</li>
+<li><input disabled="" type="checkbox"/>
+（韓国の公共機関）国家情報院の移行ガイドブック・検証スケジュールを確認</li>
+</ul>
+<h2 id="6-よくある誤解">6. よくある誤解</h2>
+<table><thead><tr><th>誤解</th><th>実際</th></tr></thead><tbody>
+<tr><td data-label="誤解">RSA-4096に鍵を伸ばせばいい</td><td data-label="実際">量子コンピュータの前では鍵長はあまり意味がない。NISTも<strong>鍵長に関係なく</strong>2035年以降は禁止</td></tr>
+<tr><td data-label="誤解">ECCに変えたから大丈夫</td><td data-label="実際">ECCもショアのアルゴリズムで破られる。むしろRSAより少ない量子ビットで破られる可能性がある</td></tr>
+<tr><td data-label="誤解">量子コンピュータはまだないから後でいい</td><td data-label="実際">今保存された通信が後で解読される（今収集して、後で解読する）</td></tr>
+<tr><td data-label="誤解">量子鍵配送（QKD）を使えばいい</td><td data-label="実際">専用の機器・回線が必要で、認証の問題も残る。米国・英国などの主要機関は一般用途にはPQCを推奨している</td></tr>
+<tr><td data-label="誤解">PQCに全部変えれば終わり</td><td data-label="実際">当面は<strong>ハイブリッド</strong>が推奨され、サイズ増加・機器の互換性・再暗号化まで面倒を見る必要がある</td></tr>
+<tr><td data-label="誤解">AESも全部変えないといけない</td><td data-label="実際">共通鍵は<strong>AES-256</strong>なら十分</td></tr>
+</tbody></table>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="6-よくある誤解--試験との関連--韓国の情報セキュリティ技師">試験との関連 — 韓国の情報セキュリティ技師</div>
+<ul>
+<li><strong id="6-よくある誤解--rsa">RSA</strong><br />
+大きな数の<strong>素因数分解</strong>が難しいことに基づく。<br />
+<strong>ECC/DH</strong>：<strong>離散対数</strong>問題に基づく → どちらもショアのアルゴリズムに弱い</li>
+<li><strong id="6-よくある誤解--ショアのアルゴリズム">ショアのアルゴリズム</strong> = 公開鍵暗号の崩壊、<strong>グローバーのアルゴリズム</strong> = 共通鍵・ハッシュの安全性が半分（AES-128 → 実質64ビット程度）</li>
+<li><strong id="6-よくある誤解--ハイブリッド暗号方式">ハイブリッド暗号方式</strong><br />
+公開鍵でセッション鍵を届け、データは共通鍵で暗号化 → KEM + AESの構造と同じ考え方</li>
+<li><strong id="6-よくある誤解--電子署名">電子署名</strong><br />
+認証・完全性・否認防止 ／ <strong>PKI</strong>：証明書・CA・CRL・OCSP</li>
+<li><strong id="6-よくある誤解--格子latticeベース暗号">格子（Lattice）ベース暗号</strong><br />
+ML-KEM、ML-DSA、HAETAE、SMAUG-T、NTRU+ ／ <strong>ハッシュベース</strong>：SLH-DSA、LMS、XMSS ／ <strong>符号ベース</strong>：HQC</li>
+</ul>
+</div>
+<h2 id="参考資料">参考資料</h2>
+<ul>
+<li>NIST標準：<a rel="external" href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203（ML-KEM）</a>、<a rel="external" href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204（ML-DSA）</a>、<a rel="external" href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205（SLH-DSA）</a></li>
+<li>NIST IR 8547 最終版のまとめ：<a rel="external" href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/">Cloud Security Alliance</a>、<a rel="external" href="https://quantumcomputingreport.com/nist-releases-final-ir-8547-establishing-definitive-post-quantum-cryptography-transition-timeline-and-deprecation-schedules/">Quantum Computing Report</a></li>
+<li>FN-DSA・HQCの状況：<a rel="external" href="https://neuraparse.com/blog/post-quantum-cryptography-standards-2026/">NIST PQC Standards Status in 2026</a>、<a rel="external" href="https://www.securityweek.com/nist-announces-hqc-as-fifth-standardized-post-quantum-algorithm/">SecurityWeek：HQC選定</a></li>
+<li>OpenSSH：<a rel="external" href="https://www.openssh.com/pq.html">OpenSSH Post-Quantum Cryptography</a></li>
+<li>OpenSSL：<a rel="external" href="https://openssl-library.org/news/openssl-3.5-notes">OpenSSL 3.5 Release Notes</a>、<a rel="external" href="https://postquantum.com/security-pqc/openssl-3-5-pqc-default/">OpenSSL 3.5のPQCデフォルト</a></li>
+<li>韓国のスケジュール（韓国語）：<a rel="external" href="https://zdnet.co.kr/view/?no=20260920204430">ZDNet Korea：公共の実態評価に反映</a>、<a rel="external" href="https://zdnet.co.kr/view/?no=20261116155444">ZDNet Korea：2031年目標</a>、<a rel="external" href="https://www.dataeconomy.co.kr/news/articleView.html?idxno=42902">韓国データ経済新聞：アルゴリズム7種のスケジュール</a></li>
+<li>KpqCアルゴリズム（韓国語）：<a rel="external" href="https://seed.kisa.or.kr/kisa/ngc/pqc.do">KISA 耐量子暗号</a>、<a rel="external" href="https://www.newsis.com/view/NISX20250120_0003039185">ニューシス：韓国型耐量子暗号4種</a></li>
+</ul>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="ja" data-privacy="https://secu-cat.com/ja/privacy">
+  <h2 class="comments-title">コメント</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"すべて見る","backlinks":"この記事へのリンク","c_confirm_delete":"このコメントを削除しますか？","c_delete":"削除","c_empty":"まだコメントはありません。","c_load_error":"コメントを読み込めませんでした。","c_login":"カカオでログインしてコメントする","c_login_failed":"ログインできませんでした。もう一度お試しください。","c_logout":"ログアウト","c_notice":"保存するのはカカオの会員番号、ニックネーム、コメントの内容だけです。コメントを削除すると一緒に削除されます。","c_placeholder":"コメントを書いてください（1000文字まで）。","c_send_error":"コメントを投稿できませんでした。","c_signed_in":"NAMEさんとしてログインしています。","c_slow":"少し時間をおいてから投稿してください。","c_submit":"投稿","c_title":"コメント","count":"N件","explorer":"記事一覧","home":"ホーム","no_results":"該当する記事はありません。","not_found":"ページが見つかりません。","privacy":"プライバシーポリシー","read_time":"N分で読めます","search":"検索","tag_desc":"「TAG」タグが付いた記事の一覧です。セキュリティ猫ブログのTAGに関する記事を新しい順に読めます。","tagline":"セキュリティの勉強とニュースのブログ","tags":"タグ","tags_desc":"セキュリティ猫ブログで使われているすべてのタグの一覧です。タグから記事を探せます。","theme":"ライト · ダーク","toc":"目次"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>この記事へのリンク</h3>
+  <ul><li><a href="https://secu-cat.com/ja/">セキュリティ猫</a></li></ul>
+</section>
+
+    <footer>© 2026 セキュリティ猫 · <a href="https://secu-cat.com/ja/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/ja/privacy">プライバシーポリシー</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="目次">
+  <h3>目次</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#1-なぜ今変える必要があるのか" data-for="1-なぜ今変える必要があるのか">1. なぜ今変える必要があるのか</a></li><li class="depth-3"><a href="#1-なぜ今変える必要があるのか--rsaとeccは一緒に破られる" data-for="1-なぜ今変える必要があるのか--rsaとeccは一緒に破られる">RSAとECCは一緒に破られる。</a></li><li class="depth-3"><a href="#1-なぜ今変える必要があるのか--共通鍵と暗号学的ハッシュは比較的安全" data-for="1-なぜ今変える必要があるのか--共通鍵と暗号学的ハッシュは比較的安全">共通鍵と暗号学的ハッシュは比較的安全。</a></li><li class="depth-3"><a href="#1-なぜ今変える必要があるのか--今収集して後で解読するharvest-now-decrypt-later" data-for="1-なぜ今変える必要があるのか--今収集して後で解読するharvest-now-decrypt-later">「今収集して、後で解読する」（Harvest Now, Decrypt Later）</a></li><li class="depth-3"><a href="#1-なぜ今変える必要があるのか--モスカmoscaの不等式--いつ始めるべきか" data-for="1-なぜ今変える必要があるのか--モスカmoscaの不等式--いつ始めるべきか">モスカ（Mosca）の不等式 — いつ始めるべきか</a></li><li class="depth-2"><a href="#2-何を何に置き換えるか" data-for="2-何を何に置き換えるか">2. 何を何に置き換えるか</a></li><li class="depth-3"><a href="#2-何を何に置き換えるか--ml-kem" data-for="2-何を何に置き換えるか--ml-kem">ML-KEM</a></li><li class="depth-3"><a href="#2-何を何に置き換えるか--fn-dsa" data-for="2-何を何に置き換えるか--fn-dsa">FN-DSA</a></li><li class="depth-3"><a href="#2-何を何に置き換えるか--hqc" data-for="2-何を何に置き換えるか--hqc">HQC</a></li><li class="depth-2"><a href="#3-スケジュール" data-for="3-スケジュール">3. スケジュール</a></li><li class="depth-2"><a href="#4-段階ごとの移行方法" data-for="4-段階ごとの移行方法">4. 段階ごとの移行方法</a></li><li class="depth-3"><a href="#4-段階ごとの移行方法--気をつける点" data-for="4-段階ごとの移行方法--気をつける点">気をつける点</a></li><li class="depth-3"><a href="#4-段階ごとの移行方法--tls-13である必要がある" data-for="4-段階ごとの移行方法--tls-13である必要がある">TLS 1.3である必要がある。</a></li><li class="depth-3"><a href="#4-段階ごとの移行方法--すでにrsaで暗号化して保存したデータ" data-for="4-段階ごとの移行方法--すでにrsaで暗号化して保存したデータ">すでにRSAで暗号化して保存したデータ</a></li><li class="depth-3"><a href="#4-段階ごとの移行方法--公開ウェブ証明書" data-for="4-段階ごとの移行方法--公開ウェブ証明書">公開ウェブ証明書</a></li><li class="depth-3"><a href="#4-段階ごとの移行方法--社内pki社内証明書" data-for="4-段階ごとの移行方法--社内pki社内証明書">社内PKI・社内証明書</a></li><li class="depth-3"><a href="#4-段階ごとの移行方法--ファームウェアソフトウェア署名ルート証明書" data-for="4-段階ごとの移行方法--ファームウェアソフトウェア署名ルート証明書">ファームウェア・ソフトウェア署名、ルート証明書</a></li><li class="depth-3"><a href="#4-段階ごとの移行方法--sshのログイン鍵" data-for="4-段階ごとの移行方法--sshのログイン鍵">SSHのログイン鍵</a></li><li class="depth-2"><a href="#5-チェックリスト" data-for="5-チェックリスト">5. チェックリスト</a></li><li class="depth-2"><a href="#6-よくある誤解" data-for="6-よくある誤解">6. よくある誤解</a></li><li class="depth-3"><a href="#6-よくある誤解--試験との関連--韓国の情報セキュリティ技師" data-for="6-よくある誤解--試験との関連--韓国の情報セキュリティ技師">試験との関連 — 韓国の情報セキュリティ技師</a></li><li class="depth-3"><a href="#6-よくある誤解--rsa" data-for="6-よくある誤解--rsa">RSA</a></li><li class="depth-3"><a href="#6-よくある誤解--ショアのアルゴリズム" data-for="6-よくある誤解--ショアのアルゴリズム">ショアのアルゴリズム</a></li><li class="depth-3"><a href="#6-よくある誤解--ハイブリッド暗号方式" data-for="6-よくある誤解--ハイブリッド暗号方式">ハイブリッド暗号方式</a></li><li class="depth-3"><a href="#6-よくある誤解--電子署名" data-for="6-よくある誤解--電子署名">電子署名</a></li><li class="depth-3"><a href="#6-よくある誤解--格子latticeベース暗号" data-for="6-よくある誤解--格子latticeベース暗号">格子（Lattice）ベース暗号</a></li><li class="depth-2"><a href="#参考資料" data-for="参考資料">参考資料</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

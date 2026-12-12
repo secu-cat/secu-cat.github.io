@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko-KR">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>&#39;소프트웨어 팩토리&#39; 대신: 에이전트 결과를 좋게 만드는 구체적인 기법들</title>
+  <meta name="description" content="AI 에이전트의 판단에 맡기던 일을 타입·린트·테스트·검증 같은 결정론적 도구로 옮기는 기법을 7단계로 정리했다.">
+  <link rel="canonical" href="https://secu-cat.com/ko/ai-에이전트/2026-12-08-소프트웨어-팩토리-대신-구체적인-기법">
+  <meta property="og:site_name" content="보안하는 고양이">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="&#39;소프트웨어 팩토리&#39; 대신: 에이전트 결과를 좋게 만드는 구체적인 기법들">
+  <meta property="og:url" content="https://secu-cat.com/ko/ai-에이전트/2026-12-08-소프트웨어-팩토리-대신-구체적인-기법">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://secu-cat.com/ko/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="AI 에이전트의 판단에 맡기던 일을 타입·린트·테스트·검증 같은 결정론적 도구로 옮기는 기법을 7단계로 정리했다.">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"'소프트웨어 팩토리' 대신: 에이전트 결과를 좋게 만드는 구체적인 기법들","description":"AI 에이전트의 판단에 맡기던 일을 타입·린트·테스트·검증 같은 결정론적 도구로 옮기는 기법을 7단계로 정리했다.","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"ko","url":"https://secu-cat.com/ko/ai-에이전트/2026-12-08-소프트웨어-팩토리-대신-구체적인-기법","mainEntityOfPage":"https://secu-cat.com/ko/ai-에이전트/2026-12-08-소프트웨어-팩토리-대신-구체적인-기법","image":"https://secu-cat.com/ko/index-og-image.webp","keywords":["에이전트","소프트웨어공학","테스트"],"author":{"@type":"Person","name":"보안하는 고양이","url":"https://secu-cat.com/ko/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/ko/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum%20Gothic%20Coding%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/ko/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="보안하는 고양이" href="https://secu-cat.com/ko/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/2026-12-08-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4-%ED%8C%A9%ED%86%A0%EB%A6%AC-%EB%8C%80%EC%8B%A0-%EA%B5%AC%EC%B2%B4%EC%A0%81%EC%9D%B8-%EA%B8%B0%EB%B2%95"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/2026-12-08-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4-%ED%8C%A9%ED%86%A0%EB%A6%AC-%EB%8C%80%EC%8B%A0-%EA%B5%AC%EC%B2%B4%EC%A0%81%EC%9D%B8-%EA%B8%B0%EB%B2%95" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="../../en/ai-agents/agent-techniques-instead-of-software-factory" hreflang="en" lang="en" data-lang="en" data-router-ignore>English</a><span aria-hidden="true">·</span><a href="../../ja/ai-agents/agent-techniques-instead-of-software-factory" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore>日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/ko/">보안하는 고양이</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="글 목록" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/ko/search.json" data-empty="찾는 글이 없습니다.">
+        <input type="search" placeholder="검색" aria-label="검색" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="밝게 · 어둡게" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="글 목록">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/ko/posts">전체 보기</a>
+  <details class="folder">
+    <summary>보안 동향</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/03.-보안-동향/2026-12-12-폐쇄망-ai는-오픈-모델로,-팔란티어는-그-위에">폐쇄망 AI는 오픈 모델로, 팔란티어는 그 위에</a></li>
+      <li><a href="https://secu-cat.com/ko/03.-보안-동향/2026-12-07-lg에너지솔루션-랜섬웨어-공격">LG에너지솔루션 랜섬웨어 공격 정리 (2026년 12월)</a></li>
+      <li><a href="https://secu-cat.com/ko/03.-보안-동향/2026-12-06-최근-보안-동향">최근 보안 동향 (2026년 11월 ~ 12월 초)</a></li>
+    </ul>
+  </details>
+  <details class="folder" open>
+    <summary>AI 에이전트</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/ai-에이전트/2026-12-11-anthropic-위험-보고서-업데이트">Anthropic, 정렬·AI R&amp;D 위험 평가를 올렸습니다</a></li>
+      <li><a href="https://secu-cat.com/ko/ai-에이전트/2026-12-08-소프트웨어-팩토리-대신-구체적인-기법" aria-current="page">&#39;소프트웨어 팩토리&#39; 대신: 에이전트 결과를 좋게 만드는 구체적인 기법들</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>암호</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/암호/2026-12-06-rsa에서-양자내성암호로-바꾸는-법">RSA 쓰는 사람을 위한 양자내성암호(PQC) 전환 가이드</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>형식 검증</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/형식-검증/2026-12-10-lean을-공부해야-하는-이유">린(Lean) 코드를 공부해야 하는 이유: 법의 허점까지 증명하는 시대</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/ko/tags">태그</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/ko/">홈</a> › <a href="https://secu-cat.com/ko/ai-에이전트/">AI 에이전트</a></nav>
+<h1 class="article-title">&#39;소프트웨어 팩토리&#39; 대신: 에이전트 결과를 좋게 만드는 구체적인 기법들</h1>
+<p class="content-meta"><time datetime="2026-12-08">2026-12-08</time>, 8분 분량</p>
+<ul class="tags"><li><a href="https://secu-cat.com/ko/tags/에이전트">#에이전트</a></li><li><a href="https://secu-cat.com/ko/tags/소프트웨어공학">#소프트웨어공학</a></li><li><a href="https://secu-cat.com/ko/tags/테스트">#테스트</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">세 줄 요약</div>
+<ul>
+<li><strong>에이전트를 잘 쓰는 비결은 거창한 '팩토리'가 아니라, 에이전트가 판단해야 할 일을 코드가 대신 판단하게 만드는 것입니다.</strong></li>
+<li>타입, 린트, 테스트, 형식 검증, 런타임 검사가 그 역할을 합니다.</li>
+<li>에이전트의 판단(규칙·스킬·프롬프트)은 어떤 도구로도 결정할 수 없는 좁은 영역에만 남기고, 그것도 평가(eval)로 효과를 확인합니다.</li>
+</ul>
+</div>
+<div class="callout" data-callout="info">
+<div class="callout-title">이 글의 출발점</div>
+<p>Lauren Tan(<a rel="external" href="https://x.com/poteto">@poteto</a>)이 AI Engineer(AIE) 행사 발표 내용을 바탕으로, '소프트웨어 팩토리'라는 말 대신 써야 할 구체적인 기법들을 목록으로 정리해 <a rel="external" href="https://x.com/poteto/status/2130046873268334977">X에 공유했습니다</a>. 이 글은 그 목록의 분류를 따라가면서, 각 기법이 무엇이고 에이전트와 일할 때 왜 도움이 되는지 제 말로 풀어 쓴 것입니다.<br />
+원문의 문장을 옮기지는 않았습니다.</p>
+</div>
+<hr />
+<h2 id="0-왜-소프트웨어-팩토리라는-말을-버리나">0. 왜 '소프트웨어 팩토리'라는 말을 버리나</h2>
+<p>요즘 "에이전트로 소프트웨어 팩토리를 만든다"는 말을 자주 봅니다.<br />
+처음에는 "에이전트 여러 개가 알아서 코드를 찍어 내는 공장"이라는 그림을 주는 쓸모 있는 말이었습니다.<br />
+그런데 지금은 사람마다 뜻하는 게 너무 달라서, 들어도 <strong>무엇을 하라는 건지 알 수 없는 말</strong>이 됐습니다.</p>
+<p>대신 물어야 할 질문은 이것입니다.</p>
+<ul>
+<li>에이전트가 틀린 코드를 냈을 때, <strong>사람이 읽기 전에 무엇이 그걸 잡아내나?</strong></li>
+<li>그 검사는 <strong>매번 같은 결과</strong>를 내나, 아니면 또 다른 모델의 판단에 기대나?</li>
+</ul>
+<p>아래 기법들은 대부분 <strong>에이전트의 판단을 결정론(같은 입력이면 늘 같은 결과)으로 옮깁니다.</strong><br />
+그러면 결과가 예측 가능해지고, 에이전트가 같은 실수를 고치느라 토큰을 쓰는 일도 줄어듭니다.<br />
+무엇보다 <strong>내 저장소에 있는 내 코드</strong>라서 특정 회사 제품에 묶이지 않습니다.</p>
+<table><thead><tr><th>단계</th><th>무엇을 확인하나</th><th>언제 잡나</th></tr></thead><tbody>
+<tr><td data-label="단계">1. 코드베이스 구조</td><td data-label="무엇을 확인하나">틀린 코드를 쓰기 어렵게</td><td data-label="언제 잡나">쓰는 순간</td></tr>
+<tr><td data-label="단계">2. 정적 분석</td><td data-label="무엇을 확인하나">규칙 위반</td><td data-label="언제 잡나">실행 전</td></tr>
+<tr><td data-label="단계">3. 테스트</td><td data-label="무엇을 확인하나">예시 입력에서의 동작</td><td data-label="언제 잡나">실행해서</td></tr>
+<tr><td data-label="단계">4. 형식 검증</td><td data-label="무엇을 확인하나">모든 입력에서의 동작</td><td data-label="언제 잡나">증명으로</td></tr>
+<tr><td data-label="단계">5. 런타임</td><td data-label="무엇을 확인하나">실제 운영에서의 동작</td><td data-label="언제 잡나">운영 중</td></tr>
+<tr><td data-label="단계">6. 피드백 루프</td><td data-label="무엇을 확인하나">위 검사를 에이전트가 쓸 수 있게</td><td data-label="언제 잡나">매 변경마다</td></tr>
+<tr><td data-label="단계">7. 에이전트 판단</td><td data-label="무엇을 확인하나">도구로 못 정하는 것만</td><td data-label="언제 잡나">리뷰 때</td></tr>
+</tbody></table>
+<h2 id="1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게">1. 코드베이스 구조: 옳은 방법이 가장 쉬운 방법이 되게</h2>
+<p>에이전트는 <strong>저장소에 있는 코드를 보고 따라 합니다.</strong><br />
+그래서 저장소 자체가 좋은 예시만 보여 주도록 만드는 게 첫 단계입니다.</p>
+<ul>
+<li><strong id="1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--타입-시스템-잘못된-상태를-아예-표현할-수-없게">타입 시스템, "잘못된 상태를 아예 표현할 수 없게"</strong><br />
+있을 수 없는 조합을 타입으로 막습니다.<br />
+아래 예에서 위쪽 구조체는 "로그인 안 됐는데 토큰이 있는" 상태를 만들 수 있지만, 아래쪽 열거형은 그런 상태를 만들 방법 자체가 없습니다.</li>
+</ul>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">//</span><span style="color: light-dark(#6A737D, #6A737D);"> 나쁜 예: 말이 안 되는 상태(logged_in = false, token = Some)를 만들 수 있다</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">struct</span><span style="color: light-dark(#6F42C1, #B392F0);"> Session</span><span> {</span></span>
+<span class="giallo-l"><span>    logged_in</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> bool</span><span>,</span></span>
+<span class="giallo-l"><span>    token</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> Option</span><span>&lt;</span><span style="color: light-dark(#6F42C1, #B392F0);">String</span><span>&gt;</span><span>,</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">//</span><span style="color: light-dark(#6A737D, #6A737D);"> 좋은 예: 로그인했을 때만 토큰이 존재한다</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">enum</span><span style="color: light-dark(#6F42C1, #B392F0);"> Session</span><span> {</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">    Anonymous</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">    LoggedIn</span><span> {</span><span> token</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> String</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<ul>
+<li><strong id="1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--정제-타입refinement-type">정제 타입(refinement type)</strong><br />
+"0보다 큰 정수", "검증된 이메일"처럼 조건을 만족하는 값만 담는 타입. 검증은 값을 만들 때 한 번만 하고, 그 뒤로는 타입이 보장한다("검증하지 말고 파싱하라").</li>
+<li><strong id="1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--리팩터링-깊은-모듈deep-module-분명한-모듈-경계">리팩터링, 깊은 모듈(deep module), 분명한 모듈 경계</strong><br />
+깊은 모듈은 <strong>겉(인터페이스)은 작고 속(구현)은 큰</strong> 모듈입니다.<br />
+에이전트가 알아야 할 것이 줄어들고, 경계를 넘어 엉뚱한 내부를 건드릴 일도 줄어듭니다.</li>
+<li><strong id="1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--코드모드codemod로-저장소-전체-변경">코드모드(codemod)로 저장소 전체 변경</strong><br />
+API 이름을 바꾸는 것 같은 대규모 수정은 찾아 바꾸기 말고 <strong>구문 트리(AST)를 고치는 도구</strong>(ast-grep, jscodeshift, Rust의 <code>cargo fix</code> 등)로 합니다.<br />
+주석이나 문자열 속 같은 단어를 잘못 바꾸는 일이 없고, 같은 변경을 몇 번이고 똑같이 다시 할 수 있습니다.</li>
+<li><strong id="1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--죽은-코드와-옛-api-지우기">죽은 코드와 옛 API 지우기</strong><br />
+안 쓰는 옛 방식이 남아 있으면 에이전트가 그걸 보고 <strong>틀린 패턴을 복사합니다.</strong><br />
+지우는 게 가장 확실한 문서입니다.</li>
+</ul>
+<h2 id="2-정적-분석-실행하기-전에-잡는다">2. 정적 분석: 실행하기 전에 잡는다</h2>
+<p>코드를 돌려 보지 않고 읽기만 해서 문제를 찾습니다.<br />
+빠르고, 매번 같은 결과를 냅니다.</p>
+<ul>
+<li><strong id="2-정적-분석-실행하기-전에-잡는다--타입-검사-커스텀-린트-규칙-포매터">타입 검사, 커스텀 린트 규칙, 포매터</strong><br />
+팀만의 규칙(예: "이 모듈에서는 <code>unwrap()</code> 금지")은 문서에 적지 말고 <strong>린트 규칙으로 만듭니다.</strong><br />
+에이전트가 문서를 안 읽어도 린트는 매번 잡습니다.<br />
+포매터는 코드 모양에 대한 논쟁 자체를 없앱니다.</li>
+<li><strong id="2-정적-분석-실행하기-전에-잡는다--아키텍처임포트-경계-검사-의존성-규칙">아키텍처·임포트 경계 검사, 의존성 규칙</strong><br />
+"UI 계층은 DB 모듈을 직접 부르면 안 된다" 같은 구조 규칙을 검사로 만듭니다.<br />
+에이전트가 지름길로 계층을 뚫는 실수를 바로 잡습니다.</li>
+<li><strong id="2-정적-분석-실행하기-전에-잡는다--죽은-코드-쓰이지-않는-export-찾기">죽은 코드, 쓰이지 않는 export 찾기</strong><br />
+1단계의 "지우기"를 자동으로 계속 유지하게 해 줍니다.</li>
+</ul>
+<h2 id="3-테스트-예시-입력에서-동작을-확인한다">3. 테스트: 예시 입력에서 동작을 확인한다</h2>
+<ul>
+<li><strong id="3-테스트-예시-입력에서-동작을-확인한다--통합-테스트-종단-간e2e-테스트-위주로">통합 테스트, 종단 간(E2E) 테스트 위주로</strong><br />
+단위 테스트는 구현 세부에 붙어 있어서, 에이전트가 구현을 바꾸면 테스트도 같이 바꿔 버리기 쉽습니다.<br />
+<strong>겉으로 보이는 동작</strong>을 확인하는 테스트가 에이전트의 변경을 더 잘 붙잡습니다.</li>
+<li><strong id="3-테스트-예시-입력에서-동작을-확인한다--스냅샷expect-테스트-골든-테스트">스냅샷·expect 테스트, 골든 테스트</strong><br />
+출력 전체를 파일로 저장해 두고 비교합니다.<br />
+바뀐 부분이 diff로 바로 보여서 사람도 에이전트도 무엇이 달라졌는지 쉽게 압니다.</li>
+<li><strong id="3-테스트-예시-입력에서-동작을-확인한다--속성-기반-테스트property-based-testing-퍼징fuzzing">속성 기반 테스트(property-based testing), 퍼징(fuzzing)</strong><br />
+예시를 사람이 고르지 않고, "어떤 입력이든 정렬 결과는 길이가 같다" 같은 <strong>성질</strong>을 적어 두면 도구가 수많은 입력을 만들어 확인합니다.<br />
+퍼징은 이상한 입력을 대량으로 넣어 충돌을 찾습니다.</li>
+<li><strong id="3-테스트-예시-입력에서-동작을-확인한다--모델-기반-테스트-차분-테스트differential-testing-계약-테스트">모델 기반 테스트, 차분 테스트(differential testing), 계약 테스트</strong><br />
+단순한 모델이나 <strong>다른 구현과 결과를 비교</strong>합니다.<br />
+에이전트가 성능을 위해 코드를 다시 짰다면, 옛 구현과 같은 답을 내는지 비교하는 게 가장 확실합니다.<br />
+계약 테스트는 서비스끼리 주고받는 형식이 약속대로인지 확인합니다.</li>
+<li><strong id="3-테스트-예시-입력에서-동작을-확인한다--뮤테이션-테스트mutation-testing">뮤테이션 테스트(mutation testing)</strong><br />
+코드에 일부러 작은 버그(<code>&lt;</code>를 <code>&lt;=</code>로 바꾸기 등)를 넣어 보고, <strong>테스트가 그걸 잡는지</strong> 봅니다.<br />
+에이전트가 쓴 테스트가 "통과만 하는 테스트"인지 걸러 내는 데 특히 좋습니다.</li>
+</ul>
+<h2 id="4-형식-검증-모든-입력에서-동작을-증명한다">4. 형식 검증: 모든 입력에서 동작을 증명한다</h2>
+<p>테스트는 고른 예시만 확인하지만, 형식 검증은 <strong>가능한 모든 경우</strong>를 확인합니다.<br />
+비용이 크니 동시성, 분산 프로토콜, 암호처럼 틀리면 치명적인 핵심부에 씁니다.</p>
+<ul>
+<li><strong id="4-형식-검증-모든-입력에서-동작을-증명한다--tla-모델-검사">TLA+ 모델 검사</strong><br />
+설계를 수학적 명세로 적고, 도구가 가능한 모든 실행 순서를 탐색해 "두 노드가 동시에 리더가 된다" 같은 상황을 찾습니다.</li>
+<li><strong id="4-형식-검증-모든-입력에서-동작을-증명한다--증명-보조기lean-coq">증명 보조기(Lean, Coq)</strong><br />
+코드나 알고리즘이 성질을 만족한다는 것을 <strong>증명</strong>하고, 그 증명을 기계가 검사합니다.<br />
+에이전트가 증명을 쓰고, 검사기가 맞는지 판정하는 조합이 점점 현실적이 되고 있습니다.</li>
+<li><strong id="4-형식-검증-모든-입력에서-동작을-증명한다--smt-솔버z3-계약에-의한-설계design-by-contract">SMT 솔버(Z3), 계약에 의한 설계(design by contract)</strong><br />
+함수마다 사전 조건·사후 조건·불변식을 적고, 솔버가 그 조건을 깨는 입력이 있는지 찾습니다.</li>
+</ul>
+<h2 id="5-런타임-실제로-무슨-일이-일어나는지-본다">5. 런타임: 실제로 무슨 일이 일어나는지 본다</h2>
+<ul>
+<li><strong id="5-런타임-실제로-무슨-일이-일어나는지-본다--런타임-검증-단언assertion-불변식">런타임 검증, 단언(assertion), 불변식</strong><br />
+"잔액은 음수가 될 수 없다" 같은 조건을 코드 안에서 실행 중에 확인합니다.<br />
+틀리면 조용히 망가지지 않고 <strong>바로 멈춥니다.</strong></li>
+<li><strong id="5-런타임-실제로-무슨-일이-일어나는지-본다--결정론적-시뮬레이션-테스트dst-기록재생">결정론적 시뮬레이션 테스트(DST), 기록·재생</strong><br />
+네트워크·시간·스레드 순서까지 통제한 가상 환경에서 시스템을 돌립니다.<br />
+같은 시드(seed)를 주면 <strong>같은 버그가 똑같이 재현</strong>됩니다.<br />
+FoundationDB가 이 방식으로 유명하고, Antithesis는 이를 서비스로 제공합니다.<br />
+재현이 되면 에이전트도 디버깅할 수 있습니다.</li>
+<li><strong id="5-런타임-실제로-무슨-일이-일어나는지-본다--관측observability과-추적tracing-기능-플래그-카나리-배포">관측(observability)과 추적(tracing), 기능 플래그, 카나리 배포</strong><br />
+운영에서 무슨 일이 일어나는지 보고, 새 코드를 일부 사용자에게만 먼저 켭니다.<br />
+에이전트가 만든 변경도 문제가 생기면 <strong>작은 범위에서 바로 끌 수 있습니다.</strong></li>
+</ul>
+<h2 id="6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게">6. 피드백 루프: 위 모든 것을 에이전트가 쓸 수 있게</h2>
+<p>검사가 아무리 좋아도 <strong>에이전트가 돌려 볼 수 없으면</strong> 소용없습니다.</p>
+<ul>
+<li><strong id="6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--ci-게이트">CI 게이트</strong><br />
+검사를 통과하지 못하면 합칠 수 없게 합니다.<br />
+규칙이 "권장"이 아니라 "강제"가 됩니다.</li>
+<li><strong id="6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--밀폐hermetic재현-가능한-빌드">밀폐(hermetic)·재현 가능한 빌드</strong><br />
+누가, 어디서 빌드해도 같은 결과가 나와야 에이전트가 본 실패가 진짜 실패입니다.</li>
+<li><strong id="6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--샌드박스-환경">샌드박스 환경</strong><br />
+에이전트가 마음껏 실행하고 실패해도 바깥에 피해가 없게 합니다.</li>
+<li><strong id="6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--빠른-테스트-루프">빠른 테스트 루프</strong><br />
+검사가 10분 걸리면 에이전트는 덜 돌리고 더 추측합니다.<br />
+<strong>몇 초 안에 끝나는 검사</strong>가 가장 많이 쓰입니다.</li>
+<li><strong id="6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--평가eval">평가(eval)</strong><br />
+7단계의 판단 영역이 실제로 결과를 좋게 하는지 측정합니다.</li>
+</ul>
+<h2 id="7-에이전트-판단-도구로-정할-수-없는-것만">7. 에이전트 판단: 도구로 정할 수 없는 것만</h2>
+<p>규칙 파일, 스킬, 프롬프트, 코드 리뷰는 <strong>위 도구로 결정할 수 없는 것</strong>에만 씁니다.<br />
+예를 들어 "이 이름이 도메인 용어와 맞나", "이 설계가 앞으로 바뀔 요구를 버틸까" 같은 것입니다.</p>
+<p>그리고 이 영역은 반드시 <strong>평가(eval)로 효과를 확인합니다.</strong><br />
+규칙을 하나 추가했을 때 결과가 정말 좋아졌는지, 그냥 토큰만 늘었는지는 재 보기 전에는 모릅니다.<br />
+평가 묶음은 어떤 에이전트 도구로든 직접 만들 수 있습니다.<br />
+같은 과제 묶음을 규칙이 있을 때와 없을 때 돌려서 결과를 비교하면 됩니다.</p>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="7-에이전트-판단-도구로-정할-수-없는-것만--판단을-결정론으로-옮기는-연습">판단을 결정론으로 옮기는 연습</div>
+<p>에이전트에게 같은 지적을 두 번 하게 되면, 그 지적을 <strong>린트 규칙·타입·테스트 중 무엇으로 바꿀 수 있는지</strong> 먼저 묻습니다.<br />
+바꿀 수 있으면 바꾸고, 정말 안 되는 것만 규칙 파일에 적습니다.</p>
+</div>
+<h2 id="8-보안-관점에서-보면">8. 보안 관점에서 보면</h2>
+<p>이 목록은 보안에서 오래 쓰던 도구와 거의 겹칩니다.</p>
+<ul>
+<li>**정적 분석(SAST)**과 <strong>퍼징</strong>은 취약점을 찾는 대표 기법입니다.<br />
+에이전트가 만든 코드에도 그대로 쓸 수 있습니다.</li>
+<li><strong id="8-보안-관점에서-보면--샌드박스">샌드박스</strong>와 <strong>최소 권한</strong>은 에이전트가 잘못된 명령을 실행해도 피해를 줄입니다.</li>
+<li><strong id="8-보안-관점에서-보면--잘못된-상태를-표현할-수-없게-하는-타입">잘못된 상태를 표현할 수 없게 하는 타입</strong>은 "검증 안 된 입력"과 "검증된 입력"을 다른 타입으로 나눠 주입 공격을 구조적으로 막는 데도 쓰입니다.</li>
+</ul>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="8-보안-관점에서-보면--시험-연결-포인트--정보보안기사-자격증">시험 연결 포인트 — 정보보안기사 자격증</div>
+<ul>
+<li><strong id="8-보안-관점에서-보면--정적-분석sast">정적 분석(SAST)</strong><br />
+소스 코드를 실행 없이 분석 / <strong>동적 분석(DAST)</strong>: 실행 중인 프로그램을 검사</li>
+<li><strong id="8-보안-관점에서-보면--퍼징">퍼징</strong><br />
+비정상·무작위 입력으로 오류와 취약점을 찾는 동적 테스트 기법</li>
+<li><strong id="8-보안-관점에서-보면--시큐어-코딩">시큐어 코딩</strong><br />
+입력값 검증, 에러 처리, 최소 권한 → 위의 타입·린트·런타임 단언이 이를 코드로 강제하는 방법</li>
+<li><strong id="8-보안-관점에서-보면--형식-검증정형-기법">형식 검증(정형 기법)</strong><br />
+높은 보증 등급(예: CC의 상위 EAL)에서 요구되는 수학적 검증</li>
+</ul>
+</div>
+<h2 id="정리">정리</h2>
+<p>가장 좋은 '팩토리'는 남이 파는 제품이 아니라 <strong>내가 내 코드로 직접 설계한 것</strong>입니다.<br />
+위 기법을 하나씩 익혀 내 저장소에 넣으면, 에이전트가 좋아질수록 저장소가 스스로를 지키는 힘도 같이 커집니다.<br />
+각 기법이 낯설다면 에이전트에게 "이 기법을 조사해서 우리 코드베이스 예로 설명해 줘"라고 시키는 것부터 시작하면 됩니다.</p>
+<h2 id="참고자료">참고자료</h2>
+<ul>
+<li>원문: <a rel="external" href="https://x.com/poteto/status/2130046873268334977">Lauren Tan (@poteto)의 X 게시물</a></li>
+<li>행사: <a rel="external" href="https://www.ai.engineer/">AI Engineer</a></li>
+<li>타입으로 잘못된 상태 막기: <a rel="external" href="https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/">Parse, don't validate (Alexis King)</a></li>
+<li>깊은 모듈: John Ousterhout, <em>A Philosophy of Software Design</em></li>
+<li>코드모드: <a rel="external" href="https://ast-grep.github.io/">ast-grep</a></li>
+<li>속성 기반 테스트: <a rel="external" href="https://hypothesis.readthedocs.io/">Hypothesis</a>, <a rel="external" href="https://github.com/proptest-rs/proptest">proptest (Rust)</a></li>
+<li>뮤테이션 테스트: <a rel="external" href="https://stryker-mutator.io/">Stryker Mutator</a>, <a rel="external" href="https://mutants.rs/">cargo-mutants (Rust)</a></li>
+<li>TLA+: <a rel="external" href="https://lamport.azurewebsites.net/tla/tla.html">The TLA+ Home Page</a></li>
+<li>증명 보조기: <a rel="external" href="https://lean-lang.org/">Lean</a></li>
+<li>SMT 솔버: <a rel="external" href="https://github.com/Z3Prover/z3">Z3</a></li>
+<li>결정론적 시뮬레이션: <a rel="external" href="https://apple.github.io/foundationdb/testing.html">FoundationDB Simulation and Testing</a>, <a rel="external" href="https://antithesis.com/">Antithesis</a></li>
+</ul>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="ko" data-privacy="https://secu-cat.com/ko/privacy">
+  <h2 class="comments-title">댓글</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"전체 보기","backlinks":"이 글을 가리키는 글","c_confirm_delete":"이 댓글을 지울까요?","c_delete":"삭제","c_empty":"아직 댓글이 없습니다.","c_load_error":"댓글을 불러오지 못했습니다.","c_login":"카카오로 로그인하고 댓글 쓰기","c_login_failed":"로그인하지 못했습니다. 다시 시도해 주세요.","c_logout":"로그아웃","c_notice":"카카오 회원번호와 닉네임, 댓글 내용만 저장합니다. 댓글을 지우면 함께 지워집니다.","c_placeholder":"댓글을 남겨 주세요. (1000자까지)","c_send_error":"댓글을 등록하지 못했습니다.","c_signed_in":"NAME 님으로 로그인했습니다.","c_slow":"잠시 뒤에 다시 등록해 주세요.","c_submit":"등록","c_title":"댓글","count":"글 N개","explorer":"글 목록","home":"홈","no_results":"찾는 글이 없습니다.","not_found":"페이지를 찾을 수 없습니다.","privacy":"개인정보 처리방침","read_time":"N분 분량","search":"검색","tag_desc":"'TAG' 태그가 붙은 글 모음입니다. 보안하는 고양이 블로그에서 TAG 관련 글을 최신순으로 볼 수 있습니다.","tagline":"보안 공부와 보안 소식 블로그","tags":"태그","tags_desc":"보안하는 고양이 블로그의 모든 태그 목록입니다.","theme":"밝게 · 어둡게","toc":"목차"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>이 글을 가리키는 글</h3>
+  <ul><li><a href="https://secu-cat.com/ko/">보안하는 고양이</a></li></ul>
+</section>
+
+    <footer>© 2026 보안하는 고양이 · <a href="https://secu-cat.com/ko/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/ko/privacy">개인정보 처리방침</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="목차">
+  <h3>목차</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#0-왜-소프트웨어-팩토리라는-말을-버리나" data-for="0-왜-소프트웨어-팩토리라는-말을-버리나">0. 왜 &#x27;소프트웨어 팩토리&#x27;라는 말을 버리나</a></li><li class="depth-2"><a href="#1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게" data-for="1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게">1. 코드베이스 구조: 옳은 방법이 가장 쉬운 방법이 되게</a></li><li class="depth-3"><a href="#1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--타입-시스템-잘못된-상태를-아예-표현할-수-없게" data-for="1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--타입-시스템-잘못된-상태를-아예-표현할-수-없게">타입 시스템, &quot;잘못된 상태를 아예 표현할 수 없게&quot;</a></li><li class="depth-3"><a href="#1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--정제-타입refinement-type" data-for="1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--정제-타입refinement-type">정제 타입(refinement type)</a></li><li class="depth-3"><a href="#1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--리팩터링-깊은-모듈deep-module-분명한-모듈-경계" data-for="1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--리팩터링-깊은-모듈deep-module-분명한-모듈-경계">리팩터링, 깊은 모듈(deep module), 분명한 모듈 경계</a></li><li class="depth-3"><a href="#1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--코드모드codemod로-저장소-전체-변경" data-for="1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--코드모드codemod로-저장소-전체-변경">코드모드(codemod)로 저장소 전체 변경</a></li><li class="depth-3"><a href="#1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--죽은-코드와-옛-api-지우기" data-for="1-코드베이스-구조-옳은-방법이-가장-쉬운-방법이-되게--죽은-코드와-옛-api-지우기">죽은 코드와 옛 API 지우기</a></li><li class="depth-2"><a href="#2-정적-분석-실행하기-전에-잡는다" data-for="2-정적-분석-실행하기-전에-잡는다">2. 정적 분석: 실행하기 전에 잡는다</a></li><li class="depth-3"><a href="#2-정적-분석-실행하기-전에-잡는다--타입-검사-커스텀-린트-규칙-포매터" data-for="2-정적-분석-실행하기-전에-잡는다--타입-검사-커스텀-린트-규칙-포매터">타입 검사, 커스텀 린트 규칙, 포매터</a></li><li class="depth-3"><a href="#2-정적-분석-실행하기-전에-잡는다--아키텍처임포트-경계-검사-의존성-규칙" data-for="2-정적-분석-실행하기-전에-잡는다--아키텍처임포트-경계-검사-의존성-규칙">아키텍처·임포트 경계 검사, 의존성 규칙</a></li><li class="depth-3"><a href="#2-정적-분석-실행하기-전에-잡는다--죽은-코드-쓰이지-않는-export-찾기" data-for="2-정적-분석-실행하기-전에-잡는다--죽은-코드-쓰이지-않는-export-찾기">죽은 코드, 쓰이지 않는 export 찾기</a></li><li class="depth-2"><a href="#3-테스트-예시-입력에서-동작을-확인한다" data-for="3-테스트-예시-입력에서-동작을-확인한다">3. 테스트: 예시 입력에서 동작을 확인한다</a></li><li class="depth-3"><a href="#3-테스트-예시-입력에서-동작을-확인한다--통합-테스트-종단-간e2e-테스트-위주로" data-for="3-테스트-예시-입력에서-동작을-확인한다--통합-테스트-종단-간e2e-테스트-위주로">통합 테스트, 종단 간(E2E) 테스트 위주로</a></li><li class="depth-3"><a href="#3-테스트-예시-입력에서-동작을-확인한다--스냅샷expect-테스트-골든-테스트" data-for="3-테스트-예시-입력에서-동작을-확인한다--스냅샷expect-테스트-골든-테스트">스냅샷·expect 테스트, 골든 테스트</a></li><li class="depth-3"><a href="#3-테스트-예시-입력에서-동작을-확인한다--속성-기반-테스트property-based-testing-퍼징fuzzing" data-for="3-테스트-예시-입력에서-동작을-확인한다--속성-기반-테스트property-based-testing-퍼징fuzzing">속성 기반 테스트(property-based testing), 퍼징(fuzzing)</a></li><li class="depth-3"><a href="#3-테스트-예시-입력에서-동작을-확인한다--모델-기반-테스트-차분-테스트differential-testing-계약-테스트" data-for="3-테스트-예시-입력에서-동작을-확인한다--모델-기반-테스트-차분-테스트differential-testing-계약-테스트">모델 기반 테스트, 차분 테스트(differential testing), 계약 테스트</a></li><li class="depth-3"><a href="#3-테스트-예시-입력에서-동작을-확인한다--뮤테이션-테스트mutation-testing" data-for="3-테스트-예시-입력에서-동작을-확인한다--뮤테이션-테스트mutation-testing">뮤테이션 테스트(mutation testing)</a></li><li class="depth-2"><a href="#4-형식-검증-모든-입력에서-동작을-증명한다" data-for="4-형식-검증-모든-입력에서-동작을-증명한다">4. 형식 검증: 모든 입력에서 동작을 증명한다</a></li><li class="depth-3"><a href="#4-형식-검증-모든-입력에서-동작을-증명한다--tla-모델-검사" data-for="4-형식-검증-모든-입력에서-동작을-증명한다--tla-모델-검사">TLA+ 모델 검사</a></li><li class="depth-3"><a href="#4-형식-검증-모든-입력에서-동작을-증명한다--증명-보조기lean-coq" data-for="4-형식-검증-모든-입력에서-동작을-증명한다--증명-보조기lean-coq">증명 보조기(Lean, Coq)</a></li><li class="depth-3"><a href="#4-형식-검증-모든-입력에서-동작을-증명한다--smt-솔버z3-계약에-의한-설계design-by-contract" data-for="4-형식-검증-모든-입력에서-동작을-증명한다--smt-솔버z3-계약에-의한-설계design-by-contract">SMT 솔버(Z3), 계약에 의한 설계(design by contract)</a></li><li class="depth-2"><a href="#5-런타임-실제로-무슨-일이-일어나는지-본다" data-for="5-런타임-실제로-무슨-일이-일어나는지-본다">5. 런타임: 실제로 무슨 일이 일어나는지 본다</a></li><li class="depth-3"><a href="#5-런타임-실제로-무슨-일이-일어나는지-본다--런타임-검증-단언assertion-불변식" data-for="5-런타임-실제로-무슨-일이-일어나는지-본다--런타임-검증-단언assertion-불변식">런타임 검증, 단언(assertion), 불변식</a></li><li class="depth-3"><a href="#5-런타임-실제로-무슨-일이-일어나는지-본다--결정론적-시뮬레이션-테스트dst-기록재생" data-for="5-런타임-실제로-무슨-일이-일어나는지-본다--결정론적-시뮬레이션-테스트dst-기록재생">결정론적 시뮬레이션 테스트(DST), 기록·재생</a></li><li class="depth-3"><a href="#5-런타임-실제로-무슨-일이-일어나는지-본다--관측observability과-추적tracing-기능-플래그-카나리-배포" data-for="5-런타임-실제로-무슨-일이-일어나는지-본다--관측observability과-추적tracing-기능-플래그-카나리-배포">관측(observability)과 추적(tracing), 기능 플래그, 카나리 배포</a></li><li class="depth-2"><a href="#6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게" data-for="6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게">6. 피드백 루프: 위 모든 것을 에이전트가 쓸 수 있게</a></li><li class="depth-3"><a href="#6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--ci-게이트" data-for="6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--ci-게이트">CI 게이트</a></li><li class="depth-3"><a href="#6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--밀폐hermetic재현-가능한-빌드" data-for="6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--밀폐hermetic재현-가능한-빌드">밀폐(hermetic)·재현 가능한 빌드</a></li><li class="depth-3"><a href="#6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--샌드박스-환경" data-for="6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--샌드박스-환경">샌드박스 환경</a></li><li class="depth-3"><a href="#6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--빠른-테스트-루프" data-for="6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--빠른-테스트-루프">빠른 테스트 루프</a></li><li class="depth-3"><a href="#6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--평가eval" data-for="6-피드백-루프-위-모든-것을-에이전트가-쓸-수-있게--평가eval">평가(eval)</a></li><li class="depth-2"><a href="#7-에이전트-판단-도구로-정할-수-없는-것만" data-for="7-에이전트-판단-도구로-정할-수-없는-것만">7. 에이전트 판단: 도구로 정할 수 없는 것만</a></li><li class="depth-3"><a href="#7-에이전트-판단-도구로-정할-수-없는-것만--판단을-결정론으로-옮기는-연습" data-for="7-에이전트-판단-도구로-정할-수-없는-것만--판단을-결정론으로-옮기는-연습">판단을 결정론으로 옮기는 연습</a></li><li class="depth-2"><a href="#8-보안-관점에서-보면" data-for="8-보안-관점에서-보면">8. 보안 관점에서 보면</a></li><li class="depth-3"><a href="#8-보안-관점에서-보면--샌드박스" data-for="8-보안-관점에서-보면--샌드박스">샌드박스</a></li><li class="depth-3"><a href="#8-보안-관점에서-보면--잘못된-상태를-표현할-수-없게-하는-타입" data-for="8-보안-관점에서-보면--잘못된-상태를-표현할-수-없게-하는-타입">잘못된 상태를 표현할 수 없게 하는 타입</a></li><li class="depth-3"><a href="#8-보안-관점에서-보면--시험-연결-포인트--정보보안기사-자격증" data-for="8-보안-관점에서-보면--시험-연결-포인트--정보보안기사-자격증">시험 연결 포인트 — 정보보안기사 자격증</a></li><li class="depth-3"><a href="#8-보안-관점에서-보면--정적-분석sast" data-for="8-보안-관점에서-보면--정적-분석sast">정적 분석(SAST)</a></li><li class="depth-3"><a href="#8-보안-관점에서-보면--퍼징" data-for="8-보안-관점에서-보면--퍼징">퍼징</a></li><li class="depth-3"><a href="#8-보안-관점에서-보면--시큐어-코딩" data-for="8-보안-관점에서-보면--시큐어-코딩">시큐어 코딩</a></li><li class="depth-3"><a href="#8-보안-관점에서-보면--형식-검증정형-기법" data-for="8-보안-관점에서-보면--형식-검증정형-기법">형식 검증(정형 기법)</a></li><li class="depth-2"><a href="#정리" data-for="정리">정리</a></li><li class="depth-2"><a href="#참고자료" data-for="참고자료">참고자료</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

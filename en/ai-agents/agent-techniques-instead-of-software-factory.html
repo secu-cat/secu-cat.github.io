@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en-US">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>Instead of a &#39;Software Factory&#39;: Concrete Techniques for Better Agen…</title>
+  <meta name="description" content="Seven layers of techniques that move work from an AI agent&#39;s judgment into deterministic tools: types, lints, tests, verification and more.">
+  <link rel="canonical" href="https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory">
+  <meta property="og:site_name" content="Security Cat">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Instead of a &#39;Software Factory&#39;: Concrete Techniques for Better Agent Results">
+  <meta property="og:url" content="https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://secu-cat.com/en/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="Seven layers of techniques that move work from an AI agent&#39;s judgment into deterministic tools: types, lints, tests, verification and more.">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Instead of a 'Software Factory': Concrete Techniques for Better Agent Results","description":"Seven layers of techniques that move work from an AI agent's judgment into deterministic tools: types, lints, tests, verification and more.","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"en","url":"https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory","mainEntityOfPage":"https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory","image":"https://secu-cat.com/en/index-og-image.webp","keywords":["agents","software-engineering","testing"],"author":{"@type":"Person","name":"Security Cat","url":"https://secu-cat.com/en/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/en/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum%20Gothic%20Coding%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/en/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="Security Cat" href="https://secu-cat.com/en/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/2026-12-08-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4-%ED%8C%A9%ED%86%A0%EB%A6%AC-%EB%8C%80%EC%8B%A0-%EA%B5%AC%EC%B2%B4%EC%A0%81%EC%9D%B8-%EA%B8%B0%EB%B2%95"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/2026-12-08-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4-%ED%8C%A9%ED%86%A0%EB%A6%AC-%EB%8C%80%EC%8B%A0-%EA%B5%AC%EC%B2%B4%EC%A0%81%EC%9D%B8-%EA%B8%B0%EB%B2%95" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore>한국어</a><span aria-hidden="true">·</span><a href="../../en/ai-agents/agent-techniques-instead-of-software-factory" hreflang="en" lang="en" data-lang="en" data-router-ignore aria-current="true">English</a><span aria-hidden="true">·</span><a href="../../ja/ai-agents/agent-techniques-instead-of-software-factory" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore>日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/en/">Security Cat</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="Posts" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/en/search.json" data-empty="No matching posts.">
+        <input type="search" placeholder="Search" aria-label="Search" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Light · dark" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="Posts">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/en/posts">See all</a>
+  <details class="folder" open>
+    <summary>AI Agents</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/ai-agents/anthropic-risk-report-update">Anthropic Raises Its Alignment and AI R&amp;D Risk Assessments</a></li>
+      <li><a href="https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory" aria-current="page">Instead of a &#39;Software Factory&#39;: Concrete Techniques for Better Agent Results</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>Cryptography</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration">A Post-Quantum Cryptography (PQC) Migration Guide for RSA Users</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>Formal Verification</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/formal-verification/why-learn-lean">Why Learn Lean: Proving Even the Loopholes in Law</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>Security Trends</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir">Air-Gapped AI Runs on Open Models, and Palantir Sits on Top</a></li>
+      <li><a href="https://secu-cat.com/en/security-news/lg-energy-solution-ransomware-attack">The LG Energy Solution Ransomware Attack (December 2026)</a></li>
+      <li><a href="https://secu-cat.com/en/security-news/security-news-november-december-2026">Recent Security Trends (November – early December 2026)</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/en/tags">Tags</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/en/">Home</a> › <a href="https://secu-cat.com/en/ai-agents/">AI Agents</a></nav>
+<h1 class="article-title">Instead of a &#39;Software Factory&#39;: Concrete Techniques for Better Agent Results</h1>
+<p class="content-meta"><time datetime="2026-12-08">2026-12-08</time>, 8 min read</p>
+<ul class="tags"><li><a href="https://secu-cat.com/en/tags/agents">#agents</a></li><li><a href="https://secu-cat.com/en/tags/software-engineering">#software-engineering</a></li><li><a href="https://secu-cat.com/en/tags/testing">#testing</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">In three lines</div>
+<ul>
+<li><strong>The secret to working well with agents is not a grand "factory". It is making your code decide the things the agent would otherwise have to judge.</strong></li>
+<li>Types, lints, tests, formal verification and runtime checks do that job.</li>
+<li>Leave the agent's own judgment (rules, skills, prompts) for the narrow area no tool can decide, and measure even that with evals.</li>
+</ul>
+</div>
+<div class="callout" data-callout="info">
+<div class="callout-title">Where this post comes from</div>
+<p>Lauren Tan (<a rel="external" href="https://x.com/poteto">@poteto</a>) turned their AI Engineer (AIE) talk into a list of concrete techniques to talk about instead of the term "software factory", and <a rel="external" href="https://x.com/poteto/status/2130046873268334977">shared it on X</a>. This post follows the categories of that list and explains, in my own words, what each technique is and why it helps when you work with agents. It does not reproduce the original text.</p>
+</div>
+<hr />
+<h2 id="0-why-drop-the-term-software-factory">0. Why drop the term "software factory"</h2>
+<p>You often hear "we're building a software factory with agents". At first it was a useful picture: a factory where many agents turn out code on their own. Now it means something different to everyone, so it has become <strong>a phrase that tells you nothing about what to actually do</strong>.</p>
+<p>The better questions are:</p>
+<ul>
+<li>When an agent produces wrong code, <strong>what catches it before a human reads it?</strong></li>
+<li>Does that check give <strong>the same result every time</strong>, or does it rely on yet another model's judgment?</li>
+</ul>
+<p>Most of the techniques below <strong>move agent judgment into determinism</strong> (the same input always gives the same result). Results become predictable, and agents spend fewer tokens fixing the same mistakes. Best of all, it is <strong>your own code in your own repository</strong>, so you are not locked into any vendor's product.</p>
+<table><thead><tr><th>Layer</th><th>What it checks</th><th>When it catches problems</th></tr></thead><tbody>
+<tr><td data-label="Layer">1. Codebase shape</td><td data-label="What it checks">Makes wrong code hard to write</td><td data-label="When it catches problems">While writing</td></tr>
+<tr><td data-label="Layer">2. Static analysis</td><td data-label="What it checks">Rule violations</td><td data-label="When it catches problems">Before running</td></tr>
+<tr><td data-label="Layer">3. Testing</td><td data-label="What it checks">Behavior on example inputs</td><td data-label="When it catches problems">By running</td></tr>
+<tr><td data-label="Layer">4. Formal methods</td><td data-label="What it checks">Behavior on all inputs</td><td data-label="When it catches problems">By proof</td></tr>
+<tr><td data-label="Layer">5. Runtime</td><td data-label="What it checks">Behavior in production</td><td data-label="When it catches problems">In production</td></tr>
+<tr><td data-label="Layer">6. Feedback loop</td><td data-label="What it checks">Makes the checks above usable by agents</td><td data-label="When it catches problems">On every change</td></tr>
+<tr><td data-label="Layer">7. Agent judgment</td><td data-label="What it checks">Only what tools cannot decide</td><td data-label="When it catches problems">At review</td></tr>
+</tbody></table>
+<h2 id="1-codebase-shape-make-the-right-thing-the-easy-thing">1. Codebase shape: make the right thing the easy thing</h2>
+<p>Agents <strong>copy what they see in the repository.</strong> So the first step is to make the repository show only good examples.</p>
+<ul>
+<li><strong id="1-codebase-shape-make-the-right-thing-the-easy-thing--type-systems-make-illegal-states-unrepresentable">Type systems, "make illegal states unrepresentable"</strong><br />
+Block impossible combinations with types.<br />
+In the example below, the struct can represent "not logged in but holding a token", while the enum has no way to express that state at all.</li>
+</ul>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">//</span><span style="color: light-dark(#6A737D, #6A737D);"> Bad: a nonsensical state (logged_in = false, token = Some) is possible</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">struct</span><span style="color: light-dark(#6F42C1, #B392F0);"> Session</span><span> {</span></span>
+<span class="giallo-l"><span>    logged_in</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> bool</span><span>,</span></span>
+<span class="giallo-l"><span>    token</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> Option</span><span>&lt;</span><span style="color: light-dark(#6F42C1, #B392F0);">String</span><span>&gt;</span><span>,</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">//</span><span style="color: light-dark(#6A737D, #6A737D);"> Good: a token exists only when logged in</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">enum</span><span style="color: light-dark(#6F42C1, #B392F0);"> Session</span><span> {</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">    Anonymous</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">    LoggedIn</span><span> {</span><span> token</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> String</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<ul>
+<li><strong id="1-codebase-shape-make-the-right-thing-the-easy-thing--refinement-types">Refinement types</strong><br />
+Types that hold only values meeting a condition, such as "an integer greater than 0" or "a validated email".<br />
+Validate once when the value is created, and let the type guarantee it from then on ("parse, don't validate").</li>
+<li><strong id="1-codebase-shape-make-the-right-thing-the-easy-thing--refactoring-deep-modules-clear-module-boundaries">Refactoring, deep modules, clear module boundaries</strong><br />
+A deep module has <strong>a small surface (interface) and a large inside (implementation)</strong>.<br />
+The agent has less to learn, and fewer chances to reach across a boundary into the wrong internals.</li>
+<li><strong id="1-codebase-shape-make-the-right-thing-the-easy-thing--codemods-for-repo-wide-changes">Codemods for repo-wide changes</strong><br />
+For large edits such as renaming an API, use <strong>tools that edit the syntax tree (AST)</strong> (ast-grep, jscodeshift, Rust's <code>cargo fix</code>) instead of find-and-replace.<br />
+They never touch the same word inside a comment or a string, and the same change can be replayed exactly.</li>
+<li><strong id="1-codebase-shape-make-the-right-thing-the-easy-thing--delete-dead-code-and-legacy-apis">Delete dead code and legacy APIs</strong><br />
+If an old way of doing things is still around, agents <strong>copy the wrong pattern.</strong> Deleting it is the most reliable documentation.</li>
+</ul>
+<h2 id="2-static-analysis-catch-it-before-it-runs">2. Static analysis: catch it before it runs</h2>
+<p>Find problems by reading the code, without running it. Fast, and the same result every time.</p>
+<ul>
+<li><strong id="2-static-analysis-catch-it-before-it-runs--type-checking-custom-lint-rules-formatters">Type checking, custom lint rules, formatters</strong><br />
+Turn team rules (for example, "no <code>unwrap()</code> in this module") into <strong>lint rules</strong> rather than documentation.<br />
+An agent may skip the docs, but the lint catches it every time.<br />
+A formatter ends arguments about code layout entirely.</li>
+<li><strong id="2-static-analysis-catch-it-before-it-runs--architecture-and-import-boundary-checks-dependency-rules">Architecture and import-boundary checks, dependency rules</strong><br />
+Turn structural rules such as "the UI layer must not call the database module directly" into checks.<br />
+They immediately catch an agent taking a shortcut through a layer.</li>
+<li><strong id="2-static-analysis-catch-it-before-it-runs--dead-code-and-unused-export-detection">Dead code and unused-export detection</strong><br />
+Keeps the "delete it" from step 1 going automatically.</li>
+</ul>
+<h2 id="3-testing-check-behavior-on-examples">3. Testing: check behavior on examples</h2>
+<ul>
+<li><strong id="3-testing-check-behavior-on-examples--mostly-integration-and-end-to-end-tests">Mostly integration and end-to-end tests</strong><br />
+Unit tests are tied to implementation details, so when an agent changes the implementation it tends to change the tests along with it.<br />
+Tests of <strong>externally visible behavior</strong> hold an agent's changes in check better.</li>
+<li><strong id="3-testing-check-behavior-on-examples--snapshotexpect-tests-golden-tests">Snapshot/expect tests, golden tests</strong><br />
+Save the whole output to a file and compare against it.<br />
+Changes show up directly as a diff, so both people and agents can see what changed.</li>
+<li><strong id="3-testing-check-behavior-on-examples--property-based-testing-fuzzing">Property-based testing, fuzzing</strong><br />
+Instead of hand-picking examples, write down a <strong>property</strong> such as "sorting any input keeps its length", and the tool generates many inputs to check it.<br />
+Fuzzing throws large amounts of strange input at the code to find crashes.</li>
+<li><strong id="3-testing-check-behavior-on-examples--model-based-testing-differential-testing-contract-tests">Model-based testing, differential testing, contract tests</strong><br />
+Compare against a simple model or <strong>another implementation</strong>.<br />
+If an agent rewrote code for speed, the surest check is whether it gives the same answers as the old implementation.<br />
+Contract tests check that services exchange data in the agreed format.</li>
+<li><strong id="3-testing-check-behavior-on-examples--mutation-testing">Mutation testing</strong><br />
+Deliberately insert small bugs (such as changing <code>&lt;</code> to <code>&lt;=</code>) and see <strong>whether the tests catch them</strong>.<br />
+Especially good for spotting agent-written tests that merely pass.</li>
+</ul>
+<h2 id="4-formal-methods-prove-behavior-on-all-inputs">4. Formal methods: prove behavior on all inputs</h2>
+<p>Tests check only the examples you chose; formal verification checks <strong>every possible case</strong>. It is expensive, so use it on the critical core where a mistake is fatal: concurrency, distributed protocols, cryptography.</p>
+<ul>
+<li><strong id="4-formal-methods-prove-behavior-on-all-inputs--model-checking-with-tla">Model checking with TLA+</strong><br />
+Write the design as a mathematical specification, and the tool explores every possible execution order to find situations like "two nodes become leader at once".</li>
+<li><strong id="4-formal-methods-prove-behavior-on-all-inputs--proof-assistants-lean-coq">Proof assistants (Lean, Coq)</strong><br />
+<strong>prove</strong> that code or an algorithm has a property, and have the machine check the proof.<br />
+Having an agent write the proof and a checker judge it is becoming increasingly practical.</li>
+<li><strong id="4-formal-methods-prove-behavior-on-all-inputs--smt-solvers-z3-design-by-contract">SMT solvers (Z3), design by contract</strong><br />
+Write preconditions, postconditions and invariants for each function, and let a solver look for any input that breaks them.</li>
+</ul>
+<h2 id="5-runtime-see-what-actually-happens">5. Runtime: see what actually happens</h2>
+<ul>
+<li><strong id="5-runtime-see-what-actually-happens--runtime-verification-assertions-invariants">Runtime verification, assertions, invariants</strong><br />
+Check conditions such as "a balance can never be negative" inside the running code.<br />
+When one fails, the system <strong>stops right away</strong> instead of quietly going wrong.</li>
+<li><strong id="5-runtime-see-what-actually-happens--deterministic-simulation-testing-dst-record-and-replay">Deterministic simulation testing (DST), record and replay</strong><br />
+Run the system in a virtual environment that controls the network, time and thread order.<br />
+Given the same seed, <strong>the same bug reproduces exactly</strong>.<br />
+FoundationDB is well known for this approach, and Antithesis offers it as a service.<br />
+Once a bug reproduces, an agent can debug it too.</li>
+<li><strong id="5-runtime-see-what-actually-happens--observability-and-tracing-feature-flags-canary-releases">Observability and tracing, feature flags, canary releases</strong><br />
+See what happens in production, and turn new code on for a small group of users first.<br />
+If an agent's change causes trouble, it <strong>can be switched off within a small blast radius.</strong></li>
+</ul>
+<h2 id="6-the-feedback-loop-make-all-of-the-above-usable-by-agents">6. The feedback loop: make all of the above usable by agents</h2>
+<p>No matter how good a check is, it is useless <strong>if the agent cannot run it.</strong></p>
+<ul>
+<li><strong id="6-the-feedback-loop-make-all-of-the-above-usable-by-agents--ci-gates">CI gates</strong><br />
+Code that fails the checks cannot be merged.<br />
+Rules become "enforced" rather than "recommended".</li>
+<li><strong id="6-the-feedback-loop-make-all-of-the-above-usable-by-agents--hermetic-reproducible-builds">Hermetic, reproducible builds</strong><br />
+The build must give the same result for anyone, anywhere, so that a failure the agent sees is a real failure.</li>
+<li><strong id="6-the-feedback-loop-make-all-of-the-above-usable-by-agents--sandboxed-environments">Sandboxed environments</strong><br />
+Let the agent run and fail freely without harming anything outside.</li>
+<li><strong id="6-the-feedback-loop-make-all-of-the-above-usable-by-agents--fast-test-loops">Fast test loops</strong><br />
+If checks take 10 minutes, the agent runs them less and guesses more.<br />
+<strong>Checks that finish in seconds</strong> get used the most.</li>
+<li><strong id="6-the-feedback-loop-make-all-of-the-above-usable-by-agents--evals">Evals</strong><br />
+Measure whether the judgment area in step 7 actually improves results.</li>
+</ul>
+<h2 id="7-agent-judgment-only-for-what-tools-cannot-decide">7. Agent judgment: only for what tools cannot decide</h2>
+<p>Use rule files, skills, prompts and code review <strong>only for what the tools above cannot decide</strong>, such as "does this name match the domain language?" or "will this design hold up as requirements change?".</p>
+<p>And always <strong>measure this area with evals.</strong> Whether adding a rule really improved results, or just added tokens, is unknown until you measure it. You can build an eval suite yourself with any agent harness: run the same set of tasks with and without the rule and compare the results.</p>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="7-agent-judgment-only-for-what-tools-cannot-decide--practice-moving-judgment-into-determinism">Practice moving judgment into determinism</div>
+<p>When you find yourself giving an agent the same correction twice, first ask whether that correction can become <strong>a lint rule, a type, or a test</strong>. If it can, make it one; write only what truly cannot into a rules file.</p>
+</div>
+<h2 id="8-from-a-security-point-of-view">8. From a security point of view</h2>
+<p>This list overlaps almost entirely with tools security has used for a long time.</p>
+<ul>
+<li><strong id="8-from-a-security-point-of-view--static-analysis-sast">Static analysis (SAST)</strong> and <strong>fuzzing</strong> are standard ways to find vulnerabilities, and they work just as well on agent-written code.</li>
+<li><strong id="8-from-a-security-point-of-view--sandboxes">Sandboxes</strong> and <strong>least privilege</strong> limit the damage when an agent runs a wrong command.</li>
+<li><strong id="8-from-a-security-point-of-view--types-that-make-illegal-states-unrepresentable">Types that make illegal states unrepresentable</strong> can also separate "unvalidated input" from "validated input" as different types, structurally blocking injection attacks.</li>
+</ul>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="8-from-a-security-point-of-view--exam-notes-korean-information-security-engineer-exam">Exam notes: Korean Information Security Engineer exam</div>
+<ul>
+<li><strong id="8-from-a-security-point-of-view--static-analysis-sast-2">Static analysis (SAST)</strong><br />
+Analyze source code without running it / <strong>Dynamic analysis (DAST)</strong>: test a running program</li>
+<li><strong id="8-from-a-security-point-of-view--fuzzing">Fuzzing</strong><br />
+A dynamic testing technique that feeds abnormal or random input to find errors and vulnerabilities</li>
+<li><strong id="8-from-a-security-point-of-view--secure-coding">Secure coding</strong><br />
+Input validation, error handling, least privilege → the types, lints and runtime assertions above are ways to enforce these in code</li>
+<li><strong id="8-from-a-security-point-of-view--formal-verification-formal-methods">Formal verification (formal methods)</strong><br />
+The mathematical verification required at high assurance levels (for example, the upper EALs of the Common Criteria)</li>
+</ul>
+</div>
+<h2 id="wrap-up">Wrap-up</h2>
+<p>The best "factory" is not a product someone sells you; it is <strong>the one you design yourself, in your own code</strong>. As you learn these techniques one by one and add them to your repository, the repository's power to guard itself grows along with your agents. If a technique is unfamiliar, start by asking your agent: "Research this technique and explain it with examples from our codebase."</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Original: <a rel="external" href="https://x.com/poteto/status/2130046873268334977">Lauren Tan (@poteto) on X</a></li>
+<li>Event: <a rel="external" href="https://www.ai.engineer/">AI Engineer</a></li>
+<li>Making illegal states unrepresentable: <a rel="external" href="https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/">Parse, don't validate (Alexis King)</a></li>
+<li>Deep modules: John Ousterhout, <em>A Philosophy of Software Design</em></li>
+<li>Codemods: <a rel="external" href="https://ast-grep.github.io/">ast-grep</a></li>
+<li>Property-based testing: <a rel="external" href="https://hypothesis.readthedocs.io/">Hypothesis</a>, <a rel="external" href="https://github.com/proptest-rs/proptest">proptest (Rust)</a></li>
+<li>Mutation testing: <a rel="external" href="https://stryker-mutator.io/">Stryker Mutator</a>, <a rel="external" href="https://mutants.rs/">cargo-mutants (Rust)</a></li>
+<li>TLA+: <a rel="external" href="https://lamport.azurewebsites.net/tla/tla.html">The TLA+ Home Page</a></li>
+<li>Proof assistants: <a rel="external" href="https://lean-lang.org/">Lean</a></li>
+<li>SMT solvers: <a rel="external" href="https://github.com/Z3Prover/z3">Z3</a></li>
+<li>Deterministic simulation: <a rel="external" href="https://apple.github.io/foundationdb/testing.html">FoundationDB Simulation and Testing</a>, <a rel="external" href="https://antithesis.com/">Antithesis</a></li>
+</ul>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="en" data-privacy="https://secu-cat.com/en/privacy">
+  <h2 class="comments-title">Comments</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"See all","backlinks":"Linked from","c_confirm_delete":"Delete this comment?","c_delete":"Delete","c_empty":"No comments yet.","c_load_error":"Could not load the comments.","c_login":"Sign in with Kakao to comment","c_login_failed":"Sign-in failed. Please try again.","c_logout":"Sign out","c_notice":"Only your Kakao member number, nickname and comment are stored. Deleting a comment removes them.","c_placeholder":"Leave a comment (up to 1000 characters).","c_send_error":"Could not post the comment.","c_signed_in":"Signed in as NAME.","c_slow":"Please wait a moment before posting again.","c_submit":"Post","c_title":"Comments","count":"N posts","explorer":"Posts","home":"Home","no_results":"No matching posts.","not_found":"This page does not exist.","privacy":"Privacy","read_time":"N min read","search":"Search","tag_desc":"Posts tagged 'TAG' on Security Cat, newest first.","tagline":"A blog on security study and security news","tags":"Tags","tags_desc":"All tags used on the Security Cat blog.","theme":"Light · dark","toc":"Contents"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>Linked from</h3>
+  <ul><li><a href="https://secu-cat.com/en/">Security Cat</a></li></ul>
+</section>
+
+    <footer>© 2026 Security Cat · <a href="https://secu-cat.com/en/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/en/privacy">Privacy</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="Contents">
+  <h3>Contents</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#0-why-drop-the-term-software-factory" data-for="0-why-drop-the-term-software-factory">0. Why drop the term &quot;software factory&quot;</a></li><li class="depth-2"><a href="#1-codebase-shape-make-the-right-thing-the-easy-thing" data-for="1-codebase-shape-make-the-right-thing-the-easy-thing">1. Codebase shape: make the right thing the easy thing</a></li><li class="depth-3"><a href="#1-codebase-shape-make-the-right-thing-the-easy-thing--type-systems-make-illegal-states-unrepresentable" data-for="1-codebase-shape-make-the-right-thing-the-easy-thing--type-systems-make-illegal-states-unrepresentable">Type systems, &quot;make illegal states unrepresentable&quot;</a></li><li class="depth-3"><a href="#1-codebase-shape-make-the-right-thing-the-easy-thing--refinement-types" data-for="1-codebase-shape-make-the-right-thing-the-easy-thing--refinement-types">Refinement types</a></li><li class="depth-3"><a href="#1-codebase-shape-make-the-right-thing-the-easy-thing--refactoring-deep-modules-clear-module-boundaries" data-for="1-codebase-shape-make-the-right-thing-the-easy-thing--refactoring-deep-modules-clear-module-boundaries">Refactoring, deep modules, clear module boundaries</a></li><li class="depth-3"><a href="#1-codebase-shape-make-the-right-thing-the-easy-thing--codemods-for-repo-wide-changes" data-for="1-codebase-shape-make-the-right-thing-the-easy-thing--codemods-for-repo-wide-changes">Codemods for repo-wide changes</a></li><li class="depth-3"><a href="#1-codebase-shape-make-the-right-thing-the-easy-thing--delete-dead-code-and-legacy-apis" data-for="1-codebase-shape-make-the-right-thing-the-easy-thing--delete-dead-code-and-legacy-apis">Delete dead code and legacy APIs</a></li><li class="depth-2"><a href="#2-static-analysis-catch-it-before-it-runs" data-for="2-static-analysis-catch-it-before-it-runs">2. Static analysis: catch it before it runs</a></li><li class="depth-3"><a href="#2-static-analysis-catch-it-before-it-runs--type-checking-custom-lint-rules-formatters" data-for="2-static-analysis-catch-it-before-it-runs--type-checking-custom-lint-rules-formatters">Type checking, custom lint rules, formatters</a></li><li class="depth-3"><a href="#2-static-analysis-catch-it-before-it-runs--architecture-and-import-boundary-checks-dependency-rules" data-for="2-static-analysis-catch-it-before-it-runs--architecture-and-import-boundary-checks-dependency-rules">Architecture and import-boundary checks, dependency rules</a></li><li class="depth-3"><a href="#2-static-analysis-catch-it-before-it-runs--dead-code-and-unused-export-detection" data-for="2-static-analysis-catch-it-before-it-runs--dead-code-and-unused-export-detection">Dead code and unused-export detection</a></li><li class="depth-2"><a href="#3-testing-check-behavior-on-examples" data-for="3-testing-check-behavior-on-examples">3. Testing: check behavior on examples</a></li><li class="depth-3"><a href="#3-testing-check-behavior-on-examples--mostly-integration-and-end-to-end-tests" data-for="3-testing-check-behavior-on-examples--mostly-integration-and-end-to-end-tests">Mostly integration and end-to-end tests</a></li><li class="depth-3"><a href="#3-testing-check-behavior-on-examples--snapshotexpect-tests-golden-tests" data-for="3-testing-check-behavior-on-examples--snapshotexpect-tests-golden-tests">Snapshot/expect tests, golden tests</a></li><li class="depth-3"><a href="#3-testing-check-behavior-on-examples--property-based-testing-fuzzing" data-for="3-testing-check-behavior-on-examples--property-based-testing-fuzzing">Property-based testing, fuzzing</a></li><li class="depth-3"><a href="#3-testing-check-behavior-on-examples--model-based-testing-differential-testing-contract-tests" data-for="3-testing-check-behavior-on-examples--model-based-testing-differential-testing-contract-tests">Model-based testing, differential testing, contract tests</a></li><li class="depth-3"><a href="#3-testing-check-behavior-on-examples--mutation-testing" data-for="3-testing-check-behavior-on-examples--mutation-testing">Mutation testing</a></li><li class="depth-2"><a href="#4-formal-methods-prove-behavior-on-all-inputs" data-for="4-formal-methods-prove-behavior-on-all-inputs">4. Formal methods: prove behavior on all inputs</a></li><li class="depth-3"><a href="#4-formal-methods-prove-behavior-on-all-inputs--model-checking-with-tla" data-for="4-formal-methods-prove-behavior-on-all-inputs--model-checking-with-tla">Model checking with TLA+</a></li><li class="depth-3"><a href="#4-formal-methods-prove-behavior-on-all-inputs--proof-assistants-lean-coq" data-for="4-formal-methods-prove-behavior-on-all-inputs--proof-assistants-lean-coq">Proof assistants (Lean, Coq)</a></li><li class="depth-3"><a href="#4-formal-methods-prove-behavior-on-all-inputs--smt-solvers-z3-design-by-contract" data-for="4-formal-methods-prove-behavior-on-all-inputs--smt-solvers-z3-design-by-contract">SMT solvers (Z3), design by contract</a></li><li class="depth-2"><a href="#5-runtime-see-what-actually-happens" data-for="5-runtime-see-what-actually-happens">5. Runtime: see what actually happens</a></li><li class="depth-3"><a href="#5-runtime-see-what-actually-happens--runtime-verification-assertions-invariants" data-for="5-runtime-see-what-actually-happens--runtime-verification-assertions-invariants">Runtime verification, assertions, invariants</a></li><li class="depth-3"><a href="#5-runtime-see-what-actually-happens--deterministic-simulation-testing-dst-record-and-replay" data-for="5-runtime-see-what-actually-happens--deterministic-simulation-testing-dst-record-and-replay">Deterministic simulation testing (DST), record and replay</a></li><li class="depth-3"><a href="#5-runtime-see-what-actually-happens--observability-and-tracing-feature-flags-canary-releases" data-for="5-runtime-see-what-actually-happens--observability-and-tracing-feature-flags-canary-releases">Observability and tracing, feature flags, canary releases</a></li><li class="depth-2"><a href="#6-the-feedback-loop-make-all-of-the-above-usable-by-agents" data-for="6-the-feedback-loop-make-all-of-the-above-usable-by-agents">6. The feedback loop: make all of the above usable by agents</a></li><li class="depth-3"><a href="#6-the-feedback-loop-make-all-of-the-above-usable-by-agents--ci-gates" data-for="6-the-feedback-loop-make-all-of-the-above-usable-by-agents--ci-gates">CI gates</a></li><li class="depth-3"><a href="#6-the-feedback-loop-make-all-of-the-above-usable-by-agents--hermetic-reproducible-builds" data-for="6-the-feedback-loop-make-all-of-the-above-usable-by-agents--hermetic-reproducible-builds">Hermetic, reproducible builds</a></li><li class="depth-3"><a href="#6-the-feedback-loop-make-all-of-the-above-usable-by-agents--sandboxed-environments" data-for="6-the-feedback-loop-make-all-of-the-above-usable-by-agents--sandboxed-environments">Sandboxed environments</a></li><li class="depth-3"><a href="#6-the-feedback-loop-make-all-of-the-above-usable-by-agents--fast-test-loops" data-for="6-the-feedback-loop-make-all-of-the-above-usable-by-agents--fast-test-loops">Fast test loops</a></li><li class="depth-3"><a href="#6-the-feedback-loop-make-all-of-the-above-usable-by-agents--evals" data-for="6-the-feedback-loop-make-all-of-the-above-usable-by-agents--evals">Evals</a></li><li class="depth-2"><a href="#7-agent-judgment-only-for-what-tools-cannot-decide" data-for="7-agent-judgment-only-for-what-tools-cannot-decide">7. Agent judgment: only for what tools cannot decide</a></li><li class="depth-3"><a href="#7-agent-judgment-only-for-what-tools-cannot-decide--practice-moving-judgment-into-determinism" data-for="7-agent-judgment-only-for-what-tools-cannot-decide--practice-moving-judgment-into-determinism">Practice moving judgment into determinism</a></li><li class="depth-2"><a href="#8-from-a-security-point-of-view" data-for="8-from-a-security-point-of-view">8. From a security point of view</a></li><li class="depth-3"><a href="#8-from-a-security-point-of-view--static-analysis-sast" data-for="8-from-a-security-point-of-view--static-analysis-sast">Static analysis (SAST)</a></li><li class="depth-3"><a href="#8-from-a-security-point-of-view--sandboxes" data-for="8-from-a-security-point-of-view--sandboxes">Sandboxes</a></li><li class="depth-3"><a href="#8-from-a-security-point-of-view--types-that-make-illegal-states-unrepresentable" data-for="8-from-a-security-point-of-view--types-that-make-illegal-states-unrepresentable">Types that make illegal states unrepresentable</a></li><li class="depth-3"><a href="#8-from-a-security-point-of-view--exam-notes-korean-information-security-engineer-exam" data-for="8-from-a-security-point-of-view--exam-notes-korean-information-security-engineer-exam">Exam notes: Korean Information Security Engineer exam</a></li><li class="depth-3"><a href="#8-from-a-security-point-of-view--static-analysis-sast-2" data-for="8-from-a-security-point-of-view--static-analysis-sast-2">Static analysis (SAST)</a></li><li class="depth-3"><a href="#8-from-a-security-point-of-view--fuzzing" data-for="8-from-a-security-point-of-view--fuzzing">Fuzzing</a></li><li class="depth-3"><a href="#8-from-a-security-point-of-view--secure-coding" data-for="8-from-a-security-point-of-view--secure-coding">Secure coding</a></li><li class="depth-3"><a href="#8-from-a-security-point-of-view--formal-verification-formal-methods" data-for="8-from-a-security-point-of-view--formal-verification-formal-methods">Formal verification (formal methods)</a></li><li class="depth-2"><a href="#wrap-up" data-for="wrap-up">Wrap-up</a></li><li class="depth-2"><a href="#references" data-for="references">References</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

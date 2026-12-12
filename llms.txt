@@ -1,0 +1,40 @@
+# 보안하는 고양이 · Security Cat
+
+> 보안을 공부하며 정보보안기사 자격증 준비, 요즘 보안 소식, Rust 공부를 기록하는 블로그.
+
+보안을 공부하며 정보보안기사 자격증 준비 과정, 요즘 보안 소식, Rust를 익히는 과정을 기록하는 블로그입니다. AI 에이전트와 형식 검증처럼 보안과 맞닿은 개발 이야기도 함께 씁니다.
+
+## 한국어 글
+
+- [폐쇄망 AI는 오픈 모델로, 팔란티어는 그 위에](https://secu-cat.com/ko/03.-보안-동향/2026-12-12-폐쇄망-ai는-오픈-모델로,-팔란티어는-그-위에) (2026-12-12): 회사 서버 안에서 인터넷을 끊고 AI를 쓰려면 왜 미국산 오픈 모델이 현실적인지, 그리고 팔란티어 AIP가 그 구조에서 어떤 자리를 차지하는지 정리했습니다.
+- [Anthropic, 정렬·AI R&D 위험 평가를 올렸습니다](https://secu-cat.com/ko/ai-에이전트/2026-12-11-anthropic-위험-보고서-업데이트) (2026-12-11): Anthropic이 8월 위험 보고서의 평가를 고쳐, 정렬 실패 위험을 '낮음'으로, AI 연구 자동화 위험을 '불확실'로 올리고 다음 모델 사전학습을 1월로 미뤘습니다.
+- [린(Lean) 코드를 공부해야 하는 이유: 법의 허점까지 증명하는 시대](https://secu-cat.com/ko/형식-검증/2026-12-10-lean을-공부해야-하는-이유) (2026-12-10): 테스트는 고른 예만 확인하고, Lean 증명은 모든 경우를 확인합니다. 법의 허점을 정리로 증명한 global-law 저장소와 AWS Cedar 사례로 Lean을 공부할 이유를 정리했습니다.
+- ['소프트웨어 팩토리' 대신: 에이전트 결과를 좋게 만드는 구체적인 기법들](https://secu-cat.com/ko/ai-에이전트/2026-12-08-소프트웨어-팩토리-대신-구체적인-기법) (2026-12-08): AI 에이전트의 판단에 맡기던 일을 타입·린트·테스트·검증 같은 결정론적 도구로 옮기는 기법을 7단계로 정리했다.
+- [LG에너지솔루션 랜섬웨어 공격 정리 (2026년 12월)](https://secu-cat.com/ko/03.-보안-동향/2026-12-07-lg에너지솔루션-랜섬웨어-공격) (2026-12-07): LG에너지솔루션 랜섬웨어 추정 공격과 전 세계 생산 중단(2026년 12월)을 확인된 사실만으로 정리.
+- [최근 보안 동향 (2026년 11월 ~ 12월 초)](https://secu-cat.com/ko/03.-보안-동향/2026-12-06-최근-보안-동향) (2026-12-06): 2026년 11월~12월 초 보안 동향. 국내 개인정보 유출, 인증·API 관리 제품 취약점, AI로 자동화되는 랜섬웨어.
+- [RSA 쓰는 사람을 위한 양자내성암호(PQC) 전환 가이드](https://secu-cat.com/ko/암호/2026-12-06-rsa에서-양자내성암호로-바꾸는-법) (2026-12-06): RSA에서 양자내성암호(PQC)로 옮기는 순서. 키 교환은 하이브리드로 바로 켜고, 서명·인증서는 교체를 준비한다.
+
+## English posts
+
+- [Air-Gapped AI Runs on Open Models, and Palantir Sits on Top](https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir) (2026-12-12): Why US open-weight models are the realistic choice for running AI on company servers with the internet cut off, and where Palantir AIP fits in that picture.
+- [Anthropic Raises Its Alignment and AI R&D Risk Assessments](https://secu-cat.com/en/ai-agents/anthropic-risk-report-update) (2026-12-11): Anthropic revised its August Risk Report: misalignment risk is now 'low', automated AI R&D risk is 'uncertain', and pretraining of its next model is delayed to January.
+- [Why Learn Lean: Proving Even the Loopholes in Law](https://secu-cat.com/en/formal-verification/why-learn-lean) (2026-12-10): Tests check the cases you pick; a Lean proof checks every case. Why Lean is worth learning, through the global-law repository's proofs about flaws in law and AWS Cedar.
+- [Instead of a 'Software Factory': Concrete Techniques for Better Agent Results](https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory) (2026-12-08): Seven layers of techniques that move work from an AI agent's judgment into deterministic tools: types, lints, tests, verification and more.
+- [The LG Energy Solution Ransomware Attack (December 2026)](https://secu-cat.com/en/security-news/lg-energy-solution-ransomware-attack) (2026-12-07): The suspected ransomware attack on LG Energy Solution on December 6, 2026 and the halt of its global production, using only facts confirmed in reports: timeline, affiliates, why the plants stopped, similar cases and lessons.
+- [Recent Security Trends (November – early December 2026)](https://secu-cat.com/en/security-news/security-news-november-december-2026) (2026-12-06): Security news from November to early December 2026: personal data breaches in Korea, flaws in authentication and API management products that attackers are already using, and ransomware moving to AI agents that run the whole attack.
+- [A Post-Quantum Cryptography (PQC) Migration Guide for RSA Users](https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration) (2026-12-06): How to move from RSA to post-quantum cryptography (PQC): turn on hybrid key exchange (X25519 + ML-KEM) now, and list your signatures and certificates so you are ready to replace them.
+
+## 日本語の記事
+
+- [閉域網のAIはオープンモデルで、パランティアはその上に](https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir) (2026-12-12): 社内サーバーでインターネットを切ってAIを使うなら、なぜ米国製オープンモデルが現実的なのか。そしてパランティアAIPがその構図のどこに位置するのかを整理しました。
+- [Anthropic、アラインメントとAI R&Dのリスク評価を引き上げ](https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update) (2026-12-11): Anthropicが8月のリスクレポートを改訂し、ミスアラインメントのリスクを「低」、AI研究自動化のリスクを「不確実」に引き上げ、次のモデルの事前学習を1月に延期しました。
+- [Lean を学ぶ理由：法の抜け穴まで証明する時代](https://secu-cat.com/ja/formal-verification/why-learn-lean) (2026-12-10): テストは選んだ例だけを確かめ、Lean の証明はすべての場合を確かめる。法の欠陥を定理として証明した global-law と AWS Cedar の例から、Lean を学ぶ理由をまとめた。
+- [「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法](https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory) (2026-12-08): AIエージェントの判断に任せていた仕事を、型・リント・テスト・検証などの決定的なツールに移す技法を7段階で整理。
+- [LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）](https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack) (2026-12-07): LGエナジーソリューションへのランサムウェアとみられる攻撃と世界の生産停止(2026年12月)を、確認された事実だけで整理。
+- [最近のセキュリティ動向（2026年11月〜12月初め）](https://secu-cat.com/ja/security-news/security-news-november-december-2026) (2026-12-06): 2026年11月〜12月初めのセキュリティ動向。韓国の個人情報流出、認証・API管理製品の脆弱性、AIで自動化するランサムウェア。
+- [RSAを使っている人のための耐量子暗号（PQC）移行ガイド](https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration) (2026-12-06): RSAから耐量子暗号(PQC)へ移る手順。鍵交換はハイブリッドをすぐ有効にし、署名・証明書は入れ替えに備える。
+
+## Optional
+
+- [Sitemap](https://secu-cat.com/sitemap.xml)
+- [RSS (한국어)](https://secu-cat.com/ko/index.xml)

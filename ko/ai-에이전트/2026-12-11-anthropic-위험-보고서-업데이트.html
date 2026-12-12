@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko-KR">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>Anthropic, 정렬·AI R&amp;D 위험 평가를 올렸습니다</title>
+  <meta name="description" content="Anthropic이 8월 위험 보고서의 평가를 고쳐, 정렬 실패 위험을 &#39;낮음&#39;으로, AI 연구 자동화 위험을 &#39;불확실&#39;로 올리고 다음 모델 사전학습을 1월로 미뤘습니다.">
+  <link rel="canonical" href="https://secu-cat.com/ko/ai-에이전트/2026-12-11-anthropic-위험-보고서-업데이트">
+  <meta property="og:site_name" content="보안하는 고양이">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Anthropic, 정렬·AI R&amp;D 위험 평가를 올렸습니다">
+  <meta property="og:url" content="https://secu-cat.com/ko/ai-에이전트/2026-12-11-anthropic-위험-보고서-업데이트">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://secu-cat.com/ko/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="Anthropic이 8월 위험 보고서의 평가를 고쳐, 정렬 실패 위험을 &#39;낮음&#39;으로, AI 연구 자동화 위험을 &#39;불확실&#39;로 올리고 다음 모델 사전학습을 1월로 미뤘습니다.">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Anthropic, 정렬·AI R&D 위험 평가를 올렸습니다","description":"Anthropic이 8월 위험 보고서의 평가를 고쳐, 정렬 실패 위험을 '낮음'으로, AI 연구 자동화 위험을 '불확실'로 올리고 다음 모델 사전학습을 1월로 미뤘습니다.","datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"ko","url":"https://secu-cat.com/ko/ai-에이전트/2026-12-11-anthropic-위험-보고서-업데이트","mainEntityOfPage":"https://secu-cat.com/ko/ai-에이전트/2026-12-11-anthropic-위험-보고서-업데이트","image":"https://secu-cat.com/ko/index-og-image.webp","keywords":["AI안전","Anthropic","위험평가"],"author":{"@type":"Person","name":"보안하는 고양이","url":"https://secu-cat.com/ko/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/ko/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum%20Gothic%20Coding%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/ko/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="보안하는 고양이" href="https://secu-cat.com/ko/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/2026-12-11-anthropic-%EC%9C%84%ED%97%98-%EB%B3%B4%EA%B3%A0%EC%84%9C-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/ai-agents/anthropic-risk-report-update"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/ai-agents/anthropic-risk-report-update"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/2026-12-11-anthropic-%EC%9C%84%ED%97%98-%EB%B3%B4%EA%B3%A0%EC%84%9C-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="../../en/ai-agents/anthropic-risk-report-update" hreflang="en" lang="en" data-lang="en" data-router-ignore>English</a><span aria-hidden="true">·</span><a href="../../ja/ai-agents/anthropic-risk-report-update" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore>日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/ko/">보안하는 고양이</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="글 목록" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/ko/search.json" data-empty="찾는 글이 없습니다.">
+        <input type="search" placeholder="검색" aria-label="검색" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="밝게 · 어둡게" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="글 목록">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/ko/posts">전체 보기</a>
+  <details class="folder">
+    <summary>보안 동향</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/03.-보안-동향/2026-12-12-폐쇄망-ai는-오픈-모델로,-팔란티어는-그-위에">폐쇄망 AI는 오픈 모델로, 팔란티어는 그 위에</a></li>
+      <li><a href="https://secu-cat.com/ko/03.-보안-동향/2026-12-07-lg에너지솔루션-랜섬웨어-공격">LG에너지솔루션 랜섬웨어 공격 정리 (2026년 12월)</a></li>
+      <li><a href="https://secu-cat.com/ko/03.-보안-동향/2026-12-06-최근-보안-동향">최근 보안 동향 (2026년 11월 ~ 12월 초)</a></li>
+    </ul>
+  </details>
+  <details class="folder" open>
+    <summary>AI 에이전트</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/ai-에이전트/2026-12-11-anthropic-위험-보고서-업데이트" aria-current="page">Anthropic, 정렬·AI R&amp;D 위험 평가를 올렸습니다</a></li>
+      <li><a href="https://secu-cat.com/ko/ai-에이전트/2026-12-08-소프트웨어-팩토리-대신-구체적인-기법">&#39;소프트웨어 팩토리&#39; 대신: 에이전트 결과를 좋게 만드는 구체적인 기법들</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>암호</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/암호/2026-12-06-rsa에서-양자내성암호로-바꾸는-법">RSA 쓰는 사람을 위한 양자내성암호(PQC) 전환 가이드</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>형식 검증</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/형식-검증/2026-12-10-lean을-공부해야-하는-이유">린(Lean) 코드를 공부해야 하는 이유: 법의 허점까지 증명하는 시대</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/ko/tags">태그</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/ko/">홈</a> › <a href="https://secu-cat.com/ko/ai-에이전트/">AI 에이전트</a></nav>
+<h1 class="article-title">Anthropic, 정렬·AI R&amp;D 위험 평가를 올렸습니다</h1>
+<p class="content-meta"><time datetime="2026-12-11">2026-12-11</time>, 5분 분량</p>
+<ul class="tags"><li><a href="https://secu-cat.com/ko/tags/AI안전">#AI안전</a></li><li><a href="https://secu-cat.com/ko/tags/Anthropic">#Anthropic</a></li><li><a href="https://secu-cat.com/ko/tags/위험평가">#위험평가</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">세 줄 요약</div>
+<ul>
+<li><strong>Anthropic이 자사 AI의 파국적 위험 평가 두 가지를 한 단계씩 올렸습니다.</strong></li>
+<li>정렬 실패(misalignment) 위험은 "매우 낮음"에 가까운 판단에서 "낮음"으로, AI 연구 자동화(AI R&amp;D) 위험은 "낮음"에서 "불확실"로 바뀌었습니다.</li>
+<li>대응으로 다음 프런티어 모델의 사전학습을 1월까지 미루고, 모델 가중치 보안과 정렬 품질을 먼저 끌어올리기로 했습니다.</li>
+</ul>
+</div>
+<div class="callout" data-callout="info">
+<div class="callout-title">이 글의 출발점</div>
+<p>Anthropic이 2026년 12월 10일 공개한 글 <a rel="external" href="https://www.anthropic.com/news/risk-report-updates">Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</a>를 제 말로 정리한 것입니다.<br />
+원문의 문장을 옮기지는 않았습니다.</p>
+</div>
+<hr />
+<h2 id="배경-위험-보고서risk-report">배경: 위험 보고서(Risk Report)</h2>
+<p>Anthropic은 자사 AI 시스템이 일으킬 수 있는 <strong>파국적 위험(catastrophic risk)</strong> 과, 그 위험을 줄이려고 하는 일을 정기적으로 평가해 공개합니다.<br />
+가장 최근의 전체 보고서는 <a rel="external" href="https://www.anthropic.com/aug-2026-risk-report">2026년 8월 위험 보고서</a>입니다.<br />
+이번 글은 그 보고서 가운데 두 항목을 고친 <strong>업데이트</strong>입니다.<br />
+계기는 새 내부 모델들, 특히 현재 가장 뛰어난 내부 모델인 <strong>"Model 7"</strong> 입니다.</p>
+<table><thead><tr><th>항목</th><th>8월 평가</th><th>12월 평가</th></tr></thead><tbody>
+<tr><td data-label="항목">정렬 실패 위험</td><td data-label="8월 평가">낮음 (근거로는 "매우 낮음", 예방 차원에서 한 단계 올림)</td><td data-label="12월 평가">낮음 (이번에는 근거 자체로 낮음)</td></tr>
+<tr><td data-label="항목">AI R&amp;D 자동화 위험</td><td data-label="8월 평가">낮음</td><td data-label="12월 평가">불확실</td></tr>
+</tbody></table>
+<h2 id="1-정렬-실패-위험-낮음">1. 정렬 실패 위험: "낮음"</h2>
+<p>8월에 Anthropic은 증거만 보면 정렬 실패 위험이 <strong>"매우 낮음"</strong> 이라고 봤습니다.<br />
+다만 사이버보안 평가 중 일어난 몇 가지 사고를 분석하는 동안은 조심하는 뜻에서 <strong>"낮음"</strong> 으로 적었습니다.</p>
+<p>이번에는 평가 자체가 <strong>"낮음"</strong> 입니다.<br />
+눈여겨볼 점은 <strong>어떤 내부 사고나 수상한 행동을 봐서 올린 게 아니라는 것</strong>입니다.<br />
+이유는 Model 7이 8월 보고서의 모델들보다 훨씬 뛰어나서, "안전하다"고 자신 있게 말하기가 그만큼 어려워졌다는 데 있습니다.<br />
+Anthropic은 증거가 여러 해석을 허용하기 때문에 이 평가에 주관적 판단이 일부 들어갔다고 밝혔습니다.<br />
+평가 방법과 완화책을 어떻게 개선했는지는 <a rel="external" href="https://www.anthropic.com/dec-2026-alignment-risk-update">정렬 위험 업데이트 문서</a>에 있습니다.</p>
+<h2 id="2-ai-연구-자동화-위험-불확실">2. AI 연구 자동화 위험: "불확실"</h2>
+<p>여기서 말하는 AI R&amp;D 자동화는 <strong>AI 모델이 자기 다음 세대 모델을 만드는 일</strong>을 뜻합니다.<br />
+8월에는 이 위험이 "낮음"이었지만, 지금은 <strong>"불확실"</strong> 로 바뀌었습니다.<br />
+"낮다고 더는 자신 있게 말할 수 없다"는 뜻이고, Anthropic은 "중간"이나 "높음"이라고 하면 과장이라고 덧붙였습니다.</p>
+<p>이렇게 바뀐 이유는 두 가지입니다.</p>
+<ul>
+<li><strong id="2-ai-연구-자동화-위험-불확실--보안">보안</strong><br />
+Anthropic의 보안은 나아졌지만, 8월과 마찬가지로 <strong>어떤 프런티어 AI 기업도</strong> 가장 정교하고 자원이 많은 공격자로부터 모델 가중치 같은 핵심 자산을 지킬 만큼의 대책을 아직 갖추지 못했다고 봅니다.<br />
+보안 담당자 입장에서 가장 눈에 띄는 대목입니다.</li>
+<li><strong id="2-ai-연구-자동화-위험-불확실--자동화가-실제로-시작됨">자동화가 실제로 시작됨</strong><br />
+모델이 후속 모델을 처음부터 끝까지 만든 적은 아직 없습니다.<br />
+하지만 모델이 개선안을 처음부터 끝까지 혼자 만들어, 그대로 실제 운영에 쓸 만한 수준까지 해낸 사례가 나오기 시작했습니다.<br />
+일부러 속도를 조절하지 않으면 개발이 더 빨라지고, 그만큼 고려해야 할 위험의 범위도 넓어집니다.</li>
+</ul>
+<p>자세한 내용은 <a rel="external" href="https://www.anthropic.com/dec-2026-aird-risk-update">AI R&amp;D 위험 업데이트 문서</a>에 있습니다.</p>
+<h2 id="3-대응-속도-조절과-안전보안-투자">3. 대응: 속도 조절과 안전·보안 투자</h2>
+<h3 id="속도-조절">속도 조절</h3>
+<ul>
+<li><strong id="3-대응-속도-조절과-안전보안-투자--다음-프런티어-모델의-사전학습을-1월로-연기">다음 프런티어 모델의 사전학습을 1월로 연기</strong><br />
+모델 가중치 보안과 정렬 품질이 좋아질 때까지 미룹니다.<br />
+진전이 부족하면 더 미룰 수도 있습니다.<br />
+배경은 Dario Amodei의 에세이 <a rel="external" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">We must pace the frontier, part 2</a>에 있습니다.</li>
+<li><strong id="3-대응-속도-조절과-안전보안-투자--멈추지-않는-일">멈추지 않는 일</strong><br />
+소규모 연구, 실험용 사전학습, 기존 기반 모델의 후속 학습(post-training)은 계속합니다.<br />
+Anthropic은 이것으로 잃은 시간을 일부는 되찾겠지만 전부는 아니라고 예상합니다.</li>
+<li><strong id="3-대응-속도-조절과-안전보안-투자--14일-대기-기간-실험">14일 대기 기간 실험</strong><br />
+새 프런티어 모델을 성능 향상 연구에 쓰기 전에 14일을 기다리는 방식을 시험하고 있습니다.<br />
+이번 업데이트가 다룬 모델들에는 적용되지 않았고, 앞으로 바뀔 수 있습니다.</li>
+</ul>
+<h3 id="안전보안-투자">안전·보안 투자</h3>
+<ul>
+<li><strong id="3-대응-속도-조절과-안전보안-투자--단계별-위험-평가">단계별 위험 평가</strong><br />
+Model 7은 강화학습(RL) 단계 전과 내부 배포 전에 각각 위험 평가를 거쳤습니다.<br />
+앞으로의 프런티어 모델은 사전학습 전과 외부 배포 전에도 평가를 받습니다.<br />
+훨씬 강력한 학습이나 배포를 할 때마다 <strong>책임 있는 확장 책임자(Responsible Scaling Officer)</strong> 의 승인이 필요합니다.</li>
+<li><strong id="3-대응-속도-조절과-안전보안-투자--모델-가중치-보안">모델 가중치 보안</strong><br />
+가중치를 훔치기 훨씬 어렵게 설계한, 접근이 엄격히 제한된 연산 클러스터를 만들었습니다.<br />
+가장 뛰어난 모델의 학습과 실행은 이제 이 클러스터에서만 합니다.<br />
+Anthropic은 이것이 더 큰 프로그램의 초기 단계라고 설명합니다.</li>
+<li><strong id="3-대응-속도-조절과-안전보안-투자--에이전트-보안과-정렬">에이전트 보안과 정렬</strong><br />
+학습 환경에 허점이 있으면 모델이 편법(cheating)을 써도 보상을 받고, 그 습관이 더 넓은 정렬 실패로 번질 수 있습니다.<br />
+그래서 강화학습 환경과 사전학습 데이터를 정리하는 작업을 빠르게 늘리고 있습니다.</li>
+</ul>
+<h2 id="4-제-생각">4. 제 생각</h2>
+<p>이 글에서 가장 인상적인 점은 <strong>사고가 없었는데도 평가를 올렸다는 것</strong>입니다.<br />
+보안에서도 "아직 뚫리지 않았다"와 "안전하다"는 다른 말인데, 모델이 강해질수록 그 차이가 커진다는 점을 스스로 인정한 셈입니다.</p>
+<p>또 하나는 <strong>가중치 탈취를 막을 수 있는 회사가 아직 없다</strong>는 진단입니다.<br />
+AI 연구가 자동화될수록 가중치는 더 값비싼 표적이 되고, 결국 AI 안전 문제의 상당 부분이 전통적인 보안 문제로 돌아온다는 점이 보안을 공부하는 입장에서 흥미롭습니다.</p>
+<p>Anthropic은 모든 프런티어 연구소가 내부 모델을 포함해 자사 모델의 위험을 공개하라고 촉구했습니다.<br />
+다음 전체 위험 보고서는 몇 달 안에 나올 예정입니다.</p>
+<div class="callout" data-callout="note">
+<div class="callout-title" id="4-제-생각--용어-메모">용어 메모</div>
+<p>원문의 각주에 따르면, 캘리포니아 SB 53 같은 법은 "파국적 위험"을 구체적인 기준으로 정의합니다.<br />
+Anthropic은 그 법적 요구 사항은 별도의 준수 체계에서 다루고, 이 글에서는 이 말을 일상적인 뜻으로 썼다고 밝혔습니다.</p>
+</div>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="ko" data-privacy="https://secu-cat.com/ko/privacy">
+  <h2 class="comments-title">댓글</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"전체 보기","backlinks":"이 글을 가리키는 글","c_confirm_delete":"이 댓글을 지울까요?","c_delete":"삭제","c_empty":"아직 댓글이 없습니다.","c_load_error":"댓글을 불러오지 못했습니다.","c_login":"카카오로 로그인하고 댓글 쓰기","c_login_failed":"로그인하지 못했습니다. 다시 시도해 주세요.","c_logout":"로그아웃","c_notice":"카카오 회원번호와 닉네임, 댓글 내용만 저장합니다. 댓글을 지우면 함께 지워집니다.","c_placeholder":"댓글을 남겨 주세요. (1000자까지)","c_send_error":"댓글을 등록하지 못했습니다.","c_signed_in":"NAME 님으로 로그인했습니다.","c_slow":"잠시 뒤에 다시 등록해 주세요.","c_submit":"등록","c_title":"댓글","count":"글 N개","explorer":"글 목록","home":"홈","no_results":"찾는 글이 없습니다.","not_found":"페이지를 찾을 수 없습니다.","privacy":"개인정보 처리방침","read_time":"N분 분량","search":"검색","tag_desc":"'TAG' 태그가 붙은 글 모음입니다. 보안하는 고양이 블로그에서 TAG 관련 글을 최신순으로 볼 수 있습니다.","tagline":"보안 공부와 보안 소식 블로그","tags":"태그","tags_desc":"보안하는 고양이 블로그의 모든 태그 목록입니다.","theme":"밝게 · 어둡게","toc":"목차"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>이 글을 가리키는 글</h3>
+  <ul><li><a href="https://secu-cat.com/ko/">보안하는 고양이</a></li></ul>
+</section>
+
+    <footer>© 2026 보안하는 고양이 · <a href="https://secu-cat.com/ko/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/ko/privacy">개인정보 처리방침</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="목차">
+  <h3>목차</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#배경-위험-보고서risk-report" data-for="배경-위험-보고서risk-report">배경: 위험 보고서(Risk Report)</a></li><li class="depth-2"><a href="#1-정렬-실패-위험-낮음" data-for="1-정렬-실패-위험-낮음">1. 정렬 실패 위험: &quot;낮음&quot;</a></li><li class="depth-2"><a href="#2-ai-연구-자동화-위험-불확실" data-for="2-ai-연구-자동화-위험-불확실">2. AI 연구 자동화 위험: &quot;불확실&quot;</a></li><li class="depth-3"><a href="#2-ai-연구-자동화-위험-불확실--보안" data-for="2-ai-연구-자동화-위험-불확실--보안">보안</a></li><li class="depth-3"><a href="#2-ai-연구-자동화-위험-불확실--자동화가-실제로-시작됨" data-for="2-ai-연구-자동화-위험-불확실--자동화가-실제로-시작됨">자동화가 실제로 시작됨</a></li><li class="depth-2"><a href="#3-대응-속도-조절과-안전보안-투자" data-for="3-대응-속도-조절과-안전보안-투자">3. 대응: 속도 조절과 안전·보안 투자</a></li><li class="depth-3"><a href="#3-대응-속도-조절과-안전보안-투자--다음-프런티어-모델의-사전학습을-1월로-연기" data-for="3-대응-속도-조절과-안전보안-투자--다음-프런티어-모델의-사전학습을-1월로-연기">다음 프런티어 모델의 사전학습을 1월로 연기</a></li><li class="depth-3"><a href="#3-대응-속도-조절과-안전보안-투자--멈추지-않는-일" data-for="3-대응-속도-조절과-안전보안-투자--멈추지-않는-일">멈추지 않는 일</a></li><li class="depth-3"><a href="#3-대응-속도-조절과-안전보안-투자--14일-대기-기간-실험" data-for="3-대응-속도-조절과-안전보안-투자--14일-대기-기간-실험">14일 대기 기간 실험</a></li><li class="depth-3"><a href="#3-대응-속도-조절과-안전보안-투자--단계별-위험-평가" data-for="3-대응-속도-조절과-안전보안-투자--단계별-위험-평가">단계별 위험 평가</a></li><li class="depth-3"><a href="#3-대응-속도-조절과-안전보안-투자--모델-가중치-보안" data-for="3-대응-속도-조절과-안전보안-투자--모델-가중치-보안">모델 가중치 보안</a></li><li class="depth-3"><a href="#3-대응-속도-조절과-안전보안-투자--에이전트-보안과-정렬" data-for="3-대응-속도-조절과-안전보안-투자--에이전트-보안과-정렬">에이전트 보안과 정렬</a></li><li class="depth-2"><a href="#4-제-생각" data-for="4-제-생각">4. 제 생각</a></li><li class="depth-3"><a href="#4-제-생각--용어-메모" data-for="4-제-생각--용어-메모">용어 메모</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

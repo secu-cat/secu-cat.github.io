@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja-JP">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>最近のセキュリティ動向（2026年11月〜12月初め）</title>
+  <meta name="description" content="2026年11月〜12月初めのセキュリティ動向。韓国の個人情報流出、認証・API管理製品の脆弱性、AIで自動化するランサムウェア。">
+  <link rel="canonical" href="https://secu-cat.com/ja/security-news/security-news-november-december-2026">
+  <meta property="og:site_name" content="セキュリティ猫">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="最近のセキュリティ動向（2026年11月〜12月初め）">
+  <meta property="og:url" content="https://secu-cat.com/ja/security-news/security-news-november-december-2026">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://secu-cat.com/ja/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="2026年11月〜12月初めのセキュリティ動向。韓国の個人情報流出、認証・API管理製品の脆弱性、AIで自動化するランサムウェア。">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"最近のセキュリティ動向（2026年11月〜12月初め）","description":"2026年11月〜12月初めのセキュリティ動向。韓国の個人情報流出、認証・API管理製品の脆弱性、AIで自動化するランサムウェア。","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"ja","url":"https://secu-cat.com/ja/security-news/security-news-november-december-2026","mainEntityOfPage":"https://secu-cat.com/ja/security-news/security-news-november-december-2026","image":"https://secu-cat.com/ja/index-og-image.webp","keywords":["セキュリティ動向"],"author":{"@type":"Person","name":"セキュリティ猫","url":"https://secu-cat.com/ja/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/ja/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ%20UDGothic%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/ja/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="セキュリティ猫" href="https://secu-cat.com/ja/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/03.-%EB%B3%B4%EC%95%88-%EB%8F%99%ED%96%A5/2026-12-06-%EC%B5%9C%EA%B7%BC-%EB%B3%B4%EC%95%88-%EB%8F%99%ED%96%A5"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/security-news/security-news-november-december-2026"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/security-news/security-news-november-december-2026"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/security-news/security-news-november-december-2026"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/03.-%EB%B3%B4%EC%95%88-%EB%8F%99%ED%96%A5/2026-12-06-%EC%B5%9C%EA%B7%BC-%EB%B3%B4%EC%95%88-%EB%8F%99%ED%96%A5" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore>한국어</a><span aria-hidden="true">·</span><a href="../../en/security-news/security-news-november-december-2026" hreflang="en" lang="en" data-lang="en" data-router-ignore>English</a><span aria-hidden="true">·</span><a href="../../ja/security-news/security-news-november-december-2026" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore aria-current="true">日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/ja/">セキュリティ猫</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="記事一覧" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/ja/search.json" data-empty="該当する記事はありません。">
+        <input type="search" placeholder="検索" aria-label="検索" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="ライト · ダーク" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="記事一覧">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/ja/posts">すべて見る</a>
+  <details class="folder">
+    <summary>AIエージェント</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update">Anthropic、アラインメントとAI R&amp;Dのリスク評価を引き上げ</a></li>
+      <li><a href="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory">「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>暗号</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration">RSAを使っている人のための耐量子暗号（PQC）移行ガイド</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>形式検証</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/formal-verification/why-learn-lean">Lean を学ぶ理由：法の抜け穴まで証明する時代</a></li>
+    </ul>
+  </details>
+  <details class="folder" open>
+    <summary>セキュリティ動向</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir">閉域網のAIはオープンモデルで、パランティアはその上に</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack">LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/security-news-november-december-2026" aria-current="page">最近のセキュリティ動向（2026年11月〜12月初め）</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/ja/tags">タグ</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/ja/">ホーム</a> › <a href="https://secu-cat.com/ja/security-news/">セキュリティ動向</a></nav>
+<h1 class="article-title">最近のセキュリティ動向（2026年11月〜12月初め）</h1>
+<p class="content-meta"><time datetime="2026-12-06">2026-12-06</time>, 5分で読めます</p>
+<ul class="tags"><li><a href="https://secu-cat.com/ja/tags/セキュリティ動向">#セキュリティ動向</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">3行まとめ</div>
+<ul>
+<li>アカウントや認証情報の窃取から始まる侵害が多い。</li>
+<li>認証・API管理製品のリモートコード実行や認証回避の脆弱性が実際の攻撃に使われている。</li>
+<li>ランサムウェアは、AIエージェントが攻撃の全工程を自動で行う段階へ移りつつある。</li>
+</ul>
+</div>
+<div class="callout" data-callout="warning">
+<div class="callout-title">注意</div>
+<ul>
+<li>一部は二次的なブログやニュースまとめをもとにしているため、詳細が確定していない可能性がある。</li>
+<li>（未確認）と書いたものは特に原文の確認が必要。</li>
+</ul>
+</div>
+<hr />
+<h2 id="1-韓国国内の個人情報流出事故">1. 韓国国内の個人情報流出事故</h2>
+<table><thead><tr><th>機関・企業</th><th>発表日</th><th>被害</th><th>内容</th></tr></thead><tbody>
+<tr><td data-label="機関・企業">公訴庁</td><td data-label="発表日">12/6</td><td data-label="被害">現職・元職員 13,927人</td><td data-label="内容">職員向け福利厚生サイトが外部から攻撃を受けた。内部の事件処理システムとは分離されており、業務への影響はないと発表。氏名・所属・職級が流出し、<strong>標的型フィッシングや振り込め詐欺などの二次被害</strong>が懸念される</td></tr>
+<tr><td data-label="機関・企業">熊津シンクビッグ</td><td data-label="発表日">12/5（発生 12/3）</td><td data-label="被害">212件</td><td data-label="内容">保護者の氏名・ID、<strong>子どもの氏名・生年月日</strong>、診断履歴が流出。住民登録番号と決済情報は含まれない。個人情報保護委員会とKISAに届け出</td></tr>
+<tr><td data-label="機関・企業">その他</td><td data-label="発表日">12月初め</td><td data-label="被害">-</td><td data-label="内容">FnGuide、マッチングアプリ、平康第一教会の委託業者（4,788人）なども報道（見出しのみ確認）</td></tr>
+</tbody></table>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="1-韓国国内の個人情報流出事故--試験との関連--part-05-情報セキュリティ管理と法規">試験との関連 — PART 05 情報セキュリティ管理と法規</div>
+<ul>
+<li>流出時は<strong>情報主体への通知</strong>と<strong>個人情報保護委員会・KISAへの届け出</strong>が義務</li>
+<li>委託業者がハッキングされた場合 → <strong>受託者の管理・監督責任</strong>は委託者にもある</li>
+</ul>
+</div>
+<h2 id="2-海外の主な侵害事故">2. 海外の主な侵害事故</h2>
+<ul>
+<li><strong id="2-海外の主な侵害事故--1password1125">1Password（11/25）</strong><br />
+社員の業務用GitHubアカウントが乗っ取られ → 攻撃者が顧客アカウントの記録にまでアクセス。
+<ul>
+<li>教訓: 開発者アカウント = サプライチェーン攻撃の入口。<strong>MFAとトークン管理</strong>が要。</li>
+</ul>
+</li>
+<li><strong id="2-海外の主な侵害事故--ニトリホールディングス日本116">ニトリホールディングス（日本、11/6）</strong><br />
+管理システムへの不正アクセスで、最大<strong>3,762万件</strong>の個人情報が流出した可能性。</li>
+<li><strong id="2-海外の主な侵害事故--begetロシアのホスティング">Beget（ロシアのホスティング）</strong><br />
+攻撃者が管理層に侵入し、<strong>データ消去（ワイパー）スクリプト</strong>を実行。</li>
+<li><strong id="2-海外の主な侵害事故--easydns">easyDNS</strong><br />
+内部の監視システムから侵入 → 顧客の<strong>AWSキー</strong>を閲覧。</li>
+<li><strong id="2-海外の主な侵害事故--pcloud">pCloud</strong><br />
+ユーザーのパスワード保管庫（暗号化されたもの）が露出。</li>
+<li><strong id="2-海外の主な侵害事故--react2keysキャンペーン12月初め">React2Keysキャンペーン（12月初め）</strong><br />
+React2Shellの脆弱性を使い、400組織から5万件以上の認証情報を窃取。</li>
+<li>（未確認）米国FBI・CIAなど政府機関の侵害報道があるが、調査中で情報源の信頼性は低い。</li>
+</ul>
+<h2 id="3-実際の攻撃に使われている脆弱性cisa-kev">3. 実際の攻撃に使われている脆弱性（CISA KEV）</h2>
+<blockquote>
+<p>CISA KEV = 米国CISAが「実際に悪用されている」と確認した脆弱性の一覧。ここに載ったものは<strong>最優先でパッチを当てる対象</strong>。</p>
+</blockquote>
+<table><thead><tr><th>CVE</th><th>製品</th><th>CVSS</th><th>種類</th><th>備考</th></tr></thead><tbody>
+<tr><td data-label="CVE">CVE-2026-139934</td><td data-label="製品">Azure API Management</td><td data-label="CVSS">9.8</td><td data-label="種類">-</td><td data-label="備考">ノルウェーのエネルギー企業への攻撃に使用。パッチ期限 12/7</td></tr>
+<tr><td data-label="CVE">CVE-2026-80325, 80326</td><td data-label="製品">Ping Identity PingIDM</td><td data-label="CVSS">9.3</td><td data-label="種類">スクリプト実行、権限昇格</td><td data-label="備考">認証情報・シークレットの交換まで求められる。期限 12/7</td></tr>
+<tr><td data-label="CVE">CVE-2026-87887</td><td data-label="製品">Acronis Backup（cPanel/WHM、Pleskプラグイン）</td><td data-label="CVSS">7.5</td><td data-label="種類">不適切な権限付与</td><td data-label="備考">期限 12/17</td></tr>
+<tr><td data-label="CVE">CVE-2026-90436</td><td data-label="製品">Apache Axis 1.x</td><td data-label="CVSS">9.8</td><td data-label="種類">認証なしのリモートコード実行（RCE）</td><td data-label="備考">11/17に悪用を報告</td></tr>
+<tr><td data-label="CVE">（ゼロデイ）</td><td data-label="製品">VMware vCenter</td><td data-label="CVSS">-</td><td data-label="種類">認証回避</td><td data-label="備考">中国との関連が疑われるグループが悪用（Google TIG）</td></tr>
+</tbody></table>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="3-実際の攻撃に使われている脆弱性cisa-kev--試験との関連">試験との関連</div>
+<ul>
+<li><strong id="3-実際の攻撃に使われている脆弱性cisa-kev--cvss">CVSS</strong><br />
+脆弱性の深刻度スコア（0〜10）。<br />
+9.0以上 = Critical</li>
+<li>攻撃対象が<strong>認証（IAM）・APIゲートウェイ・バックアップ・仮想化管理</strong>といった「管理用システム」に集中 → PART 04 <strong>アクセス制御</strong>、PART 01 <strong>システムセキュリティ</strong>とつながる</li>
+<li>認証回避 / RCE / 権限昇格 → 用語の違いを整理しておくこと</li>
+</ul>
+</div>
+<h2 id="4-流れ-aiエージェント型ランサムウェア">4. 流れ: AIエージェント型ランサムウェア</h2>
+<ul>
+<li><strong id="4-流れ-aiエージェント型ランサムウェア--エージェント型ランサムウェアの登場">エージェント型ランサムウェアの登場</strong><br />
+JadePufferの事例では、LLMベースのエージェントが偵察からランサムウェアの展開まで<strong>攻撃全体を自動で実行</strong>。<br />
+AIモデルや学習データを破壊するランサムウェアを使用。<br />
+侵入経路はLangflowの脆弱性（CVE-2025-3248）。</li>
+<li><strong id="4-流れ-aiエージェント型ランサムウェア--速度">速度</strong><br />
+最も速い上位25%の侵害は、<strong>72分</strong>でデータ流出まで到達（前年は285分）。<br />
+— Unit 42のレポートより</li>
+<li><strong id="4-流れ-aiエージェント型ランサムウェア--件数の増加">件数の増加</strong><br />
+2026年7月のランサムウェアは894件で、前月比22%増。<br />
+— NCC Group</li>
+<li><strong id="4-流れ-aiエージェント型ランサムウェア--新たな標的">新たな標的</strong><br />
+外部に公開されたAIワークフローツール（Langflowなど）、MLパイプライン、学習データの保管先。</li>
+<li>交渉・偵察・脆弱性スキャンまでAIが担う方向に進むという見方（Trend Microなどセキュリティ企業の予測）。</li>
+</ul>
+<h2 id="5-まとめ--自分でやっておくこと">5. まとめ — 自分でやっておくこと</h2>
+<ul>
+<li><input disabled="" type="checkbox"/>
+重要なアカウント（GitHub、クラウド、パスワードマネージャー）にMFAが設定されているか確認</li>
+<li><input disabled="" type="checkbox"/>
+流出通知のメッセージが届いたらリンクは押さず、公式サイトで直接確認（二次フィッシングに注意）</li>
+<li><input disabled="" type="checkbox"/>
+試験勉強の際に上の用語（KEV、CVSS、RCE、認証回避、ワイパー、サプライチェーン攻撃）を別にまとめる</li>
+</ul>
+<p>関連ノート: 目次と重要度 · Linuxサーバーセキュリティ · デジタルフォレンジックについての考え</p>
+<hr />
+<h2 id="出典">出典</h2>
+<ul>
+<li><a rel="external" href="https://www.dailysecu.com/news/articleView.html?idxno=210010">公訴庁ハッキング - デイリーセキュ（韓国語）</a></li>
+<li><a rel="external" href="https://view.asiae.co.kr/article/2026120520064671026">熊津シンクビッグ個人情報流出 - アジア経済（韓国語）</a></li>
+<li><a rel="external" href="https://m.sedaily.com/article/20123161">熊津シンクビッグ - ソウル経済（韓国語）</a></li>
+<li><a rel="external" href="https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog">CISA Adds One Known Exploited Vulnerability (Acronis)</a></li>
+<li><a rel="external" href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html">CISA Warns of 3 Critical PingIDM and Azure APIM Flaws - The Hacker News</a></li>
+<li><a rel="external" href="https://www.sherlockforensics.com/blog/2026-12-04-weekly-security-roundup.html">Weekly Security Roundup Nov 28 – Dec 4, 2026 - Sherlock Forensics</a></li>
+<li><a rel="external" href="https://blog.senthorus.ch/posts/weekly_reviews/30_11_2026">Cybersecurity Week in Review Nov 23–29, 2026 - Senthorus</a></li>
+<li><a rel="external" href="https://www.defconlevel.com/alert/2026-12-01-cyber-brief-26-12-november-2026">Cyber Brief 26-12 - November 2026</a></li>
+<li><a rel="external" href="https://www.stingrai.io/blog/recent-cyber-attacks-2026">Recent Cyber Attacks 2026 - Stingrai</a></li>
+<li><a rel="external" href="https://socradar.io/resources/report/agentic-ransomware-report-2026.html">Agentic Ransomware Report 2026 - SOCRadar</a></li>
+<li><a rel="external" href="https://www.veracode.com/blog/ransomware-supply-chain-agentic-ai-threats">Ransomware, Supply Chain, Agentic AI - Veracode</a></li>
+<li><a rel="external" href="https://www.trendaisecurity.com/en-us/resources-insights/deep-research/the-ai-fication-of-cyberthreats-trend-micro-security-predictions-for-2026">Trend Micro Security Predictions for 2026</a></li>
+<li><a rel="external" href="https://www.trellix.com/advanced-research-center/threat-reports/november-2026/">Trellix CyberThreat Report November 2026</a></li>
+</ul>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="ja" data-privacy="https://secu-cat.com/ja/privacy">
+  <h2 class="comments-title">コメント</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"すべて見る","backlinks":"この記事へのリンク","c_confirm_delete":"このコメントを削除しますか？","c_delete":"削除","c_empty":"まだコメントはありません。","c_load_error":"コメントを読み込めませんでした。","c_login":"カカオでログインしてコメントする","c_login_failed":"ログインできませんでした。もう一度お試しください。","c_logout":"ログアウト","c_notice":"保存するのはカカオの会員番号、ニックネーム、コメントの内容だけです。コメントを削除すると一緒に削除されます。","c_placeholder":"コメントを書いてください（1000文字まで）。","c_send_error":"コメントを投稿できませんでした。","c_signed_in":"NAMEさんとしてログインしています。","c_slow":"少し時間をおいてから投稿してください。","c_submit":"投稿","c_title":"コメント","count":"N件","explorer":"記事一覧","home":"ホーム","no_results":"該当する記事はありません。","not_found":"ページが見つかりません。","privacy":"プライバシーポリシー","read_time":"N分で読めます","search":"検索","tag_desc":"「TAG」タグが付いた記事の一覧です。セキュリティ猫ブログのTAGに関する記事を新しい順に読めます。","tagline":"セキュリティの勉強とニュースのブログ","tags":"タグ","tags_desc":"セキュリティ猫ブログで使われているすべてのタグの一覧です。タグから記事を探せます。","theme":"ライト · ダーク","toc":"目次"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>この記事へのリンク</h3>
+  <ul><li><a href="https://secu-cat.com/ja/">セキュリティ猫</a></li></ul>
+</section>
+
+    <footer>© 2026 セキュリティ猫 · <a href="https://secu-cat.com/ja/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/ja/privacy">プライバシーポリシー</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="目次">
+  <h3>目次</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#1-韓国国内の個人情報流出事故" data-for="1-韓国国内の個人情報流出事故">1. 韓国国内の個人情報流出事故</a></li><li class="depth-3"><a href="#1-韓国国内の個人情報流出事故--試験との関連--part-05-情報セキュリティ管理と法規" data-for="1-韓国国内の個人情報流出事故--試験との関連--part-05-情報セキュリティ管理と法規">試験との関連 — PART 05 情報セキュリティ管理と法規</a></li><li class="depth-2"><a href="#2-海外の主な侵害事故" data-for="2-海外の主な侵害事故">2. 海外の主な侵害事故</a></li><li class="depth-3"><a href="#2-海外の主な侵害事故--1password1125" data-for="2-海外の主な侵害事故--1password1125">1Password（11/25）</a></li><li class="depth-3"><a href="#2-海外の主な侵害事故--ニトリホールディングス日本116" data-for="2-海外の主な侵害事故--ニトリホールディングス日本116">ニトリホールディングス（日本、11/6）</a></li><li class="depth-3"><a href="#2-海外の主な侵害事故--begetロシアのホスティング" data-for="2-海外の主な侵害事故--begetロシアのホスティング">Beget（ロシアのホスティング）</a></li><li class="depth-3"><a href="#2-海外の主な侵害事故--easydns" data-for="2-海外の主な侵害事故--easydns">easyDNS</a></li><li class="depth-3"><a href="#2-海外の主な侵害事故--pcloud" data-for="2-海外の主な侵害事故--pcloud">pCloud</a></li><li class="depth-3"><a href="#2-海外の主な侵害事故--react2keysキャンペーン12月初め" data-for="2-海外の主な侵害事故--react2keysキャンペーン12月初め">React2Keysキャンペーン（12月初め）</a></li><li class="depth-2"><a href="#3-実際の攻撃に使われている脆弱性cisa-kev" data-for="3-実際の攻撃に使われている脆弱性cisa-kev">3. 実際の攻撃に使われている脆弱性（CISA KEV）</a></li><li class="depth-3"><a href="#3-実際の攻撃に使われている脆弱性cisa-kev--試験との関連" data-for="3-実際の攻撃に使われている脆弱性cisa-kev--試験との関連">試験との関連</a></li><li class="depth-3"><a href="#3-実際の攻撃に使われている脆弱性cisa-kev--cvss" data-for="3-実際の攻撃に使われている脆弱性cisa-kev--cvss">CVSS</a></li><li class="depth-2"><a href="#4-流れ-aiエージェント型ランサムウェア" data-for="4-流れ-aiエージェント型ランサムウェア">4. 流れ: AIエージェント型ランサムウェア</a></li><li class="depth-3"><a href="#4-流れ-aiエージェント型ランサムウェア--エージェント型ランサムウェアの登場" data-for="4-流れ-aiエージェント型ランサムウェア--エージェント型ランサムウェアの登場">エージェント型ランサムウェアの登場</a></li><li class="depth-3"><a href="#4-流れ-aiエージェント型ランサムウェア--速度" data-for="4-流れ-aiエージェント型ランサムウェア--速度">速度</a></li><li class="depth-3"><a href="#4-流れ-aiエージェント型ランサムウェア--件数の増加" data-for="4-流れ-aiエージェント型ランサムウェア--件数の増加">件数の増加</a></li><li class="depth-3"><a href="#4-流れ-aiエージェント型ランサムウェア--新たな標的" data-for="4-流れ-aiエージェント型ランサムウェア--新たな標的">新たな標的</a></li><li class="depth-2"><a href="#5-まとめ--自分でやっておくこと" data-for="5-まとめ--自分でやっておくこと">5. まとめ — 自分でやっておくこと</a></li><li class="depth-2"><a href="#出典" data-for="出典">出典</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko-KR">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>암호 · 보안하는 고양이</title>
+  <meta name="description" content="RSA, 양자내성암호(PQC) 등 암호 기술을 실무에서 어떻게 쓰고 바꾸는지 정리한 글 모음.">
+  <link rel="canonical" href="https://secu-cat.com/ko/암호/">
+  <meta property="og:site_name" content="보안하는 고양이">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="암호">
+  <meta property="og:url" content="https://secu-cat.com/ko/암호/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://secu-cat.com/ko/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="RSA, 양자내성암호(PQC) 등 암호 기술을 실무에서 어떻게 쓰고 바꾸는지 정리한 글 모음.">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/ko/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum%20Gothic%20Coding%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/ko/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="보안하는 고양이" href="https://secu-cat.com/ko/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/%EC%95%94%ED%98%B8/"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/cryptography/"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/cryptography/"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/cryptography/"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/%EC%95%94%ED%98%B8/" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="../../en/cryptography/" hreflang="en" lang="en" data-lang="en" data-router-ignore>English</a><span aria-hidden="true">·</span><a href="../../ja/cryptography/" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore>日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/ko/">보안하는 고양이</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="글 목록" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/ko/search.json" data-empty="찾는 글이 없습니다.">
+        <input type="search" placeholder="검색" aria-label="검색" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="밝게 · 어둡게" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="글 목록">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/ko/posts">전체 보기</a>
+  <details class="folder">
+    <summary>보안 동향</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/03.-보안-동향/2026-12-12-폐쇄망-ai는-오픈-모델로,-팔란티어는-그-위에">폐쇄망 AI는 오픈 모델로, 팔란티어는 그 위에</a></li>
+      <li><a href="https://secu-cat.com/ko/03.-보안-동향/2026-12-07-lg에너지솔루션-랜섬웨어-공격">LG에너지솔루션 랜섬웨어 공격 정리 (2026년 12월)</a></li>
+      <li><a href="https://secu-cat.com/ko/03.-보안-동향/2026-12-06-최근-보안-동향">최근 보안 동향 (2026년 11월 ~ 12월 초)</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>AI 에이전트</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/ai-에이전트/2026-12-11-anthropic-위험-보고서-업데이트">Anthropic, 정렬·AI R&amp;D 위험 평가를 올렸습니다</a></li>
+      <li><a href="https://secu-cat.com/ko/ai-에이전트/2026-12-08-소프트웨어-팩토리-대신-구체적인-기법">&#39;소프트웨어 팩토리&#39; 대신: 에이전트 결과를 좋게 만드는 구체적인 기법들</a></li>
+    </ul>
+  </details>
+  <details class="folder" open>
+    <summary>암호</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/암호/2026-12-06-rsa에서-양자내성암호로-바꾸는-법">RSA 쓰는 사람을 위한 양자내성암호(PQC) 전환 가이드</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>형식 검증</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/형식-검증/2026-12-10-lean을-공부해야-하는-이유">린(Lean) 코드를 공부해야 하는 이유: 법의 허점까지 증명하는 시대</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/ko/tags">태그</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/ko/">홈</a></nav>
+<h1 class="article-title">암호</h1>
+<article>
+<p>RSA, 양자내성암호(PQC) 등 암호 기술을 실무에서 어떻게 쓰고 바꾸는지 정리한 글 모음.</p>
+<p class="content-meta">글 1개</p>
+<ul class="page-list">
+  <li><a href="https://secu-cat.com/ko/암호/2026-12-06-rsa에서-양자내성암호로-바꾸는-법">RSA 쓰는 사람을 위한 양자내성암호(PQC) 전환 가이드</a> <span class="meta-tags"><a class="tag-chip" href="https://secu-cat.com/ko/tags/양자내성암호">#양자내성암호</a> <a class="tag-chip" href="https://secu-cat.com/ko/tags/암호">#암호</a> </span><span class="meta">2026-12-06</span></li>
+</ul>
+</article>
+
+    <footer>© 2026 보안하는 고양이 · <a href="https://secu-cat.com/ko/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/ko/privacy">개인정보 처리방침</a></footer>
+  </main>
+  <aside class="sidebar right"></aside>
+</div>
+</body>
+</html>

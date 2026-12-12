@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en-US">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>A Post-Quantum Cryptography (PQC) Migration Guide for RSA Users</title>
+  <meta name="description" content="How to move from RSA to post-quantum cryptography (PQC): turn on hybrid key exchange (X25519 + ML-KEM) now, and list your signatures and certificates so yo…">
+  <link rel="canonical" href="https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration">
+  <meta property="og:site_name" content="Security Cat">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A Post-Quantum Cryptography (PQC) Migration Guide for RSA Users">
+  <meta property="og:url" content="https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://secu-cat.com/en/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="How to move from RSA to post-quantum cryptography (PQC): turn on hybrid key exchange (X25519 + ML-KEM) now, and list your signatures and certificates so you are ready to replace them.">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A Post-Quantum Cryptography (PQC) Migration Guide for RSA Users","description":"How to move from RSA to post-quantum cryptography (PQC): turn on hybrid key exchange (X25519 + ML-KEM) now, and list your signatures and certificates so you are ready to replace them.","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"en","url":"https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration","mainEntityOfPage":"https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration","image":"https://secu-cat.com/en/index-og-image.webp","keywords":["post-quantum","cryptography"],"author":{"@type":"Person","name":"Security Cat","url":"https://secu-cat.com/en/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/en/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum%20Gothic%20Coding%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/en/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="Security Cat" href="https://secu-cat.com/en/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/%EC%95%94%ED%98%B8/2026-12-06-rsa%EC%97%90%EC%84%9C-%EC%96%91%EC%9E%90%EB%82%B4%EC%84%B1%EC%95%94%ED%98%B8%EB%A1%9C-%EB%B0%94%EA%BE%B8%EB%8A%94-%EB%B2%95"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/%EC%95%94%ED%98%B8/2026-12-06-rsa%EC%97%90%EC%84%9C-%EC%96%91%EC%9E%90%EB%82%B4%EC%84%B1%EC%95%94%ED%98%B8%EB%A1%9C-%EB%B0%94%EA%BE%B8%EB%8A%94-%EB%B2%95" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore>한국어</a><span aria-hidden="true">·</span><a href="../../en/cryptography/rsa-to-post-quantum-cryptography-migration" hreflang="en" lang="en" data-lang="en" data-router-ignore aria-current="true">English</a><span aria-hidden="true">·</span><a href="../../ja/cryptography/rsa-to-post-quantum-cryptography-migration" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore>日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/en/">Security Cat</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="Posts" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/en/search.json" data-empty="No matching posts.">
+        <input type="search" placeholder="Search" aria-label="Search" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Light · dark" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="Posts">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/en/posts">See all</a>
+  <details class="folder">
+    <summary>AI Agents</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/ai-agents/anthropic-risk-report-update">Anthropic Raises Its Alignment and AI R&amp;D Risk Assessments</a></li>
+      <li><a href="https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory">Instead of a &#39;Software Factory&#39;: Concrete Techniques for Better Agent Results</a></li>
+    </ul>
+  </details>
+  <details class="folder" open>
+    <summary>Cryptography</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration" aria-current="page">A Post-Quantum Cryptography (PQC) Migration Guide for RSA Users</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>Formal Verification</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/formal-verification/why-learn-lean">Why Learn Lean: Proving Even the Loopholes in Law</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>Security Trends</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir">Air-Gapped AI Runs on Open Models, and Palantir Sits on Top</a></li>
+      <li><a href="https://secu-cat.com/en/security-news/lg-energy-solution-ransomware-attack">The LG Energy Solution Ransomware Attack (December 2026)</a></li>
+      <li><a href="https://secu-cat.com/en/security-news/security-news-november-december-2026">Recent Security Trends (November – early December 2026)</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/en/tags">Tags</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/en/">Home</a> › <a href="https://secu-cat.com/en/cryptography/">Cryptography</a></nav>
+<h1 class="article-title">A Post-Quantum Cryptography (PQC) Migration Guide for RSA Users</h1>
+<p class="content-meta"><time datetime="2026-12-06">2026-12-06</time>, 9 min read</p>
+<ul class="tags"><li><a href="https://secu-cat.com/en/tags/post-quantum">#post-quantum</a></li><li><a href="https://secu-cat.com/en/tags/cryptography">#cryptography</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">In three lines</div>
+<ul>
+<li><strong>Turn on hybrid key exchange (X25519 + ML-KEM) now, and inventory your signatures and certificates so you are ready to replace them.</strong></li>
+<li>Making RSA keys longer is not a fix.</li>
+<li>Start where data that must stay secret for a long time travels.</li>
+</ul>
+</div>
+<div class="callout" data-callout="warning">
+<div class="callout-title">Note</div>
+<ul>
+<li>Written as of December 2026.</li>
+<li>Standards and government schedules are still changing, so check the original sources linked at the bottom before applying anything.</li>
+<li>Items marked (unconfirmed) are reported differently by different sources.</li>
+</ul>
+</div>
+<hr />
+<h2 id="1-why-change-now">1. Why change now</h2>
+<ul>
+<li><strong id="1-why-change-now--rsa-and-ecc-fall-together">RSA and ECC fall together.</strong><br />
+<strong>Shor's algorithm</strong> on a quantum computer quickly solves integer factorization (RSA) and discrete logarithms (DH, ECDH, ECDSA, Ed25519).<br />
+"We moved from RSA to ECC, so we're fine" does not hold.</li>
+<li><strong id="1-why-change-now--symmetric-keys-and-hashes-are-less-at-risk">Symmetric keys and hashes are less at risk.</strong><br />
+<strong>Grover's algorithm</strong> roughly halves their security, so <strong>AES-256 and SHA-384 or stronger</strong> are enough.</li>
+<li><strong id="1-why-change-now--harvest-now-decrypt-later">"Harvest now, decrypt later"</strong><br />
+Attackers record encrypted traffic today and decrypt it once a quantum computer exists.<br />
+Data that <strong>must stay secret for 10+ years</strong> (medical, financial, defense, personal data) is <strong>already at risk</strong>.</li>
+</ul>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="1-why-change-now--moscas-inequality--when-to-start">Mosca&#x27;s inequality — when to start</div>
+<p><strong>X</strong> (how long the data must stay secret) + <strong>Y</strong> (how long the migration takes) &gt; <strong>Z</strong> (time until a quantum computer can break the cryptography)<br />
+If this holds, you are already late. Migrating a large system usually takes years.</p>
+</div>
+<h2 id="2-what-to-replace-with-what">2. What to replace with what</h2>
+<table><thead><tr><th>What you use now</th><th>What it does</th><th>Replace with (US NIST)</th><th>Korea (KpqC)</th></tr></thead><tbody>
+<tr><td data-label="What you use now">RSA key exchange, RSA-OAEP encryption, DH, ECDH, X25519</td><td data-label="What it does">Key exchange, encryption</td><td data-label="Replace with (US NIST)"><strong>ML-KEM</strong> (FIPS 203)</td><td data-label="Korea (KpqC)">SMAUG-T, NTRU+</td></tr>
+<tr><td data-label="What you use now">RSA signatures, ECDSA, Ed25519</td><td data-label="What it does">Digital signatures, certificates</td><td data-label="Replace with (US NIST)"><strong>ML-DSA</strong> (FIPS 204), <strong>SLH-DSA</strong> (FIPS 205)</td><td data-label="Korea (KpqC)">HAETAE, AIMer</td></tr>
+<tr><td data-label="What you use now">RSA/ECDSA code and firmware signing</td><td data-label="What it does">Update signing</td><td data-label="Replace with (US NIST)">ML-DSA, or <strong>LMS/XMSS</strong> (hash-based, SP 800-208)</td><td data-label="Korea (KpqC)">-</td></tr>
+<tr><td data-label="What you use now">AES-128</td><td data-label="What it does">Data encryption</td><td data-label="Replace with (US NIST)"><strong>AES-256</strong></td><td data-label="Korea (KpqC)">ARIA-256</td></tr>
+<tr><td data-label="What you use now">SHA-256</td><td data-label="What it does">Hashing</td><td data-label="Replace with (US NIST)">Mostly fine; <strong>SHA-384</strong> or stronger for long-lived uses</td><td data-label="Korea (KpqC)">-</td></tr>
+</tbody></table>
+<ul>
+<li><strong id="2-what-to-replace-with-what--ml-kem">ML-KEM</strong> was formerly Kyber, <strong>ML-DSA</strong> was Dilithium, <strong>SLH-DSA</strong> was SPHINCS+. All three became US standards in August 2024.</li>
+<li><strong id="2-what-to-replace-with-what--fn-dsa">FN-DSA</strong> (Falcon, FIPS 206) gets attention for its small signatures but is not final yet. (Unconfirmed: reports expect it in late 2026 to 2027.) For new deployments today, use ML-DSA.</li>
+<li><strong id="2-what-to-replace-with-what--hqc">HQC</strong> was selected in March 2025 as a backup key-exchange method in case ML-KEM is ever broken. Its standard is expected in 2027.</li>
+</ul>
+<h3 id="things-get-bigger">Things get bigger</h3>
+<table><thead><tr><th>Algorithm</th><th style="text-align: right">Public key</th><th style="text-align: right">Ciphertext / signature</th></tr></thead><tbody>
+<tr><td data-label="Algorithm">X25519</td><td data-label="Public key" style="text-align: right">32 B</td><td data-label="Ciphertext / signature" style="text-align: right">32 B</td></tr>
+<tr><td data-label="Algorithm">RSA-2048</td><td data-label="Public key" style="text-align: right">256 B</td><td data-label="Ciphertext / signature" style="text-align: right">256 B</td></tr>
+<tr><td data-label="Algorithm"><strong>ML-KEM-768</strong></td><td data-label="Public key" style="text-align: right">1,184 B</td><td data-label="Ciphertext / signature" style="text-align: right">1,088 B (ciphertext)</td></tr>
+<tr><td data-label="Algorithm"><strong>ML-DSA-65</strong></td><td data-label="Public key" style="text-align: right">1,952 B</td><td data-label="Ciphertext / signature" style="text-align: right">3,309 B (signature)</td></tr>
+<tr><td data-label="Algorithm">SLH-DSA-128s</td><td data-label="Public key" style="text-align: right">32 B</td><td data-label="Ciphertext / signature" style="text-align: right">7,856 B (signature)</td></tr>
+</tbody></table>
+<p>This can break "size assumptions" such as <strong>database column lengths, packet sizes, certificate chain sizes, and storage on smart cards and HSMs</strong>. Most real migration problems come from here.</p>
+<h2 id="3-timelines">3. Timelines</h2>
+<table><thead><tr><th>Who</th><th>What</th></tr></thead><tbody>
+<tr><td data-label="Who">US NIST (IR 8547 final, October 2026)</td><td data-label="What">Quantum-vulnerable public-key algorithms such as RSA and ECC are <strong>deprecated after 2030 and disallowed after 2035</strong>. Unlike the draft, this applies <strong>regardless of key size</strong>, so RSA-4096 too</td></tr>
+<tr><td data-label="Who">US NSA (CNSA 2.0)</td><td data-label="What">National security systems finish migrating by 2035. Software/firmware signing and networking equipment are expected to use only PQC around 2030</td></tr>
+<tr><td data-label="Who">Korea (NIS, Ministry of Science and ICT)</td><td data-label="What">The 2023 master plan aims to <strong>migrate the national cryptographic infrastructure by 2035</strong></td></tr>
+<tr><td data-label="Who">Korea NIS (announced Sept–Nov 2026)</td><td data-label="What">PQC is reflected in public-sector cybersecurity assessments from 2027. <strong>Key exchange (KEM): validation starts January 2028, mandatory in products from January 2029</strong>. Signatures: validation targets chosen in January 2028, mandatory two years later</td></tr>
+<tr><td data-label="Who">Korea NIS's 7 validation targets</td><td data-label="What">4 signature schemes (ML-DSA, SLH-DSA, HAETAE, AIMer), 3 key-exchange schemes (ML-KEM, SMAUG-T, NTRU+)</td></tr>
+<tr><td data-label="Who">Korea (unconfirmed)</td><td data-label="What">Some reports say the target for critical national systems was <strong>moved four years earlier to 2031</strong>; others say the year is still being negotiated</td></tr>
+</tbody></table>
+<ul>
+<li>The cryptographic module implementation guide revised in September 2026 allows <strong>hybrid schemes</strong> that combine existing algorithms with PQC.</li>
+<li>In November 2026, a <strong>PQC migration guidebook</strong> was published on the National Cyber Security Center (NCSC) website. For Korean public institutions, that document is the reference.</li>
+</ul>
+<h2 id="4-step-by-step-migration">4. Step-by-step migration</h2>
+<h3 id="step-0-find-where-you-use-rsa-crypto-inventory">Step 0: Find where you use RSA (crypto inventory)</h3>
+<p>You can't replace what you can't find. Start with a list, sometimes called a <strong>CBOM</strong> (Cryptography Bill of Materials).</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> Is the certificate RSA?</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> x509</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">in</span><span style="color: light-dark(#032F62, #9ECBFF);"> cert.pem</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">noout</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">text</span><span style="color: light-dark(#D73A49, #F97583);"> |</span><span style="color: light-dark(#6F42C1, #B392F0);"> grep</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Public Key Algorithm</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> What kind of SSH key do I have? (RSA shows &quot;(RSA)&quot;)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">ssh-keygen</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">lf</span><span style="color: light-dark(#032F62, #9ECBFF);"> ~/.ssh/id_rsa.pub</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> Does the server support hybrid key exchange? (OpenSSL 3.5 or later)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);">echo</span><span style="color: light-dark(#D73A49, #F97583);"> |</span><span style="color: light-dark(#6F42C1, #B392F0);"> openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> s_client</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">connect</span><span style="color: light-dark(#032F62, #9ECBFF);"> example.com:443</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">groups</span><span style="color: light-dark(#032F62, #9ECBFF);"> X25519MLKEM768</span><span style="color: light-dark(#D73A49, #F97583);"> 2</span><span style="color: light-dark(#D73A49, #F97583);">&gt;</span><span style="color: light-dark(#032F62, #9ECBFF);">/dev/null</span><span style="color: light-dark(#D73A49, #F97583);"> |</span><span style="color: light-dark(#6F42C1, #B392F0);"> grep</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">Negotiated TLS1.3 group</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> → &quot;Negotiated TLS1.3 group: X25519MLKEM768&quot; means supported</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> Which key exchange did an SSH connection use?</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">ssh</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">v</span><span style="color: light-dark(#032F62, #9ECBFF);"> user@server</span><span style="color: light-dark(#032F62, #9ECBFF);"> exit</span><span style="color: light-dark(#D73A49, #F97583);"> 2</span><span style="color: light-dark(#D73A49, #F97583);">&gt;&amp;1</span><span style="color: light-dark(#D73A49, #F97583);"> |</span><span style="color: light-dark(#6F42C1, #B392F0);"> grep</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">kex: algorithm</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> → mlkem768x25519-sha256 or sntrup761x25519-sha512 means quantum-resistant</span></span></code></pre>
+<p>In code, search for words like <code>RSA</code>, <code>RSA_OAEP</code>, <code>PKCS1</code>, <code>ECDSA</code>, <code>ECDH</code>, <code>secp256r1</code>, <code>prime256v1</code>. List everything: libraries, HSMs, VPN appliances, IoT devices, backup encryption, database encryption, payment modules.</p>
+<p><strong>Priorities</strong></p>
+<ol>
+<li>Places where long-lived secret data <strong>travels over the internet</strong> (it may be harvested right now)</li>
+<li>Things that take long to replace (IoT, firmware, hardware appliances, root certificates)</li>
+<li>Everything else</li>
+</ol>
+<h3 id="step-1-switch-key-exchange-to-hybrid-first-possible-today">Step 1: Switch key exchange to hybrid first (possible today)</h3>
+<p>What stops "harvest now, decrypt later" is <strong>key exchange</strong>. Fortunately, most software already supports it.</p>
+<p><strong>Hybrid</strong> means building the key with <strong>both</strong> a classic method (X25519) and PQC (ML-KEM). The connection stays safe as long as either one holds. PQC implementations may still have undiscovered bugs, so hybrid is recommended over PQC alone for now.</p>
+<table><thead><tr><th>Where</th><th>How</th></tr></thead><tbody>
+<tr><td data-label="Where">Web browsers</td><td data-label="How">Chrome, Firefox, Safari and other major browsers already use X25519MLKEM768 by default</td></tr>
+<tr><td data-label="Where">Web servers (TLS 1.3)</td><td data-label="How">Servers linked against OpenSSL <strong>3.5 or later</strong> use X25519MLKEM768 by default</td></tr>
+<tr><td data-label="Where">SSH</td><td data-label="How">OpenSSH <strong>10.0 or later</strong> defaults to mlkem768x25519-sha256. 9.0 or later has sntrup761x25519 (also quantum-resistant)</td></tr>
+<tr><td data-label="Where">VPN (IPsec)</td><td data-label="How">Products supporting IKEv2 multiple key exchanges (RFC 9370), e.g. strongSwan 6.0 or later</td></tr>
+</tbody></table>
+<p><strong>nginx</strong> (when built with OpenSSL 3.5 or later)</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="nginx"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">ssl_</span><span style="color: light-dark(#D73A49, #F97583);">protocols</span><span> TLSv1.2 TLSv1.3</span><span>;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">ssl_</span><span style="color: light-dark(#D73A49, #F97583);">ecdh_curve</span><span> X25519MLKEM768:X25519:prime256v1</span><span>;</span></span></code></pre>
+<p><strong>Apache</strong></p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="apache"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">SSLOpenSSLConfCmd</span><span> Groups X25519MLKEM768:X25519:prime256v1</span></span></code></pre>
+<p><strong>OpenSSH</strong> (<code>/etc/ssh/sshd_config</code>, 9.9 or later)</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="plain"><span class="giallo-l"><span>KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256</span></span></code></pre><div class="callout" data-callout="warning">
+<div class="callout-title" id="4-step-by-step-migration--watch-out">Watch out</div>
+<ul>
+<li><strong id="4-step-by-step-migration--it-must-be-tls-13">It must be TLS 1.3.</strong><br />
+TLS 1.2 and older do not support PQC key exchange.</li>
+<li>The key-exchange message grows, so the first packet (ClientHello) exceeds 1,000 bytes. Some old <strong>firewalls, IPS appliances and load balancers</strong> mishandle this and drop connections. Check your connection failure rate after enabling it.</li>
+<li>Operating systems that ship older OpenSSL/OpenSSH by default, such as Ubuntu 24.04, need upgrades.</li>
+</ul>
+</div>
+<h3 id="step-2-replace-code-that-encrypts-directly-with-rsa">Step 2: Replace code that encrypts directly with RSA</h3>
+<p>ML-KEM does not "encrypt data directly with a public key" the way RSA-OAEP does. A <strong>KEM</strong> (key encapsulation mechanism) only <strong>creates a secret key (shared secret) and delivers it safely to the other side</strong>. The actual data is then encrypted with that key using a symmetric cipher such as <strong>AES-GCM</strong>.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="plain"><span class="giallo-l"><span>[Before]  data ──RSA-OAEP(recipient&#39;s public key)──▶ ciphertext</span></span>
+<span class="giallo-l"><span>[Now]     ML-KEM(recipient&#39;s public key) → 32-byte shared secret + capsule (ciphertext)</span></span>
+<span class="giallo-l"><span>          shared secret ──KDF──▶ AES-256-GCM key ──▶ encrypt data</span></span>
+<span class="giallo-l"><span>          send: capsule + AES-encrypted data</span></span></code></pre>
+<p>You can try it with OpenSSL 3.5.</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> Recipient: create a key pair</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> genpkey</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">algorithm</span><span style="color: light-dark(#032F62, #9ECBFF);"> ML-KEM-768</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">out</span><span style="color: light-dark(#032F62, #9ECBFF);"> kem.key</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> pkey</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">in</span><span style="color: light-dark(#032F62, #9ECBFF);"> kem.key</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">pubout</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">out</span><span style="color: light-dark(#032F62, #9ECBFF);"> kem.pub</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> Sender: make a shared secret from the public key and send the capsule (ct.bin)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> pkeyutl</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">encap</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">pubin</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">inkey</span><span style="color: light-dark(#032F62, #9ECBFF);"> kem.pub</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">out</span><span style="color: light-dark(#032F62, #9ECBFF);"> ct.bin</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">secret</span><span style="color: light-dark(#032F62, #9ECBFF);"> ss_sender.bin</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">#</span><span style="color: light-dark(#6A737D, #6A737D);"> Recipient: open the capsule to get the same shared secret</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> pkeyutl</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">decap</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">inkey</span><span style="color: light-dark(#032F62, #9ECBFF);"> kem.key</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">in</span><span style="color: light-dark(#032F62, #9ECBFF);"> ct.bin</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">secret</span><span style="color: light-dark(#032F62, #9ECBFF);"> ss_receiver.bin</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">cmp</span><span style="color: light-dark(#032F62, #9ECBFF);"> ss_sender.bin</span><span style="color: light-dark(#032F62, #9ECBFF);"> ss_receiver.bin</span><span> &amp;&amp;</span><span style="color: light-dark(#005CC5, #79B8FF);"> echo</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">both sides share the same 32-byte secret</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span></code></pre>
+<ul>
+<li><strong id="4-step-by-step-migration--hpke">HPKE</strong> (RFC 9180) is the standard that packages this structure. It's safer to use HPKE or a vetted library than to assemble it yourself.</li>
+<li><strong id="4-step-by-step-migration--data-already-encrypted-with-rsa-and-stored">Data already encrypted with RSA and stored</strong> may be decrypted later. If it must be kept for a long time, plan to <strong>re-encrypt</strong> it with the new scheme.</li>
+</ul>
+<p><strong>Language support (examples)</strong></p>
+<ul>
+<li>Go 1.24 or later: <code>crypto/mlkem</code> in the standard library; hybrid TLS on by default</li>
+<li>Java 24 or later: ML-KEM (JEP 496), ML-DSA (JEP 497)</li>
+<li>C/C++: OpenSSL 3.5 or later, BoringSSL, AWS-LC, liboqs</li>
+</ul>
+<h3 id="step-3-prepare-signatures-and-certificates">Step 3: Prepare signatures and certificates</h3>
+<p>Signatures are less urgent than key exchange <strong>because "harvest now, decrypt later" doesn't apply to them.</strong> A forger needs a quantum computer at the moment of signing. So key exchange comes first and signatures later. <strong>Long-lived things</strong> are the exception.</p>
+<ul>
+<li><strong id="4-step-by-step-migration--public-web-certificates">Public web certificates</strong> (HTTPS): browsers and public CAs don't generally use ML-DSA certificates yet. For now keep RSA/ECDSA, but <strong>shorten validity periods</strong> and <strong>automate renewal with ACME (Let's Encrypt and others)</strong>. The key is to be able to swap only the algorithm later.</li>
+<li><strong id="4-step-by-step-migration--internal-pki-company-certificates">Internal PKI, company certificates</strong><br />
+You can start trial runs with ML-DSA.<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> genpkey</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">algorithm</span><span style="color: light-dark(#032F62, #9ECBFF);"> ML-DSA-65</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">out</span><span style="color: light-dark(#032F62, #9ECBFF);"> sign.key</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">openssl</span><span style="color: light-dark(#032F62, #9ECBFF);"> req</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">new</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">x509</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">key</span><span style="color: light-dark(#032F62, #9ECBFF);"> sign.key</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">out</span><span style="color: light-dark(#032F62, #9ECBFF);"> cert.pem</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">days</span><span style="color: light-dark(#005CC5, #79B8FF);"> 365</span><span style="color: light-dark(#005CC5, #79B8FF);"> -</span><span style="color: light-dark(#005CC5, #79B8FF);">subj</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">/CN=pqc-test</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span></span></code></pre></li>
+<li><strong id="4-step-by-step-migration--firmware-and-software-signing-root-certificates">Firmware and software signing, root certificates</strong><br />
+Often used for decades, so replace these <strong>first</strong>.<br />
+Consider LMS/XMSS or ML-DSA.</li>
+<li><strong id="4-step-by-step-migration--ssh-login-keys">SSH login keys</strong><br />
+OpenSSH has no quantum-resistant signature keys yet.<br />
+For now, replace RSA keys with <strong>Ed25519</strong> (small and fast) and just make sure the key exchange is quantum-resistant.</li>
+</ul>
+<h3 id="step-4-make-it-easy-to-change-again-crypto-agility">Step 4: Make it easy to change again (crypto agility)</h3>
+<p>This may not be the last migration. Weaknesses may turn up in the new algorithms too. <strong>Crypto agility</strong> means a structure that lets you change algorithms without major code changes.</p>
+<ul>
+<li>Don't <strong>hard-code</strong> algorithm names and key sizes; put them in <strong>configuration</strong>.</li>
+<li>Don't <strong>assume fixed sizes</strong> for keys, signatures or ciphertexts (database columns, protocol fields, buffers).</li>
+<li><strong id="4-step-by-step-migration--keep-cryptography-in-one-module-library">Keep cryptography in one module (library)</strong> so only that place needs changing.</li>
+<li>Include <strong>PQC support in hardware</strong> such as HSMs, smart cards, security chips and payment terminals in purchase and replacement plans.</li>
+</ul>
+<h3 id="step-5-check-symmetric-keys-and-hashes">Step 5: Check symmetric keys and hashes</h3>
+<ul>
+<li>AES-128 → <strong>AES-256</strong> (in Korea, ARIA-256)</li>
+<li>Hashes/HMACs for long-term data → <strong>SHA-384</strong> or stronger</li>
+</ul>
+<h2 id="5-checklist">5. Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Build an inventory of where RSA/ECC is used</li>
+<li><input disabled="" type="checkbox"/>
+Mark paths that carry data that must stay secret for a long time</li>
+<li><input disabled="" type="checkbox"/>
+Upgrade web servers to TLS 1.3 + OpenSSL 3.5 or later</li>
+<li><input disabled="" type="checkbox"/>
+Enable X25519MLKEM768 for TLS key exchange; check connection failure rates</li>
+<li><input disabled="" type="checkbox"/>
+Move SSH to OpenSSH 10 or later and confirm mlkem768x25519</li>
+<li><input disabled="" type="checkbox"/>
+Check PQC (RFC 9370) support in VPN appliances</li>
+<li><input disabled="" type="checkbox"/>
+Plan to replace direct RSA encryption with KEM + AES-GCM (or HPKE)</li>
+<li><input disabled="" type="checkbox"/>
+Automate certificate renewal (ACME) and shorten validity periods</li>
+<li><input disabled="" type="checkbox"/>
+Plan PQC migration for firmware signing and root CAs</li>
+<li><input disabled="" type="checkbox"/>
+Standardize on AES-256 and SHA-384 or stronger</li>
+<li><input disabled="" type="checkbox"/>
+Restructure so algorithms can be changed by configuration</li>
+<li><input disabled="" type="checkbox"/>
+Check PQC support in HSMs and security hardware</li>
+<li><input disabled="" type="checkbox"/>
+(Korean public institutions) Check the NIS migration guidebook and validation schedule</li>
+</ul>
+<h2 id="6-common-misconceptions">6. Common misconceptions</h2>
+<table><thead><tr><th>Misconception</th><th>Reality</th></tr></thead><tbody>
+<tr><td data-label="Misconception">Just make RSA keys 4096 bits</td><td data-label="Reality">Against a quantum computer, key length doesn't help much. NIST disallows them after 2035 <strong>regardless of key size</strong></td></tr>
+<tr><td data-label="Misconception">We switched to ECC, so we're fine</td><td data-label="Reality">ECC is also broken by Shor's algorithm, possibly with fewer qubits than RSA</td></tr>
+<tr><td data-label="Misconception">No quantum computer exists yet, so it can wait</td><td data-label="Reality">Traffic recorded today can be decrypted later (harvest now, decrypt later)</td></tr>
+<tr><td data-label="Misconception">Quantum key distribution (QKD) solves it</td><td data-label="Reality">It needs dedicated hardware and links, and authentication remains a problem. Major US and UK agencies recommend PQC for general use</td></tr>
+<tr><td data-label="Misconception">Switch everything to PQC and you're done</td><td data-label="Reality">Hybrid is recommended for now, and you still have to handle bigger sizes, equipment compatibility and re-encryption</td></tr>
+<tr><td data-label="Misconception">AES has to be replaced too</td><td data-label="Reality">For symmetric encryption, <strong>AES-256</strong> is enough</td></tr>
+</tbody></table>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="6-common-misconceptions--exam-notes--korean-information-security-engineer-exam">Exam notes — Korean Information Security Engineer exam</div>
+<ul>
+<li><strong id="6-common-misconceptions--rsa">RSA</strong><br />
+Based on the hardness of <strong>integer factorization</strong>.<br />
+<strong>ECC/DH</strong>: based on the <strong>discrete logarithm</strong> problem → both vulnerable to Shor's algorithm</li>
+<li><strong id="6-common-misconceptions--shors-algorithm">Shor's algorithm</strong> = breaks public-key cryptography; <strong>Grover's algorithm</strong> = halves symmetric-key and hash security (AES-128 → effectively about 64-bit)</li>
+<li><strong id="6-common-misconceptions--hybrid-cryptosystem">Hybrid cryptosystem</strong><br />
+Deliver a session key with public-key cryptography and encrypt data with a symmetric key → the same idea as the KEM + AES structure</li>
+<li><strong id="6-common-misconceptions--digital-signatures">Digital signatures</strong><br />
+Authentication, integrity, non-repudiation / <strong>PKI</strong>: certificates, CA, CRL, OCSP</li>
+<li><strong id="6-common-misconceptions--lattice-based">Lattice-based</strong><br />
+ML-KEM, ML-DSA, HAETAE, SMAUG-T, NTRU+ / <strong>Hash-based</strong>: SLH-DSA, LMS, XMSS / <strong>Code-based</strong>: HQC</li>
+</ul>
+</div>
+<h2 id="references">References</h2>
+<ul>
+<li>NIST standards: <a rel="external" href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203 (ML-KEM)</a>, <a rel="external" href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204 (ML-DSA)</a>, <a rel="external" href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205 (SLH-DSA)</a></li>
+<li>NIST IR 8547 final, summaries: <a rel="external" href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/">Cloud Security Alliance</a>, <a rel="external" href="https://quantumcomputingreport.com/nist-releases-final-ir-8547-establishing-definitive-post-quantum-cryptography-transition-timeline-and-deprecation-schedules/">Quantum Computing Report</a></li>
+<li>FN-DSA and HQC status: <a rel="external" href="https://neuraparse.com/blog/post-quantum-cryptography-standards-2026/">NIST PQC Standards Status in 2026</a>, <a rel="external" href="https://www.securityweek.com/nist-announces-hqc-as-fifth-standardized-post-quantum-algorithm/">SecurityWeek: HQC selected</a></li>
+<li>OpenSSH: <a rel="external" href="https://www.openssh.com/pq.html">OpenSSH Post-Quantum Cryptography</a></li>
+<li>OpenSSL: <a rel="external" href="https://openssl-library.org/news/openssl-3.5-notes">OpenSSL 3.5 Release Notes</a>, <a rel="external" href="https://postquantum.com/security-pqc/openssl-3-5-pqc-default/">OpenSSL 3.5 PQC defaults</a></li>
+<li>Korean schedule (in Korean): <a rel="external" href="https://zdnet.co.kr/view/?no=20260920204430">ZDNet Korea: public-sector assessments</a>, <a rel="external" href="https://zdnet.co.kr/view/?no=20261116155444">ZDNet Korea: 2031 target</a>, <a rel="external" href="https://www.dataeconomy.co.kr/news/articleView.html?idxno=42902">Korea Data Economy: 7 algorithms and schedule</a></li>
+<li>KpqC algorithms (in Korean): <a rel="external" href="https://seed.kisa.or.kr/kisa/ngc/pqc.do">KISA post-quantum cryptography</a>, <a rel="external" href="https://www.newsis.com/view/NISX20250120_0003039185">Newsis: Korea's four PQC algorithms</a></li>
+</ul>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="en" data-privacy="https://secu-cat.com/en/privacy">
+  <h2 class="comments-title">Comments</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"See all","backlinks":"Linked from","c_confirm_delete":"Delete this comment?","c_delete":"Delete","c_empty":"No comments yet.","c_load_error":"Could not load the comments.","c_login":"Sign in with Kakao to comment","c_login_failed":"Sign-in failed. Please try again.","c_logout":"Sign out","c_notice":"Only your Kakao member number, nickname and comment are stored. Deleting a comment removes them.","c_placeholder":"Leave a comment (up to 1000 characters).","c_send_error":"Could not post the comment.","c_signed_in":"Signed in as NAME.","c_slow":"Please wait a moment before posting again.","c_submit":"Post","c_title":"Comments","count":"N posts","explorer":"Posts","home":"Home","no_results":"No matching posts.","not_found":"This page does not exist.","privacy":"Privacy","read_time":"N min read","search":"Search","tag_desc":"Posts tagged 'TAG' on Security Cat, newest first.","tagline":"A blog on security study and security news","tags":"Tags","tags_desc":"All tags used on the Security Cat blog.","theme":"Light · dark","toc":"Contents"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>Linked from</h3>
+  <ul><li><a href="https://secu-cat.com/en/">Security Cat</a></li></ul>
+</section>
+
+    <footer>© 2026 Security Cat · <a href="https://secu-cat.com/en/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/en/privacy">Privacy</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="Contents">
+  <h3>Contents</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#1-why-change-now" data-for="1-why-change-now">1. Why change now</a></li><li class="depth-3"><a href="#1-why-change-now--rsa-and-ecc-fall-together" data-for="1-why-change-now--rsa-and-ecc-fall-together">RSA and ECC fall together.</a></li><li class="depth-3"><a href="#1-why-change-now--symmetric-keys-and-hashes-are-less-at-risk" data-for="1-why-change-now--symmetric-keys-and-hashes-are-less-at-risk">Symmetric keys and hashes are less at risk.</a></li><li class="depth-3"><a href="#1-why-change-now--harvest-now-decrypt-later" data-for="1-why-change-now--harvest-now-decrypt-later">&quot;Harvest now, decrypt later&quot;</a></li><li class="depth-3"><a href="#1-why-change-now--moscas-inequality--when-to-start" data-for="1-why-change-now--moscas-inequality--when-to-start">Mosca&#x27;s inequality — when to start</a></li><li class="depth-2"><a href="#2-what-to-replace-with-what" data-for="2-what-to-replace-with-what">2. What to replace with what</a></li><li class="depth-3"><a href="#2-what-to-replace-with-what--ml-kem" data-for="2-what-to-replace-with-what--ml-kem">ML-KEM</a></li><li class="depth-3"><a href="#2-what-to-replace-with-what--fn-dsa" data-for="2-what-to-replace-with-what--fn-dsa">FN-DSA</a></li><li class="depth-3"><a href="#2-what-to-replace-with-what--hqc" data-for="2-what-to-replace-with-what--hqc">HQC</a></li><li class="depth-2"><a href="#3-timelines" data-for="3-timelines">3. Timelines</a></li><li class="depth-2"><a href="#4-step-by-step-migration" data-for="4-step-by-step-migration">4. Step-by-step migration</a></li><li class="depth-3"><a href="#4-step-by-step-migration--watch-out" data-for="4-step-by-step-migration--watch-out">Watch out</a></li><li class="depth-3"><a href="#4-step-by-step-migration--it-must-be-tls-13" data-for="4-step-by-step-migration--it-must-be-tls-13">It must be TLS 1.3.</a></li><li class="depth-3"><a href="#4-step-by-step-migration--hpke" data-for="4-step-by-step-migration--hpke">HPKE</a></li><li class="depth-3"><a href="#4-step-by-step-migration--data-already-encrypted-with-rsa-and-stored" data-for="4-step-by-step-migration--data-already-encrypted-with-rsa-and-stored">Data already encrypted with RSA and stored</a></li><li class="depth-3"><a href="#4-step-by-step-migration--public-web-certificates" data-for="4-step-by-step-migration--public-web-certificates">Public web certificates</a></li><li class="depth-3"><a href="#4-step-by-step-migration--internal-pki-company-certificates" data-for="4-step-by-step-migration--internal-pki-company-certificates">Internal PKI, company certificates</a></li><li class="depth-3"><a href="#4-step-by-step-migration--firmware-and-software-signing-root-certificates" data-for="4-step-by-step-migration--firmware-and-software-signing-root-certificates">Firmware and software signing, root certificates</a></li><li class="depth-3"><a href="#4-step-by-step-migration--ssh-login-keys" data-for="4-step-by-step-migration--ssh-login-keys">SSH login keys</a></li><li class="depth-3"><a href="#4-step-by-step-migration--keep-cryptography-in-one-module-library" data-for="4-step-by-step-migration--keep-cryptography-in-one-module-library">Keep cryptography in one module (library)</a></li><li class="depth-2"><a href="#5-checklist" data-for="5-checklist">5. Checklist</a></li><li class="depth-2"><a href="#6-common-misconceptions" data-for="6-common-misconceptions">6. Common misconceptions</a></li><li class="depth-3"><a href="#6-common-misconceptions--exam-notes--korean-information-security-engineer-exam" data-for="6-common-misconceptions--exam-notes--korean-information-security-engineer-exam">Exam notes — Korean Information Security Engineer exam</a></li><li class="depth-3"><a href="#6-common-misconceptions--rsa" data-for="6-common-misconceptions--rsa">RSA</a></li><li class="depth-3"><a href="#6-common-misconceptions--shors-algorithm" data-for="6-common-misconceptions--shors-algorithm">Shor&#x27;s algorithm</a></li><li class="depth-3"><a href="#6-common-misconceptions--hybrid-cryptosystem" data-for="6-common-misconceptions--hybrid-cryptosystem">Hybrid cryptosystem</a></li><li class="depth-3"><a href="#6-common-misconceptions--digital-signatures" data-for="6-common-misconceptions--digital-signatures">Digital signatures</a></li><li class="depth-3"><a href="#6-common-misconceptions--lattice-based" data-for="6-common-misconceptions--lattice-based">Lattice-based</a></li><li class="depth-2"><a href="#references" data-for="references">References</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

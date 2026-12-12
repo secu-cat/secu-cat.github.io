@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ja-JP">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>Anthropic、アラインメントとAI R&amp;Dのリスク評価を引き上げ</title>
+  <meta name="description" content="Anthropicが8月のリスクレポートを改訂し、ミスアラインメントのリスクを「低」、AI研究自動化のリスクを「不確実」に引き上げ、次のモデルの事前学習を1月に延期しました。">
+  <link rel="canonical" href="https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update">
+  <meta property="og:site_name" content="セキュリティ猫">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Anthropic、アラインメントとAI R&amp;Dのリスク評価を引き上げ">
+  <meta property="og:url" content="https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://secu-cat.com/ja/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="Anthropicが8月のリスクレポートを改訂し、ミスアラインメントのリスクを「低」、AI研究自動化のリスクを「不確実」に引き上げ、次のモデルの事前学習を1月に延期しました。">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Anthropic、アラインメントとAI R&Dのリスク評価を引き上げ","description":"Anthropicが8月のリスクレポートを改訂し、ミスアラインメントのリスクを「低」、AI研究自動化のリスクを「不確実」に引き上げ、次のモデルの事前学習を1月に延期しました。","datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"ja","url":"https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update","mainEntityOfPage":"https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update","image":"https://secu-cat.com/ja/index-og-image.webp","keywords":["AI安全性","Anthropic","リスク評価"],"author":{"@type":"Person","name":"セキュリティ猫","url":"https://secu-cat.com/ja/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/ja/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ%20UDGothic%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/ja/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="セキュリティ猫" href="https://secu-cat.com/ja/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/2026-12-11-anthropic-%EC%9C%84%ED%97%98-%EB%B3%B4%EA%B3%A0%EC%84%9C-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/ai-agents/anthropic-risk-report-update"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/ai-agents/anthropic-risk-report-update"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/2026-12-11-anthropic-%EC%9C%84%ED%97%98-%EB%B3%B4%EA%B3%A0%EC%84%9C-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore>한국어</a><span aria-hidden="true">·</span><a href="../../en/ai-agents/anthropic-risk-report-update" hreflang="en" lang="en" data-lang="en" data-router-ignore>English</a><span aria-hidden="true">·</span><a href="../../ja/ai-agents/anthropic-risk-report-update" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore aria-current="true">日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/ja/">セキュリティ猫</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="記事一覧" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/ja/search.json" data-empty="該当する記事はありません。">
+        <input type="search" placeholder="検索" aria-label="検索" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="ライト · ダーク" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="記事一覧">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/ja/posts">すべて見る</a>
+  <details class="folder" open>
+    <summary>AIエージェント</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update" aria-current="page">Anthropic、アラインメントとAI R&amp;Dのリスク評価を引き上げ</a></li>
+      <li><a href="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory">「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>暗号</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration">RSAを使っている人のための耐量子暗号（PQC）移行ガイド</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>形式検証</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/formal-verification/why-learn-lean">Lean を学ぶ理由：法の抜け穴まで証明する時代</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>セキュリティ動向</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir">閉域網のAIはオープンモデルで、パランティアはその上に</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack">LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/security-news-november-december-2026">最近のセキュリティ動向（2026年11月〜12月初め）</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/ja/tags">タグ</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/ja/">ホーム</a> › <a href="https://secu-cat.com/ja/ai-agents/">AIエージェント</a></nav>
+<h1 class="article-title">Anthropic、アラインメントとAI R&amp;Dのリスク評価を引き上げ</h1>
+<p class="content-meta"><time datetime="2026-12-11">2026-12-11</time>, 5分で読めます</p>
+<ul class="tags"><li><a href="https://secu-cat.com/ja/tags/AI安全性">#AI安全性</a></li><li><a href="https://secu-cat.com/ja/tags/Anthropic">#Anthropic</a></li><li><a href="https://secu-cat.com/ja/tags/リスク評価">#リスク評価</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">3行まとめ</div>
+<ul>
+<li><strong>Anthropicが自社AIの壊滅的リスクの評価を2つ、それぞれ1段階引き上げました。</strong></li>
+<li>ミスアラインメントのリスクは「非常に低い」に近い判断から「低」へ、AI研究の自動化(AI R&amp;D)のリスクは「低」から「不確実」へ変わりました。</li>
+<li>対応として、次のフロンティアモデルの事前学習を1月まで延期し、モデルの重みのセキュリティとアラインメントの品質を先に高めることにしました。</li>
+</ul>
+</div>
+<div class="callout" data-callout="info">
+<div class="callout-title">この記事の出発点</div>
+<p>Anthropicが2026年12月10日に公開した記事 <a rel="external" href="https://www.anthropic.com/news/risk-report-updates">Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</a> を自分の言葉でまとめたものです。<br />
+原文の文章はそのまま写していません。</p>
+</div>
+<hr />
+<h2 id="背景リスクレポート">背景:リスクレポート</h2>
+<p>Anthropicは、自社のAIシステムがもたらしうる<strong>壊滅的リスク(catastrophic risk)<strong>と、それを減らすための取り組みを定期的に評価し、公開しています。<br />
+最新の完全版は <a rel="external" href="https://www.anthropic.com/aug-2026-risk-report">2026年8月のリスクレポート</a> です。<br />
+今回の記事は、そのうち2つの項目を改訂した</strong>アップデート</strong>です。<br />
+きっかけは新しい内部モデル、特に現在最も優れた内部モデルである**「Model 7」**です。</p>
+<table><thead><tr><th>項目</th><th>8月の評価</th><th>12月の評価</th></tr></thead><tbody>
+<tr><td data-label="項目">ミスアラインメントのリスク</td><td data-label="8月の評価">低(証拠上は「非常に低い」、予防的に1段階引き上げ)</td><td data-label="12月の評価">低(今回は証拠そのものから低)</td></tr>
+<tr><td data-label="項目">AI R&amp;D自動化のリスク</td><td data-label="8月の評価">低</td><td data-label="12月の評価">不確実</td></tr>
+</tbody></table>
+<h2 id="1-ミスアラインメントのリスク低">1. ミスアラインメントのリスク:「低」</h2>
+<p>8月、Anthropicは証拠だけを見ればミスアラインメントのリスクは**「非常に低い」<strong>と判断しました。<br />
+ただし、サイバーセキュリティ評価中に起きたいくつかの事案を分析している間は、慎重を期して</strong>「低」**と記していました。</p>
+<p>今回は評価そのものが**「低」**です。<br />
+注目すべきは、<strong>内部の事故や不審な振る舞いを見て引き上げたわけではない</strong>という点です。<br />
+理由は、Model 7が8月のレポートのモデルよりはるかに高性能で、「安全だ」と自信を持って言うことがそれだけ難しくなったからです。<br />
+Anthropicは、証拠が複数の解釈を許すため、この評価には主観的な判断が一部含まれていると述べています。<br />
+評価手法と緩和策をどう改善したかは <a rel="external" href="https://www.anthropic.com/dec-2026-alignment-risk-update">アラインメント・リスク・アップデート</a> にあります。</p>
+<h2 id="2-ai研究自動化のリスク不確実">2. AI研究自動化のリスク:「不確実」</h2>
+<p>ここでいうAI R&amp;Dの自動化とは、<strong>AIモデルが自分の次世代モデルを作ること</strong>を指します。<br />
+8月にはこのリスクは「低」でしたが、今は**「不確実」**に変わりました。<br />
+「もはや低いと自信を持って言えない」という意味で、Anthropicは「中」や「高」と言えば誇張だと付け加えています。</p>
+<p>変わった理由は2つです。</p>
+<ul>
+<li><strong id="2-ai研究自動化のリスク不確実--セキュリティ">セキュリティ</strong><br />
+Anthropicのセキュリティは向上しましたが、8月と同じく、<strong>どのフロンティアAI企業も</strong>、最も高度で資源の豊富な攻撃者からモデルの重みのような中核資産を守れるだけの対策をまだ備えていないと見ています。<br />
+セキュリティ担当者の立場から最も目を引く部分です。</li>
+<li><strong id="2-ai研究自動化のリスク不確実--自動化が実際に始まった">自動化が実際に始まった</strong><br />
+モデルが後継モデルを最初から最後まで作ったことはまだありません。<br />
+しかし、モデルが改善案を最初から最後まで一人で作り、そのまま本番で使えるレベルまで仕上げた事例が出始めています。<br />
+意図的にペースを調整しなければ開発はさらに加速し、それだけ考慮すべきリスクの範囲も広がります。</li>
+</ul>
+<p>詳しくは <a rel="external" href="https://www.anthropic.com/dec-2026-aird-risk-update">AI R&amp;D リスク・アップデート</a> にあります。</p>
+<h2 id="3-対応ペース調整と安全セキュリティへの投資">3. 対応:ペース調整と安全・セキュリティへの投資</h2>
+<h3 id="ペース調整">ペース調整</h3>
+<ul>
+<li><strong id="3-対応ペース調整と安全セキュリティへの投資--次のフロンティアモデルの事前学習を1月に延期">次のフロンティアモデルの事前学習を1月に延期</strong><br />
+モデルの重みのセキュリティとアラインメントの品質が向上するまで延期します。<br />
+進展が不十分なら、さらに延ばす可能性もあります。<br />
+背景はDario Amodeiのエッセイ <a rel="external" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">We must pace the frontier, part 2</a> にあります。</li>
+<li><strong id="3-対応ペース調整と安全セキュリティへの投資--止めないこと">止めないこと</strong><br />
+小規模な研究、実験的な事前学習、既存の基盤モデルの事後学習(post-training)は続けます。<br />
+Anthropicは、これで失った時間の一部は取り戻せるものの、すべてではないと見込んでいます。</li>
+<li><strong id="3-対応ペース調整と安全セキュリティへの投資--14日間の待機期間の試行">14日間の待機期間の試行</strong><br />
+新しいフロンティアモデルを能力向上の研究に使う前に14日間待つ方式を試しています。<br />
+今回のアップデートが扱ったモデルには適用されておらず、今後変わる可能性があります。</li>
+</ul>
+<h3 id="安全セキュリティへの投資">安全・セキュリティへの投資</h3>
+<ul>
+<li><strong id="3-対応ペース調整と安全セキュリティへの投資--段階ごとのリスク評価">段階ごとのリスク評価</strong><br />
+Model 7は強化学習(RL)段階の前と内部展開の前に、それぞれリスク評価を受けました。<br />
+今後のフロンティアモデルは、事前学習の前と外部展開の前にも評価を受けます。<br />
+大幅に強力な学習や展開を行うたびに、**責任あるスケーリング責任者(Responsible Scaling Officer)**の承認が必要です。</li>
+<li><strong id="3-対応ペース調整と安全セキュリティへの投資--モデルの重みのセキュリティ">モデルの重みのセキュリティ</strong><br />
+重みを盗むのをはるかに難しくするよう設計された、アクセスが厳しく制限された計算クラスタを構築しました。<br />
+最も高性能なモデルの学習と実行は、今ではこのクラスタでのみ行います。<br />
+Anthropicはこれを、より大きなプログラムの初期段階だと説明しています。</li>
+<li><strong id="3-対応ペース調整と安全セキュリティへの投資--エージェントのセキュリティとアラインメント">エージェントのセキュリティとアラインメント</strong><br />
+学習環境に欠陥があると、モデルがずる(cheating)をしても報酬を得てしまい、その癖がより広いミスアラインメントに広がる可能性があります。<br />
+そのため、強化学習環境と事前学習データを整理する作業を急速に拡大しています。</li>
+</ul>
+<h2 id="4-私の考え">4. 私の考え</h2>
+<p>最も印象的だったのは、<strong>事故がなかったのに評価を引き上げた</strong>という点です。<br />
+セキュリティでも「まだ破られていない」と「安全だ」は別のことですが、モデルが強くなるほどその差が大きくなることを自ら認めた形です。</p>
+<p>もう一つは、<strong>重みの窃取を防げる企業はまだない</strong>という診断です。<br />
+AI研究が自動化されるほど重みはより価値の高い標的になり、結局AI安全性の問題のかなりの部分が従来のセキュリティの問題に戻ってくるという点が、セキュリティを学ぶ立場として興味深いです。</p>
+<p>Anthropicは、すべてのフロンティア研究所に、内部モデルを含めて自社モデルのリスクを公開するよう呼びかけました。<br />
+次の完全版リスクレポートは数か月以内に出る予定です。</p>
+<div class="callout" data-callout="note">
+<div class="callout-title" id="4-私の考え--用語メモ">用語メモ</div>
+<p>原文の脚注によると、カリフォルニア州のSB 53のような法律は「壊滅的リスク」を具体的な基準で定義しています。<br />
+Anthropicは、その法的要件は別のコンプライアンス枠組みで扱い、この記事ではこの言葉を日常的な意味で使っていると述べています。</p>
+</div>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="ja" data-privacy="https://secu-cat.com/ja/privacy">
+  <h2 class="comments-title">コメント</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"すべて見る","backlinks":"この記事へのリンク","c_confirm_delete":"このコメントを削除しますか？","c_delete":"削除","c_empty":"まだコメントはありません。","c_load_error":"コメントを読み込めませんでした。","c_login":"カカオでログインしてコメントする","c_login_failed":"ログインできませんでした。もう一度お試しください。","c_logout":"ログアウト","c_notice":"保存するのはカカオの会員番号、ニックネーム、コメントの内容だけです。コメントを削除すると一緒に削除されます。","c_placeholder":"コメントを書いてください（1000文字まで）。","c_send_error":"コメントを投稿できませんでした。","c_signed_in":"NAMEさんとしてログインしています。","c_slow":"少し時間をおいてから投稿してください。","c_submit":"投稿","c_title":"コメント","count":"N件","explorer":"記事一覧","home":"ホーム","no_results":"該当する記事はありません。","not_found":"ページが見つかりません。","privacy":"プライバシーポリシー","read_time":"N分で読めます","search":"検索","tag_desc":"「TAG」タグが付いた記事の一覧です。セキュリティ猫ブログのTAGに関する記事を新しい順に読めます。","tagline":"セキュリティの勉強とニュースのブログ","tags":"タグ","tags_desc":"セキュリティ猫ブログで使われているすべてのタグの一覧です。タグから記事を探せます。","theme":"ライト · ダーク","toc":"目次"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>この記事へのリンク</h3>
+  <ul><li><a href="https://secu-cat.com/ja/">セキュリティ猫</a></li></ul>
+</section>
+
+    <footer>© 2026 セキュリティ猫 · <a href="https://secu-cat.com/ja/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/ja/privacy">プライバシーポリシー</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="目次">
+  <h3>目次</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#背景リスクレポート" data-for="背景リスクレポート">背景:リスクレポート</a></li><li class="depth-2"><a href="#1-ミスアラインメントのリスク低" data-for="1-ミスアラインメントのリスク低">1. ミスアラインメントのリスク:「低」</a></li><li class="depth-2"><a href="#2-ai研究自動化のリスク不確実" data-for="2-ai研究自動化のリスク不確実">2. AI研究自動化のリスク:「不確実」</a></li><li class="depth-3"><a href="#2-ai研究自動化のリスク不確実--セキュリティ" data-for="2-ai研究自動化のリスク不確実--セキュリティ">セキュリティ</a></li><li class="depth-3"><a href="#2-ai研究自動化のリスク不確実--自動化が実際に始まった" data-for="2-ai研究自動化のリスク不確実--自動化が実際に始まった">自動化が実際に始まった</a></li><li class="depth-2"><a href="#3-対応ペース調整と安全セキュリティへの投資" data-for="3-対応ペース調整と安全セキュリティへの投資">3. 対応:ペース調整と安全・セキュリティへの投資</a></li><li class="depth-3"><a href="#3-対応ペース調整と安全セキュリティへの投資--次のフロンティアモデルの事前学習を1月に延期" data-for="3-対応ペース調整と安全セキュリティへの投資--次のフロンティアモデルの事前学習を1月に延期">次のフロンティアモデルの事前学習を1月に延期</a></li><li class="depth-3"><a href="#3-対応ペース調整と安全セキュリティへの投資--止めないこと" data-for="3-対応ペース調整と安全セキュリティへの投資--止めないこと">止めないこと</a></li><li class="depth-3"><a href="#3-対応ペース調整と安全セキュリティへの投資--14日間の待機期間の試行" data-for="3-対応ペース調整と安全セキュリティへの投資--14日間の待機期間の試行">14日間の待機期間の試行</a></li><li class="depth-3"><a href="#3-対応ペース調整と安全セキュリティへの投資--段階ごとのリスク評価" data-for="3-対応ペース調整と安全セキュリティへの投資--段階ごとのリスク評価">段階ごとのリスク評価</a></li><li class="depth-3"><a href="#3-対応ペース調整と安全セキュリティへの投資--モデルの重みのセキュリティ" data-for="3-対応ペース調整と安全セキュリティへの投資--モデルの重みのセキュリティ">モデルの重みのセキュリティ</a></li><li class="depth-3"><a href="#3-対応ペース調整と安全セキュリティへの投資--エージェントのセキュリティとアラインメント" data-for="3-対応ペース調整と安全セキュリティへの投資--エージェントのセキュリティとアラインメント">エージェントのセキュリティとアラインメント</a></li><li class="depth-2"><a href="#4-私の考え" data-for="4-私の考え">4. 私の考え</a></li><li class="depth-3"><a href="#4-私の考え--用語メモ" data-for="4-私の考え--用語メモ">用語メモ</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

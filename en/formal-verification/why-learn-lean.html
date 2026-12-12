@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en-US">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>Why Learn Lean: Proving Even the Loopholes in Law</title>
+  <meta name="description" content="Tests check the cases you pick; a Lean proof checks every case. Why Lean is worth learning, through the global-law repository&#39;s proofs about flaws in law a…">
+  <link rel="canonical" href="https://secu-cat.com/en/formal-verification/why-learn-lean">
+  <meta property="og:site_name" content="Security Cat">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why Learn Lean: Proving Even the Loopholes in Law">
+  <meta property="og:url" content="https://secu-cat.com/en/formal-verification/why-learn-lean">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://secu-cat.com/en/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="Tests check the cases you pick; a Lean proof checks every case. Why Lean is worth learning, through the global-law repository&#39;s proofs about flaws in law and AWS Cedar.">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why Learn Lean: Proving Even the Loopholes in Law","description":"Tests check the cases you pick; a Lean proof checks every case. Why Lean is worth learning, through the global-law repository's proofs about flaws in law and AWS Cedar.","datePublished":"2026-12-10","dateModified":"2026-12-10","inLanguage":"en","url":"https://secu-cat.com/en/formal-verification/why-learn-lean","mainEntityOfPage":"https://secu-cat.com/en/formal-verification/why-learn-lean","image":"https://secu-cat.com/en/index-og-image.webp","keywords":["formal-verification","lean","software-engineering"],"author":{"@type":"Person","name":"Security Cat","url":"https://secu-cat.com/en/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/en/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum%20Gothic%20Coding%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/en/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="Security Cat" href="https://secu-cat.com/en/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/%ED%98%95%EC%8B%9D-%EA%B2%80%EC%A6%9D/2026-12-10-lean%EC%9D%84-%EA%B3%B5%EB%B6%80%ED%95%B4%EC%95%BC-%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/formal-verification/why-learn-lean"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/formal-verification/why-learn-lean"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/formal-verification/why-learn-lean"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/%ED%98%95%EC%8B%9D-%EA%B2%80%EC%A6%9D/2026-12-10-lean%EC%9D%84-%EA%B3%B5%EB%B6%80%ED%95%B4%EC%95%BC-%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore>한국어</a><span aria-hidden="true">·</span><a href="../../en/formal-verification/why-learn-lean" hreflang="en" lang="en" data-lang="en" data-router-ignore aria-current="true">English</a><span aria-hidden="true">·</span><a href="../../ja/formal-verification/why-learn-lean" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore>日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/en/">Security Cat</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="Posts" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/en/search.json" data-empty="No matching posts.">
+        <input type="search" placeholder="Search" aria-label="Search" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Light · dark" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="Posts">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/en/posts">See all</a>
+  <details class="folder">
+    <summary>AI Agents</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/ai-agents/anthropic-risk-report-update">Anthropic Raises Its Alignment and AI R&amp;D Risk Assessments</a></li>
+      <li><a href="https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory">Instead of a &#39;Software Factory&#39;: Concrete Techniques for Better Agent Results</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>Cryptography</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration">A Post-Quantum Cryptography (PQC) Migration Guide for RSA Users</a></li>
+    </ul>
+  </details>
+  <details class="folder" open>
+    <summary>Formal Verification</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/formal-verification/why-learn-lean" aria-current="page">Why Learn Lean: Proving Even the Loopholes in Law</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>Security Trends</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir">Air-Gapped AI Runs on Open Models, and Palantir Sits on Top</a></li>
+      <li><a href="https://secu-cat.com/en/security-news/lg-energy-solution-ransomware-attack">The LG Energy Solution Ransomware Attack (December 2026)</a></li>
+      <li><a href="https://secu-cat.com/en/security-news/security-news-november-december-2026">Recent Security Trends (November – early December 2026)</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/en/tags">Tags</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/en/">Home</a> › <a href="https://secu-cat.com/en/formal-verification/">Formal Verification</a></nav>
+<h1 class="article-title">Why Learn Lean: Proving Even the Loopholes in Law</h1>
+<p class="content-meta"><time datetime="2026-12-10">2026-12-10</time>, 7 min read</p>
+<ul class="tags"><li><a href="https://secu-cat.com/en/tags/formal-verification">#formal-verification</a></li><li><a href="https://secu-cat.com/en/tags/lean">#lean</a></li><li><a href="https://secu-cat.com/en/tags/software-engineering">#software-engineering</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">In three lines</div>
+<ul>
+<li><strong>Lean is a language that runs code and a tool that proves, mathematically, that the code is right.</strong></li>
+<li>Tests check only the examples you pick; a proof checks every possible case.</li>
+<li>Lean is now used to prove loopholes in law (global-law), verify cloud authorization policies (AWS Cedar), and check AI-written math.</li>
+</ul>
+</div>
+<div class="callout" data-callout="info">
+<div class="callout-title">Where this post comes from</div>
+<p><a rel="external" href="https://github.com/lexifina/global-law">lexifina/global-law</a>, a git repository of the world's law, has a <code>lean-proofs/</code> folder where logical mistakes in statutes are proved as Lean theorems.<br />
+This post retells that repository in my own words and adds why someone studying security should learn Lean.<br />
+The Lean code is shortened from the repository's CC0 (free for any use) code.</p>
+</div>
+<hr />
+<h2 id="1-what-lean-is">1. What Lean is</h2>
+<p>Lean is a <strong>functional programming language</strong> and a <strong>proof assistant</strong>.<br />
+Leonardo de Moura started it at Microsoft Research in 2013.<br />
+Lean 4, the current version, came out in 2021 and is written in Lean itself.<br />
+Since 2023 the nonprofit Lean FRO has led its development.</p>
+<p>Tests and proofs differ like this:</p>
+<table><thead><tr><th></th><th>Tests</th><th>Lean proofs</th></tr></thead><tbody>
+<tr><td data-label="">What is checked</td><td data-label="Tests">A few inputs you chose</td><td data-label="Lean proofs">Every possible input</td></tr>
+<tr><td data-label="">What a pass means</td><td data-label="Tests">"It worked on these"</td><td data-label="Lean proofs">"It holds in every case"</td></tr>
+<tr><td data-label="">Who checks</td><td data-label="Tests">Running the tests</td><td data-label="Lean proofs">Lean's checker (the kernel)</td></tr>
+<tr><td data-label="">Assumptions</td><td data-label="Tests">Hidden in the code</td><td data-label="Lean proofs">Written down as definitions</td></tr>
+</tbody></table>
+<p>In Lean you state "this function always behaves like this" as a <strong>theorem</strong> and write its proof.<br />
+If any step is wrong, Lean rejects it.<br />
+So a proof that passes means there is no counterexample under the assumptions you defined.</p>
+<h2 id="2-a-repository-that-put-law-in-git-and-proved-its-mistakes-in-lean">2. A repository that put law in git and proved its mistakes in Lean</h2>
+<p><a rel="external" href="https://github.com/lexifina/global-law">global-law</a> gathers the world's law into one git history.<br />
+Each law taking effect is one commit.<br />
+So, as with <code>git blame</code>, you can see <strong>which law wrote each word of a provision</strong>, and which text was in force on any date.</p>
+<p>The repository goes one step further.<br />
+It searched the law automatically for <strong>mechanical mistakes</strong>.</p>
+<ul>
+<li><strong id="2-a-repository-that-put-law-in-git-and-proved-its-mistakes-in-lean--how">How</strong><br />
+Detectors read the records of 107 countries and flagged about 74,000 cases.<br />
+Language models filtered them, and the strongest survivors were checked by hand against official gazettes and consolidated texts.</li>
+<li><strong id="2-a-repository-that-put-law-in-git-and-proved-its-mistakes-in-lean--common-mistakes">Common mistakes</strong><br />
+Provisions that apply "until" a date already past, old rules repealed before their replacements took effect, amounts still in dead currencies (marks, pesetas), and references to deleted sections.</li>
+<li><strong id="2-a-repository-that-put-law-in-git-and-proved-its-mistakes-in-lean--a-caveat">A caveat</strong><br />
+The repository says these are drafting mistakes confirmed against official sources, but none has been tested in court: it is <strong>theoretical research</strong>.<br />
+It also notes that many flags turn out, on review, to be intended or already cured.</li>
+</ul>
+<p>The clearest mistakes are then <strong>proved as Lean theorems</strong> in the <code>lean-proofs/</code> folder.</p>
+<h2 id="3-reading-one-example-a-fine-that-cannot-be-imposed">3. Reading one example: a fine that cannot be imposed</h2>
+<p>Germany's Weapons Regulation (AWaffV) had this structure:</p>
+<ul>
+<li><strong id="3-reading-one-example-a-fine-that-cannot-be-imposed--the-fine">The fine</strong> (§ 34 no. 11)<br />
+A fine for anyone who "runs or uses a shooting range contrary to § 12(2) sentence 2".</li>
+<li><strong id="3-reading-one-example-a-fine-that-cannot-be-imposed--the-duty-it-points-at">The duty it points at</strong> (§ 12(2) sentence 2)<br />
+"A range whose operation has been prohibited may no longer be run or used."<br />
+It was deleted on 1 September 2020.</li>
+<li><strong id="3-reading-one-example-a-fine-that-cannot-be-imposed--where-the-ban-went">Where the ban went</strong><br />
+The same ban moved to the Weapons Act (WaffG) § 27a, but the fine still points at the deleted § 12.</li>
+</ul>
+<p>In Germany a fine needs an exact statutory basis, and courts may not stretch a similar provision to fill the gap.<br />
+So the conduct is <strong>still banned, but the fine cannot be imposed</strong>.</p>
+<p>In Lean, a "provision" is defined first:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="lean"><span class="giallo-l"><span>-- given a date (a YYYYMMDD number): the text </span><span style="color: light-dark(#D73A49, #F97583);">while</span><span style="color: light-dark(#D73A49, #F97583);"> in</span><span> force, none otherwise</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">abbrev</span><span style="color: light-dark(#6F42C1, #B392F0);"> Provision</span><span> := Date → Option String</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>-- a fine defined </span><span style="color: light-dark(#D73A49, #F97583);">by</span><span> pointing at a duty </span><span style="color: light-dark(#D73A49, #F97583);">in</span><span> another provision</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">structure</span><span style="color: light-dark(#6F42C1, #B392F0);"> BlanketRule</span><span style="color: light-dark(#D73A49, #F97583);"> where</span></span>
+<span class="giallo-l"><span>  rule : Provision      -- the fine provision itself</span></span>
+<span class="giallo-l"><span>  pointsAt : Provision  -- the provision it names</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>-- the fine applies only </span><span style="color: light-dark(#D73A49, #F97583);">while</span><span> both provisions are </span><span style="color: light-dark(#D73A49, #F97583);">in</span><span> force</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">def</span><span style="color: light-dark(#6F42C1, #B392F0);"> BlanketRule.applicable</span><span> (b : BlanketRule) (d : Date) : Bool :=</span></span>
+<span class="giallo-l"><span>  inForce b.rule d &amp;&amp; inForce b.pointsAt d</span></span></code></pre>
+<p>Then "once the provision it names is repealed, the fine can never apply" is proved <strong>for every date</strong>:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="lean"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">theorem</span><span style="color: light-dark(#6F42C1, #B392F0);"> dead_reference</span><span> (b : BlanketRule) (r : Date) (h : repealedFrom b.pointsAt r) :</span></span>
+<span class="giallo-l"><span>    ∀ d, r ≤ d → b.applicable d = </span><span style="color: light-dark(#005CC5, #79B8FF);">false</span><span> := </span><span style="color: light-dark(#D73A49, #F97583);">by</span></span>
+<span class="giallo-l"><span>  intro d hd</span></span>
+<span class="giallo-l"><span>  simp [BlanketRule.applicable, inForce, h d hd]</span></span></code></pre>
+<p>Applied to the real provisions, the conclusion is one line:</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="lean"><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">/--</span><span style="color: light-dark(#6A737D, #6A737D);"> From 1 September 2020: the ban is in force, and the fine for breaking it cannot apply </span><span style="color: light-dark(#6A737D, #6A737D);">-/</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">theorem</span><span style="color: light-dark(#6F42C1, #B392F0);"> banned_but_unfineable</span><span> :</span></span>
+<span class="giallo-l"><span>    ∀ d, deletedOn ≤ d → inForce waffg27a_2 d = </span><span style="color: light-dark(#005CC5, #79B8FF);">true</span><span> ∧ fine.applicable d = </span><span style="color: light-dark(#005CC5, #79B8FF);">false</span><span> :=</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">  fun</span><span> d hd =&gt; ⟨ban_survives d hd, fine_dead d hd⟩</span></span></code></pre>
+<p>Two things matter here.</p>
+<ul>
+<li><strong id="3-reading-one-example-a-fine-that-cannot-be-imposed---d-means-every-date"><code>∀ d</code> means "every date".</strong><br />
+A test would try a few dates, say 1 January 2021 and 5 May 2025.<br />
+The proof shows it holds on <strong>every day</strong> from 1 September 2020.</li>
+<li><strong id="3-reading-one-example-a-fine-that-cannot-be-imposed--the-counterargument-is-a-proof-too">The counterargument is a proof too.</strong><br />
+The repository also proves (<code>analogy_would_rescue</code>) that if a court read § 12 as § 27a, allowing analogy, the fine would apply again.<br />
+So Lean shows exactly that the loophole exists <strong>only when both assumptions hold: the stale reference and the ban on analogy</strong>.</li>
+</ul>
+<p>In a legal argument in words, such assumptions blur easily.<br />
+In Lean they are written as definitions, so changing one shows at once which proofs break.</p>
+<h2 id="4-why-learn-lean">4. Why learn Lean</h2>
+<h3 id="4-1-when-ai-writes-code-verification-matters-more">4-1. When AI writes code, verification matters more</h3>
+<p>AI writes code and proofs faster than people can read them.<br />
+So we need <strong>checks we can trust without reading everything</strong>.<br />
+Lean does that.<br />
+Even an AI-written proof is right if Lean's kernel accepts it, and rejected if it is wrong.</p>
+<p>Mathematics already works this way.</p>
+<ul>
+<li><strong id="4-why-learn-lean--alphaproof-google-deepmind">AlphaProof (Google DeepMind)</strong><br />
+Solved International Mathematical Olympiad (IMO) 2024 problems in Lean at silver-medal level.</li>
+<li><strong id="4-why-learn-lean--aristotle-harmonic">Aristotle (Harmonic)</strong><br />
+Reached gold-medal level on IMO 2025, counting a problem as solved only with a complete proof in Lean 4 and its math library, Mathlib.</li>
+</ul>
+<h3 id="4-2-security-engineering-already-uses-it">4-2. Security engineering already uses it</h3>
+<p>AWS's authorization policy language <strong>Cedar</strong> is the best-known example.</p>
+<ul>
+<li><strong id="4-why-learn-lean--what-they-did">What they did</strong><br />
+They modelled Cedar's evaluator, authorizer and validator in Lean and proved properties about them.<br />
+The service runs on Rust, and differential testing keeps checking that the Lean model and the Rust code give the same answers.</li>
+<li><strong id="4-why-learn-lean--what-they-found">What they found</strong><br />
+The proof work found four bugs in the validator.</li>
+<li><strong id="4-why-learn-lean--how-they-run-it">How they run it</strong><br />
+A new Cedar version does not ship unless its model, proofs and differential tests are current.</li>
+</ul>
+<p>Authorization policy is where a mistake turns straight into a security incident.<br />
+Lean's strength is checking a property such as "this policy never grants admin rights" for <strong>every request</strong>, not a few examples.</p>
+<h3 id="4-3-all-rule-systems-share-the-same-shape">4-3. All rule systems share the same shape</h3>
+<p>The mistakes in global-law have the same shape as problems security people see every day.<br />
+The pairs below are my own analogies.</p>
+<table><thead><tr><th>In law</th><th>A similar thing in security</th></tr></thead><tbody>
+<tr><td data-label="In law">A fine pointing at a deleted section</td><td data-label="A similar thing in security">An access policy naming a group or role already deleted</td></tr>
+<tr><td data-label="In law">A rule in force before it was published</td><td data-label="A similar thing in security">A firewall rule applied before it was approved</td></tr>
+<tr><td data-label="In law">A rule extended only after it lapsed</td><td data-label="A similar thing in security">A certificate renewed after it expired, and the gap between</td></tr>
+<tr><td data-label="In law">Two amendments to the same section on one day</td><td data-label="A similar thing in security">Two config changes to the same resource at once</td></tr>
+</tbody></table>
+<p>Wherever rules, dates and references tangle, the same method works.<br />
+global-law applies it separately to 202 tax systems modelled in Lean.</p>
+<h3 id="4-4-it-changes-how-you-think">4-4. It changes how you think</h3>
+<p>Lean makes you write down <strong>what you are assuming</strong>.<br />
+As in section 3, it shows which assumption a conclusion rests on.<br />
+That is the same habit as asking in a security design review, "which assumption, if broken, brings this defense down?"</p>
+<h2 id="5-how-to-start">5. How to start</h2>
+<ul>
+<li><strong id="5-how-to-start--install-and-docs">Install and docs</strong><br />
+Install Lean 4 and its VS Code extension from <a rel="external" href="https://lean-lang.org/">lean-lang.org</a>.</li>
+<li><strong id="5-how-to-start--start-with-a-game">Start with a game</strong><br />
+The Natural Number Game teaches Lean in the browser by proving properties of natural numbers one by one.</li>
+<li><strong id="5-how-to-start--books">Books</strong><br />
+<em>Theorem Proving in Lean 4</em> for proofs, <em>Functional Programming in Lean</em> for programming.</li>
+<li><strong id="5-how-to-start--run-this-posts-example">Run this post's example</strong><br />
+Clone global-law and run <code>cd lean-proofs &amp;&amp; lake build</code> to check every proof about the law.</li>
+</ul>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="5-how-to-start--exam-notes-korean-information-security-engineer-exam">Exam notes: Korean Information Security Engineer exam</div>
+<ul>
+<li><strong id="5-how-to-start--formal-methods">Formal methods</strong><br />
+Specifying and proving with mathematical logic. Proof assistants such as Lean are typical tools.</li>
+<li><strong id="5-how-to-start--common-criteria-eal7">Common Criteria EAL7</strong><br />
+The highest assurance level, which requires a formally verified design.</li>
+<li><strong id="5-how-to-start--verifying-access-control-policy">Verifying access-control policy</strong><br />
+Checking that a policy allows only the access intended. Cedar is an example done with formal methods.</li>
+<li><strong id="5-how-to-start--configuration-management">Configuration management</strong><br />
+Keeping a history of changes and who made them: the same idea as global-law putting law in git.</li>
+</ul>
+</div>
+<h2 id="summary">Summary</h2>
+<p>Tests protect you only as far as the cases you thought of.<br />
+A Lean proof covers the cases you did not think of, and shows which assumptions its conclusion rests on.<br />
+The more you work with <strong>rules that are costly to get wrong</strong>, such as loopholes in law, authorization policy and AI-written code, the more someone who knows Lean can do.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a rel="external" href="https://github.com/lexifina/global-law">lexifina/global-law</a>: the world's law in git</li>
+<li><a rel="external" href="https://github.com/lexifina/global-law/tree/main/vulnerabilities">global-law's vulnerabilities folder</a>: drafting mistakes, by category and count</li>
+<li><a rel="external" href="https://github.com/lexifina/global-law/tree/main/lean-proofs">global-law's lean-proofs folder</a>: Lean proofs of mistakes in statutes</li>
+<li><a rel="external" href="https://lean-lang.org/">Lean official site</a></li>
+<li><a rel="external" href="https://en.wikipedia.org/wiki/Lean_(proof_assistant)">Lean (proof assistant), Wikipedia</a></li>
+<li><a rel="external" href="https://lean-lang.org/use-cases/cedar/">Lean Powers Secure Software at AWS: Cedar (lean-lang.org)</a></li>
+<li><a rel="external" href="https://aws.amazon.com/blogs/opensource/lean-into-verified-software-development/">Lean Into Verified Software Development (AWS Open Source Blog)</a></li>
+<li><a rel="external" href="https://arxiv.org/html/2407.01688v1">How We Built Cedar: A Verification-Guided Approach (arXiv 2407.01688)</a></li>
+<li><a rel="external" href="https://arxiv.org/abs/2510.01346">Aristotle: IMO-level Automated Theorem Proving (arXiv 2510.01346)</a></li>
+</ul>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="en" data-privacy="https://secu-cat.com/en/privacy">
+  <h2 class="comments-title">Comments</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"See all","backlinks":"Linked from","c_confirm_delete":"Delete this comment?","c_delete":"Delete","c_empty":"No comments yet.","c_load_error":"Could not load the comments.","c_login":"Sign in with Kakao to comment","c_login_failed":"Sign-in failed. Please try again.","c_logout":"Sign out","c_notice":"Only your Kakao member number, nickname and comment are stored. Deleting a comment removes them.","c_placeholder":"Leave a comment (up to 1000 characters).","c_send_error":"Could not post the comment.","c_signed_in":"Signed in as NAME.","c_slow":"Please wait a moment before posting again.","c_submit":"Post","c_title":"Comments","count":"N posts","explorer":"Posts","home":"Home","no_results":"No matching posts.","not_found":"This page does not exist.","privacy":"Privacy","read_time":"N min read","search":"Search","tag_desc":"Posts tagged 'TAG' on Security Cat, newest first.","tagline":"A blog on security study and security news","tags":"Tags","tags_desc":"All tags used on the Security Cat blog.","theme":"Light · dark","toc":"Contents"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>Linked from</h3>
+  <ul><li><a href="https://secu-cat.com/en/">Security Cat</a></li></ul>
+</section>
+
+    <footer>© 2026 Security Cat · <a href="https://secu-cat.com/en/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/en/privacy">Privacy</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="Contents">
+  <h3>Contents</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#1-what-lean-is" data-for="1-what-lean-is">1. What Lean is</a></li><li class="depth-2"><a href="#2-a-repository-that-put-law-in-git-and-proved-its-mistakes-in-lean" data-for="2-a-repository-that-put-law-in-git-and-proved-its-mistakes-in-lean">2. A repository that put law in git and proved its mistakes in Lean</a></li><li class="depth-3"><a href="#2-a-repository-that-put-law-in-git-and-proved-its-mistakes-in-lean--how" data-for="2-a-repository-that-put-law-in-git-and-proved-its-mistakes-in-lean--how">How</a></li><li class="depth-3"><a href="#2-a-repository-that-put-law-in-git-and-proved-its-mistakes-in-lean--common-mistakes" data-for="2-a-repository-that-put-law-in-git-and-proved-its-mistakes-in-lean--common-mistakes">Common mistakes</a></li><li class="depth-3"><a href="#2-a-repository-that-put-law-in-git-and-proved-its-mistakes-in-lean--a-caveat" data-for="2-a-repository-that-put-law-in-git-and-proved-its-mistakes-in-lean--a-caveat">A caveat</a></li><li class="depth-2"><a href="#3-reading-one-example-a-fine-that-cannot-be-imposed" data-for="3-reading-one-example-a-fine-that-cannot-be-imposed">3. Reading one example: a fine that cannot be imposed</a></li><li class="depth-3"><a href="#3-reading-one-example-a-fine-that-cannot-be-imposed--the-fine" data-for="3-reading-one-example-a-fine-that-cannot-be-imposed--the-fine">The fine</a></li><li class="depth-3"><a href="#3-reading-one-example-a-fine-that-cannot-be-imposed--the-duty-it-points-at" data-for="3-reading-one-example-a-fine-that-cannot-be-imposed--the-duty-it-points-at">The duty it points at</a></li><li class="depth-3"><a href="#3-reading-one-example-a-fine-that-cannot-be-imposed--where-the-ban-went" data-for="3-reading-one-example-a-fine-that-cannot-be-imposed--where-the-ban-went">Where the ban went</a></li><li class="depth-3"><a href="#3-reading-one-example-a-fine-that-cannot-be-imposed---d-means-every-date" data-for="3-reading-one-example-a-fine-that-cannot-be-imposed---d-means-every-date">∀ d means &quot;every date&quot;.</a></li><li class="depth-3"><a href="#3-reading-one-example-a-fine-that-cannot-be-imposed--the-counterargument-is-a-proof-too" data-for="3-reading-one-example-a-fine-that-cannot-be-imposed--the-counterargument-is-a-proof-too">The counterargument is a proof too.</a></li><li class="depth-2"><a href="#4-why-learn-lean" data-for="4-why-learn-lean">4. Why learn Lean</a></li><li class="depth-3"><a href="#4-why-learn-lean--alphaproof-google-deepmind" data-for="4-why-learn-lean--alphaproof-google-deepmind">AlphaProof (Google DeepMind)</a></li><li class="depth-3"><a href="#4-why-learn-lean--aristotle-harmonic" data-for="4-why-learn-lean--aristotle-harmonic">Aristotle (Harmonic)</a></li><li class="depth-3"><a href="#4-why-learn-lean--what-they-did" data-for="4-why-learn-lean--what-they-did">What they did</a></li><li class="depth-3"><a href="#4-why-learn-lean--what-they-found" data-for="4-why-learn-lean--what-they-found">What they found</a></li><li class="depth-3"><a href="#4-why-learn-lean--how-they-run-it" data-for="4-why-learn-lean--how-they-run-it">How they run it</a></li><li class="depth-2"><a href="#5-how-to-start" data-for="5-how-to-start">5. How to start</a></li><li class="depth-3"><a href="#5-how-to-start--install-and-docs" data-for="5-how-to-start--install-and-docs">Install and docs</a></li><li class="depth-3"><a href="#5-how-to-start--start-with-a-game" data-for="5-how-to-start--start-with-a-game">Start with a game</a></li><li class="depth-3"><a href="#5-how-to-start--books" data-for="5-how-to-start--books">Books</a></li><li class="depth-3"><a href="#5-how-to-start--run-this-posts-example" data-for="5-how-to-start--run-this-posts-example">Run this post&#x27;s example</a></li><li class="depth-3"><a href="#5-how-to-start--exam-notes-korean-information-security-engineer-exam" data-for="5-how-to-start--exam-notes-korean-information-security-engineer-exam">Exam notes: Korean Information Security Engineer exam</a></li><li class="depth-3"><a href="#5-how-to-start--formal-methods" data-for="5-how-to-start--formal-methods">Formal methods</a></li><li class="depth-3"><a href="#5-how-to-start--common-criteria-eal7" data-for="5-how-to-start--common-criteria-eal7">Common Criteria EAL7</a></li><li class="depth-3"><a href="#5-how-to-start--verifying-access-control-policy" data-for="5-how-to-start--verifying-access-control-policy">Verifying access-control policy</a></li><li class="depth-3"><a href="#5-how-to-start--configuration-management" data-for="5-how-to-start--configuration-management">Configuration management</a></li><li class="depth-2"><a href="#summary" data-for="summary">Summary</a></li><li class="depth-2"><a href="#sources" data-for="sources">Sources</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

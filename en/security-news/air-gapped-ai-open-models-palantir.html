@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-US">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>Air-Gapped AI Runs on Open Models, and Palantir Sits on Top</title>
+  <meta name="description" content="Why US open-weight models are the realistic choice for running AI on company servers with the internet cut off, and where Palantir AIP fits in that picture…">
+  <link rel="canonical" href="https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir">
+  <meta property="og:site_name" content="Security Cat">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Air-Gapped AI Runs on Open Models, and Palantir Sits on Top">
+  <meta property="og:url" content="https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://secu-cat.com/en/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="Why US open-weight models are the realistic choice for running AI on company servers with the internet cut off, and where Palantir AIP fits in that picture.">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Air-Gapped AI Runs on Open Models, and Palantir Sits on Top","description":"Why US open-weight models are the realistic choice for running AI on company servers with the internet cut off, and where Palantir AIP fits in that picture.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"en","url":"https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir","mainEntityOfPage":"https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir","image":"https://secu-cat.com/en/index-og-image.webp","keywords":["ai-security","open-models","palantir","air-gapped"],"author":{"@type":"Person","name":"Security Cat","url":"https://secu-cat.com/en/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/en/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum%20Gothic%20Coding%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/en/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="Security Cat" href="https://secu-cat.com/en/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/03.-%EB%B3%B4%EC%95%88-%EB%8F%99%ED%96%A5/2026-12-12-%ED%8F%90%EC%87%84%EB%A7%9D-ai%EB%8A%94-%EC%98%A4%ED%94%88-%EB%AA%A8%EB%8D%B8%EB%A1%9C%2C-%ED%8C%94%EB%9E%80%ED%8B%B0%EC%96%B4%EB%8A%94-%EA%B7%B8-%EC%9C%84%EC%97%90"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/03.-%EB%B3%B4%EC%95%88-%EB%8F%99%ED%96%A5/2026-12-12-%ED%8F%90%EC%87%84%EB%A7%9D-ai%EB%8A%94-%EC%98%A4%ED%94%88-%EB%AA%A8%EB%8D%B8%EB%A1%9C%2C-%ED%8C%94%EB%9E%80%ED%8B%B0%EC%96%B4%EB%8A%94-%EA%B7%B8-%EC%9C%84%EC%97%90" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore>한국어</a><span aria-hidden="true">·</span><a href="../../en/security-news/air-gapped-ai-open-models-palantir" hreflang="en" lang="en" data-lang="en" data-router-ignore aria-current="true">English</a><span aria-hidden="true">·</span><a href="../../ja/security-news/air-gapped-ai-open-models-palantir" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore>日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/en/">Security Cat</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="Posts" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/en/search.json" data-empty="No matching posts.">
+        <input type="search" placeholder="Search" aria-label="Search" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Light · dark" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="Posts">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/en/posts">See all</a>
+  <details class="folder">
+    <summary>AI Agents</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/ai-agents/anthropic-risk-report-update">Anthropic Raises Its Alignment and AI R&amp;D Risk Assessments</a></li>
+      <li><a href="https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory">Instead of a &#39;Software Factory&#39;: Concrete Techniques for Better Agent Results</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>Cryptography</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/cryptography/rsa-to-post-quantum-cryptography-migration">A Post-Quantum Cryptography (PQC) Migration Guide for RSA Users</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>Formal Verification</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/formal-verification/why-learn-lean">Why Learn Lean: Proving Even the Loopholes in Law</a></li>
+    </ul>
+  </details>
+  <details class="folder" open>
+    <summary>Security Trends</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir" aria-current="page">Air-Gapped AI Runs on Open Models, and Palantir Sits on Top</a></li>
+      <li><a href="https://secu-cat.com/en/security-news/lg-energy-solution-ransomware-attack">The LG Energy Solution Ransomware Attack (December 2026)</a></li>
+      <li><a href="https://secu-cat.com/en/security-news/security-news-november-december-2026">Recent Security Trends (November – early December 2026)</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/en/tags">Tags</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/en/">Home</a> › <a href="https://secu-cat.com/en/security-news/">Security Trends</a></nav>
+<h1 class="article-title">Air-Gapped AI Runs on Open Models, and Palantir Sits on Top</h1>
+<p class="content-meta"><time datetime="2026-12-12">2026-12-12</time>, 7 min read</p>
+<ul class="tags"><li><a href="https://secu-cat.com/en/tags/ai-security">#ai-security</a></li><li><a href="https://secu-cat.com/en/tags/open-models">#open-models</a></li><li><a href="https://secu-cat.com/en/tags/palantir">#palantir</a></li><li><a href="https://secu-cat.com/en/tags/air-gapped">#air-gapped</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">In three lines</div>
+<ul>
+<li><strong>If you want to use AI on company servers with the internet fully cut off, open models are effectively the only option today.</strong> Top commercial models never hand their weights to customers.</li>
+<li>Palantir does not sell its own model. It sells a <strong>management layer</strong> that connects many models to company data, permissions and audit inside the customer's network.</li>
+<li>In December 2026 Palantir teamed up with Thinking Machines Lab to bring "open model + fine-tuning on your own data + customer-owned weights" into AIP, which makes this direction even clearer.</li>
+</ul>
+</div>
+<div class="callout" data-callout="info">
+<div class="callout-title">Where this post started</div>
+<p>I wrote this to sort out my thoughts after a conversation about how companies can keep AI entirely in-house.<br />
+My position: <strong>"Bring in US open models, cut the internet, and specialize them on company data."</strong><br />
+The Palantir parts are based on public announcements and press coverage; actual deployments differ from customer to customer.</p>
+</div>
+<hr />
+<h2 id="1-top-models-need-a-link-to-the-outside-one-way-or-another">1. Top models need a link to the outside, one way or another</h2>
+<p>Top commercial models such as GPT, Claude and Gemini <strong>do not give their weights to customers.</strong><br />
+So using them always means some kind of connection to facilities outside the company.</p>
+<table><thead><tr><th>Approach</th><th>Where the data goes</th><th>Who can use it</th></tr></thead><tbody>
+<tr><td data-label="Approach">Public API</td><td data-label="Where the data goes">Over the internet to the model vendor's servers</td><td data-label="Who can use it">Anyone</td></tr>
+<tr><td data-label="Approach">Dedicated line / PrivateLink</td><td data-label="Where the data goes">Not over the public internet, but through the cloud provider's facilities</td><td data-label="Who can use it">Companies with a cloud contract</td></tr>
+<tr><td data-label="Approach">Classified government cloud</td><td data-label="Where the data goes">A government-only region physically cut off from the internet</td><td data-label="Who can use it">US government and defense</td></tr>
+<tr><td data-label="Approach">Fully on-premises install</td><td data-label="Where the data goes">Inside the company's own servers</td><td data-label="Who can use it">Practically impossible for ordinary companies</td></tr>
+</tbody></table>
+<p>When Palantir brought Claude to US defense and intelligence agencies (November 2024, together with Anthropic and AWS), that was the third row: a <strong>classified government cloud</strong>.<br />
+It is not a path an ordinary company can follow.</p>
+<p>So once you set the condition <strong>"fully cut off, inside our own servers"</strong>, the answer left is open models.</p>
+<h2 id="2-us-open-models-worth-considering">2. US open models worth considering</h2>
+<p>With an open model you download the weight files once, move them to your internal servers, and from then on run them with no internet.</p>
+<ul>
+<li><strong id="2-us-open-models-worth-considering--openai-gpt-oss">OpenAI gpt-oss</strong>: Strong reasoning, and runs on a single server.</li>
+<li><strong id="2-us-open-models-worth-considering--meta-llama">Meta Llama</strong>: The most widely used, so there are plenty of resources and fine-tuning tools.</li>
+<li><strong id="2-us-open-models-worth-considering--google-gemma">Google Gemma</strong>, <strong>Microsoft Phi</strong>: Small and light, fit on small GPUs.</li>
+<li><strong id="2-us-open-models-worth-considering--ibm-granite">IBM Granite</strong>: Apache 2.0 license, so few commercial restrictions, and many sizes run on a single GPU.</li>
+<li><strong id="2-us-open-models-worth-considering--nvidia-nemotron">NVIDIA Nemotron</strong>: Commercial use allowed and optimized for NVIDIA GPUs. The large models need several high-end GPUs.</li>
+<li><strong id="2-us-open-models-worth-considering--ai2-olmo">Ai2 OLMo</strong>: Even the training data is public, which makes provenance the easiest to verify.</li>
+</ul>
+<p>Bring the serving tools (vLLM, Ollama and so on) in as installer files too.<br />
+Licenses differ from model to model, so check them before any commercial use.</p>
+<div class="callout" data-callout="note">
+<div class="callout-title" id="2-us-open-models-worth-considering--why-us-made">Why &quot;US-made&quot;?</div>
+<p>On performance alone, Chinese open models (Moonshot AI's Kimi, DeepSeek, Qwen and others) are excellent too.<br />
+But public agencies and security-sensitive companies often hesitate to adopt them because of where they come from.<br />
+Still, "US-made" is only <strong>a reason to trust the source</strong>; it is not a security control in itself. Section 4 covers that.</p>
+</div>
+<h2 id="3-where-palantir-stands">3. Where Palantir stands</h2>
+<h3 id="it-sells-the-layer-above-the-model-not-the-model">It sells the layer above the model, not the model</h3>
+<p>Palantir does not build its own LLM.<br />
+AIP is not tied to any particular model, so models are plugged in according to what the customer allows.</p>
+<ul>
+<li><strong id="3-where-palantir-stands--where-the-security-level-permits">Where the security level permits</strong>: top commercial models such as Claude, GPT and Gemini, used in a dedicated region.</li>
+<li><strong id="3-where-palantir-stands--in-a-fully-closed-network">In a fully closed network</strong>: open models hosted inside that network.</li>
+</ul>
+<p>What Palantir actually sells is what sits below and above the model.</p>
+<ul>
+<li><strong id="3-where-palantir-stands--foundry--ontology">Foundry / Ontology</strong>: Ties the company's scattered data into business concepts such as "order", "equipment" or "patient", and attaches permissions to each concept.</li>
+<li><strong id="3-where-palantir-stands--aip">AIP</strong>: Lets models and agents work on top of that ontology, and records what they did (audit).</li>
+<li><strong id="3-where-palantir-stands--apollo">Apollo</strong>: A delivery channel that lets only approved software and updates into disconnected environments.</li>
+</ul>
+<p>In other words, <strong>"open or closed model" is not the core question for Palantir.</strong><br />
+Models can be swapped, but the data integration, permission and audit layer stays Palantir's.</p>
+<h3 id="two-announcements-from-2026">Two announcements from 2026</h3>
+<p><strong>① NVIDIA Nemotron in closed networks (June 2026)</strong><br />
+Palantir and NVIDIA announced a setup that lets US government agencies use Nemotron open models as-is, or tuned on their own data, in classified and air-gapped environments.<br />
+It puts Palantir's AIP, Ontology, Foundry and Apollo on top of NVIDIA's hardware and models.<br />
+(<a rel="external" href="https://blogs.nvidia.com/blog/palantir-secure-ai-us-agencies-nemotron-open-models/">NVIDIA blog</a>)</p>
+<p><strong>② Thinking Machines' Inkling 2 and Tinker in AIP (December 10, 2026, AIPCon)</strong><br />
+Palantir partnered with Thinking Machines Lab, founded by Mira Murati, to bring the open-weight model <strong>Inkling 2</strong> and the fine-tuning platform <strong>Tinker</strong> into AIP.<br />
+According to the coverage, the flow looks like this:</p>
+<ol>
+<li>The customer picks <strong>records of business decisions</strong> accumulated in Foundry and turns them into training data.</li>
+<li>Tinker tunes an Inkling model on that data.</li>
+<li>The tuned model runs in AIP under the existing permission and audit controls.</li>
+<li><strong id="3-where-palantir-stands--the-customer-owns-the-tuned-weights-and-the-data">The customer owns the tuned weights and the data.</strong></li>
+</ol>
+<p>The demo was a utility deciding whether to shut off power ahead of time to prevent wildfires.<br />
+At the same event Palantir also showed a tabletop on-premises data center built on NVIDIA DGX hardware.<br />
+Pricing and terms were not disclosed.<br />
+(<a rel="external" href="https://finance.yahoo.com/technology/ai/articles/palantir-thinking-machines-lab-partner-115900367.html">Yahoo Finance report</a>, <a rel="external" href="https://www.investing.com/news/transcripts/palantir-at-aipcon-12-pushes-enterprise-ai-sovereignty-93CH-5080735">Investing.com summary</a>)</p>
+<div class="callout" data-callout="warning">
+<div class="callout-title" id="3-where-palantir-stands--not-fully-confirmed">Not fully confirmed</div>
+<p>Some reports say the Inkling 2 Small weights were released under Apache 2.0, but at launch the weights were kept closed "until after safety testing", and there is a separate usage policy as well.<br />
+Check the official Hugging Face page and license yourself before relying on it.</p>
+</div>
+<h2 id="4-is-cutting-the-internet-really-safe">4. Is cutting the internet really safe?</h2>
+<p>The risk of data leaking outside almost disappears. In that sense it is far safer.<br />
+But the remaining risks are yours to handle.</p>
+<ul>
+<li><strong id="4-is-cutting-the-internet-really-safe--the-model-file-itself">The model file itself</strong>: Download from the official source in <code>safetensors</code> format and verify the hash. A <code>pickle</code>-based file can run code just by being opened.</li>
+<li><strong id="4-is-cutting-the-internet-really-safe--the-import-path">The import path</strong>: Set up a process to inspect the libraries, serving tools and updates that come in with the model. This is exactly what Palantir's Apollo does.</li>
+<li><strong id="4-is-cutting-the-internet-really-safe--training-data-leakage">Training-data leakage</strong>: A model tuned on company data can repeat that data in its answers. If every employee can use a model tuned on HR and payroll records, the data leaks internally even with the network cut. Split permissions per user, and attach sensitive data through permission-aware search (RAG) instead of tuning on it.</li>
+<li><strong id="4-is-cutting-the-internet-really-safe--insiders">Insiders</strong>: Keep a record of who asked what and what the model answered.</li>
+</ul>
+<p>Only with all four in place can you call it "secure".<br />
+And it is interesting that these four are precisely where Palantir gets paid.</p>
+<h2 id="5-my-take">5. My take</h2>
+<p><strong>I think enterprise AI is moving from renting outside models to using models the company owns itself.</strong></p>
+<ul>
+<li>With top models over an API you keep paying token fees, and when the vendor changes prices or policies you have no choice but to follow.</li>
+<li>If you tune an open model on company data and hold the weights yourself, that model becomes a company asset.</li>
+<li>There is no need to train a model from scratch. Usually <strong>RAG (connecting internal document search) plus light fine-tuning</strong> on top of an open model is enough.</li>
+</ul>
+<p>But "just bring in a model and you're done" is not true.<br />
+Preparing the tuning data, splitting permissions and keeping records is much harder, and that is exactly the spot Palantir wants to take.<br />
+So the picture comes down to this:</p>
+<blockquote>
+<p><strong>Open models on the company's own servers do the thinking, and a platform like Palantir ties together the data and permissions.</strong></p>
+</blockquote>
+<p>The open question is how many companies can build that platform themselves.<br />
+If they can't, they swap dependence on a model vendor for dependence on a platform vendor, so it is worth asking how far "owning the model" really goes.</p>
+<hr />
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a rel="external" href="https://blogs.nvidia.com/blog/palantir-secure-ai-us-agencies-nemotron-open-models/">Open Models, Closed Environments: Palantir Brings Secure AI to US Agencies With NVIDIA Nemotron</a> (NVIDIA, June 2026)</li>
+<li><a rel="external" href="https://finance.yahoo.com/technology/ai/articles/palantir-thinking-machines-lab-partner-115900367.html">Palantir and Thinking Machines Lab Partner to Enable Commercial Customers to Train and Own Their AI Models</a> (December 2026)</li>
+<li><a rel="external" href="https://www.investing.com/news/transcripts/palantir-at-aipcon-12-pushes-enterprise-ai-sovereignty-93CH-5080735">Palantir at AIPCon 12: pushes enterprise AI sovereignty</a> (Investing.com)</li>
+<li><a rel="external" href="https://letsdatascience.com/news/thinking-machines-lab-releases-inkling-2-small-a-594b-moe-mo-2b2a96ce">Thinking Machines Lab releases Inkling 2 Small</a> (Let's Data Science)</li>
+</ul>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="en" data-privacy="https://secu-cat.com/en/privacy">
+  <h2 class="comments-title">Comments</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"See all","backlinks":"Linked from","c_confirm_delete":"Delete this comment?","c_delete":"Delete","c_empty":"No comments yet.","c_load_error":"Could not load the comments.","c_login":"Sign in with Kakao to comment","c_login_failed":"Sign-in failed. Please try again.","c_logout":"Sign out","c_notice":"Only your Kakao member number, nickname and comment are stored. Deleting a comment removes them.","c_placeholder":"Leave a comment (up to 1000 characters).","c_send_error":"Could not post the comment.","c_signed_in":"Signed in as NAME.","c_slow":"Please wait a moment before posting again.","c_submit":"Post","c_title":"Comments","count":"N posts","explorer":"Posts","home":"Home","no_results":"No matching posts.","not_found":"This page does not exist.","privacy":"Privacy","read_time":"N min read","search":"Search","tag_desc":"Posts tagged 'TAG' on Security Cat, newest first.","tagline":"A blog on security study and security news","tags":"Tags","tags_desc":"All tags used on the Security Cat blog.","theme":"Light · dark","toc":"Contents"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>Linked from</h3>
+  <ul><li><a href="https://secu-cat.com/en/">Security Cat</a></li></ul>
+</section>
+
+    <footer>© 2026 Security Cat · <a href="https://secu-cat.com/en/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/en/privacy">Privacy</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="Contents">
+  <h3>Contents</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#1-top-models-need-a-link-to-the-outside-one-way-or-another" data-for="1-top-models-need-a-link-to-the-outside-one-way-or-another">1. Top models need a link to the outside, one way or another</a></li><li class="depth-2"><a href="#2-us-open-models-worth-considering" data-for="2-us-open-models-worth-considering">2. US open models worth considering</a></li><li class="depth-3"><a href="#2-us-open-models-worth-considering--openai-gpt-oss" data-for="2-us-open-models-worth-considering--openai-gpt-oss">OpenAI gpt-oss</a></li><li class="depth-3"><a href="#2-us-open-models-worth-considering--meta-llama" data-for="2-us-open-models-worth-considering--meta-llama">Meta Llama</a></li><li class="depth-3"><a href="#2-us-open-models-worth-considering--google-gemma" data-for="2-us-open-models-worth-considering--google-gemma">Google Gemma</a></li><li class="depth-3"><a href="#2-us-open-models-worth-considering--ibm-granite" data-for="2-us-open-models-worth-considering--ibm-granite">IBM Granite</a></li><li class="depth-3"><a href="#2-us-open-models-worth-considering--nvidia-nemotron" data-for="2-us-open-models-worth-considering--nvidia-nemotron">NVIDIA Nemotron</a></li><li class="depth-3"><a href="#2-us-open-models-worth-considering--ai2-olmo" data-for="2-us-open-models-worth-considering--ai2-olmo">Ai2 OLMo</a></li><li class="depth-3"><a href="#2-us-open-models-worth-considering--why-us-made" data-for="2-us-open-models-worth-considering--why-us-made">Why &quot;US-made&quot;?</a></li><li class="depth-2"><a href="#3-where-palantir-stands" data-for="3-where-palantir-stands">3. Where Palantir stands</a></li><li class="depth-3"><a href="#3-where-palantir-stands--where-the-security-level-permits" data-for="3-where-palantir-stands--where-the-security-level-permits">Where the security level permits</a></li><li class="depth-3"><a href="#3-where-palantir-stands--in-a-fully-closed-network" data-for="3-where-palantir-stands--in-a-fully-closed-network">In a fully closed network</a></li><li class="depth-3"><a href="#3-where-palantir-stands--foundry--ontology" data-for="3-where-palantir-stands--foundry--ontology">Foundry / Ontology</a></li><li class="depth-3"><a href="#3-where-palantir-stands--aip" data-for="3-where-palantir-stands--aip">AIP</a></li><li class="depth-3"><a href="#3-where-palantir-stands--apollo" data-for="3-where-palantir-stands--apollo">Apollo</a></li><li class="depth-3"><a href="#3-where-palantir-stands--the-customer-owns-the-tuned-weights-and-the-data" data-for="3-where-palantir-stands--the-customer-owns-the-tuned-weights-and-the-data">The customer owns the tuned weights and the data.</a></li><li class="depth-3"><a href="#3-where-palantir-stands--not-fully-confirmed" data-for="3-where-palantir-stands--not-fully-confirmed">Not fully confirmed</a></li><li class="depth-2"><a href="#4-is-cutting-the-internet-really-safe" data-for="4-is-cutting-the-internet-really-safe">4. Is cutting the internet really safe?</a></li><li class="depth-3"><a href="#4-is-cutting-the-internet-really-safe--the-model-file-itself" data-for="4-is-cutting-the-internet-really-safe--the-model-file-itself">The model file itself</a></li><li class="depth-3"><a href="#4-is-cutting-the-internet-really-safe--the-import-path" data-for="4-is-cutting-the-internet-really-safe--the-import-path">The import path</a></li><li class="depth-3"><a href="#4-is-cutting-the-internet-really-safe--training-data-leakage" data-for="4-is-cutting-the-internet-really-safe--training-data-leakage">Training-data leakage</a></li><li class="depth-3"><a href="#4-is-cutting-the-internet-really-safe--insiders" data-for="4-is-cutting-the-internet-really-safe--insiders">Insiders</a></li><li class="depth-2"><a href="#5-my-take" data-for="5-my-take">5. My take</a></li><li class="depth-2"><a href="#sources" data-for="sources">Sources</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

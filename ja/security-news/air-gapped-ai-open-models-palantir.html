@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ja-JP">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>閉域網のAIはオープンモデルで、パランティアはその上に</title>
+  <meta name="description" content="社内サーバーでインターネットを切ってAIを使うなら、なぜ米国製オープンモデルが現実的なのか。そしてパランティアAIPがその構図のどこに位置するのかを整理しました。">
+  <link rel="canonical" href="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir">
+  <meta property="og:site_name" content="セキュリティ猫">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="閉域網のAIはオープンモデルで、パランティアはその上に">
+  <meta property="og:url" content="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://secu-cat.com/ja/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="社内サーバーでインターネットを切ってAIを使うなら、なぜ米国製オープンモデルが現実的なのか。そしてパランティアAIPがその構図のどこに位置するのかを整理しました。">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"閉域網のAIはオープンモデルで、パランティアはその上に","description":"社内サーバーでインターネットを切ってAIを使うなら、なぜ米国製オープンモデルが現実的なのか。そしてパランティアAIPがその構図のどこに位置するのかを整理しました。","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"ja","url":"https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir","mainEntityOfPage":"https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir","image":"https://secu-cat.com/ja/index-og-image.webp","keywords":["AIセキュリティ","オープンモデル","パランティア","閉域網"],"author":{"@type":"Person","name":"セキュリティ猫","url":"https://secu-cat.com/ja/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/ja/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ%20UDGothic%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/ja/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="セキュリティ猫" href="https://secu-cat.com/ja/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/03.-%EB%B3%B4%EC%95%88-%EB%8F%99%ED%96%A5/2026-12-12-%ED%8F%90%EC%87%84%EB%A7%9D-ai%EB%8A%94-%EC%98%A4%ED%94%88-%EB%AA%A8%EB%8D%B8%EB%A1%9C%2C-%ED%8C%94%EB%9E%80%ED%8B%B0%EC%96%B4%EB%8A%94-%EA%B7%B8-%EC%9C%84%EC%97%90"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/03.-%EB%B3%B4%EC%95%88-%EB%8F%99%ED%96%A5/2026-12-12-%ED%8F%90%EC%87%84%EB%A7%9D-ai%EB%8A%94-%EC%98%A4%ED%94%88-%EB%AA%A8%EB%8D%B8%EB%A1%9C%2C-%ED%8C%94%EB%9E%80%ED%8B%B0%EC%96%B4%EB%8A%94-%EA%B7%B8-%EC%9C%84%EC%97%90" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore>한국어</a><span aria-hidden="true">·</span><a href="../../en/security-news/air-gapped-ai-open-models-palantir" hreflang="en" lang="en" data-lang="en" data-router-ignore>English</a><span aria-hidden="true">·</span><a href="../../ja/security-news/air-gapped-ai-open-models-palantir" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore aria-current="true">日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/ja/">セキュリティ猫</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="記事一覧" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/ja/search.json" data-empty="該当する記事はありません。">
+        <input type="search" placeholder="検索" aria-label="検索" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="ライト · ダーク" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="記事一覧">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/ja/posts">すべて見る</a>
+  <details class="folder">
+    <summary>AIエージェント</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update">Anthropic、アラインメントとAI R&amp;Dのリスク評価を引き上げ</a></li>
+      <li><a href="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory">「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>暗号</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration">RSAを使っている人のための耐量子暗号（PQC）移行ガイド</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>形式検証</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/formal-verification/why-learn-lean">Lean を学ぶ理由：法の抜け穴まで証明する時代</a></li>
+    </ul>
+  </details>
+  <details class="folder" open>
+    <summary>セキュリティ動向</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir" aria-current="page">閉域網のAIはオープンモデルで、パランティアはその上に</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack">LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/security-news-november-december-2026">最近のセキュリティ動向（2026年11月〜12月初め）</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/ja/tags">タグ</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/ja/">ホーム</a> › <a href="https://secu-cat.com/ja/security-news/">セキュリティ動向</a></nav>
+<h1 class="article-title">閉域網のAIはオープンモデルで、パランティアはその上に</h1>
+<p class="content-meta"><time datetime="2026-12-12">2026-12-12</time>, 8分で読めます</p>
+<ul class="tags"><li><a href="https://secu-cat.com/ja/tags/AIセキュリティ">#AIセキュリティ</a></li><li><a href="https://secu-cat.com/ja/tags/オープンモデル">#オープンモデル</a></li><li><a href="https://secu-cat.com/ja/tags/パランティア">#パランティア</a></li><li><a href="https://secu-cat.com/ja/tags/閉域網">#閉域網</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">3行まとめ</div>
+<ul>
+<li><strong>社内サーバーでインターネットを完全に切ってAIを使うなら、今はオープンモデルが事実上唯一の選択肢です。</strong> 最上位の商用モデルは重みを顧客に渡さないからです。</li>
+<li>パランティアは自社モデルを売る会社ではなく、さまざまなモデルを顧客のネットワーク内で社内データや権限・監査の仕組みにつなぐ<strong>管理レイヤー</strong>を売る会社です。</li>
+<li>2026年12月、パランティアがThinking Machines Labと組み、「オープンモデル＋自社データでのファインチューニング＋重みは顧客所有」という構成をAIPに取り込んだことで、この方向性がよりはっきりしました。</li>
+</ul>
+</div>
+<div class="callout" data-callout="info">
+<div class="callout-title">この記事の出発点</div>
+<p>企業がAIを社内だけで使う方法について話しているうちに、自分の考えを整理したくなって書いた記事です。<br />
+私の立場は <strong>「米国製オープンモデルを持ち込み、インターネットを切って、社内データで特化させればいい」</strong> です。<br />
+パランティアに関する内容は公開された発表と報道に基づいており、実際の構築方法は顧客ごとに異なります。</p>
+</div>
+<hr />
+<h2 id="1-最上位モデルを使うには結局社外とつながる必要がある">1. 最上位モデルを使うには、結局社外とつながる必要がある</h2>
+<p>GPT、Claude、Geminiのような最上位の商用モデルは、<strong>重み（weights）を顧客に渡しません。</strong><br />
+そのため、これらのモデルを使うには何らかの形で社外の設備とつながる必要があります。</p>
+<table><thead><tr><th>方式</th><th>データの行き先</th><th>使える人</th></tr></thead><tbody>
+<tr><td data-label="方式">公開API</td><td data-label="データの行き先">インターネット経由でモデル企業のサーバーへ</td><td data-label="使える人">誰でも</td></tr>
+<tr><td data-label="方式">専用線・PrivateLink</td><td data-label="データの行き先">公衆インターネットは通らないが、クラウド事業者の設備は通る</td><td data-label="使える人">クラウド契約を結んだ企業</td></tr>
+<tr><td data-label="方式">政府向け機密クラウド</td><td data-label="データの行き先">インターネットから物理的に切り離された政府専用区域</td><td data-label="使える人">米国政府・国防</td></tr>
+<tr><td data-label="方式">完全な社内設置</td><td data-label="データの行き先">社内サーバーの中</td><td data-label="使える人">一般企業には事実上不可能</td></tr>
+</tbody></table>
+<p>パランティアが米国の国防・情報機関にClaudeを使えるようにした事例（2024年11月、Anthropic・AWSと協力）も、3行目の<strong>政府専用の機密クラウド</strong>にあたります。<br />
+一般企業がまねできる道ではありません。</p>
+<p>つまり <strong>「社内サーバーの中で完全に切り離して使う」</strong> という条件を付けると、残る答えはオープンモデルです。</p>
+<h2 id="2-使える米国製オープンモデル">2. 使える米国製オープンモデル</h2>
+<p>オープンモデルは、重みファイルを一度ダウンロードして社内サーバーに移せば、その後はインターネットなしで動かせます。</p>
+<ul>
+<li><strong id="2-使える米国製オープンモデル--openai-gpt-oss">OpenAI gpt-oss</strong>：推論性能が高く、サーバー1台でも動かせます。</li>
+<li><strong id="2-使える米国製オープンモデル--meta-llama">Meta Llama</strong>：最も広く使われており、資料やファインチューニング用ツールが豊富です。</li>
+<li><strong id="2-使える米国製オープンモデル--google-gemma">Google Gemma</strong>、<strong>Microsoft Phi</strong>：小さく軽量で、小型GPUにも収まります。</li>
+<li><strong id="2-使える米国製オープンモデル--ibm-granite">IBM Granite</strong>：Apache 2.0ライセンスで商用の制約が少なく、GPU 1枚で動くサイズが多くあります。</li>
+<li><strong id="2-使える米国製オープンモデル--nvidia-nemotron">NVIDIA Nemotron</strong>：商用利用が認められており、NVIDIA GPUに最適化されています。大きなモデルは高性能GPUが複数枚必要です。</li>
+<li><strong id="2-使える米国製オープンモデル--ai2-olmo">Ai2 OLMo</strong>：学習データまで公開されているので、出所の検証が最も簡単です。</li>
+</ul>
+<p>実行ツール（vLLM、Ollamaなど）もインストーラーごと一緒に持ち込めば大丈夫です。<br />
+ライセンスはモデルごとに異なるので、商用で使うなら必ず確認してください。</p>
+<div class="callout" data-callout="note">
+<div class="callout-title" id="2-使える米国製オープンモデル--なぜ米国製なのか">なぜ「米国製」なのか</div>
+<p>性能だけを見れば、中国製のオープンモデル（Moonshot AIのKimi、DeepSeek、Qwenなど）も優れています。<br />
+しかし公共機関やセキュリティを重視する企業は、出所を理由に導入をためらうことが多いです。<br />
+ただし「米国製」は<strong>出所を信頼する根拠</strong>にすぎず、それ自体はセキュリティ対策ではありません。これは4章で扱います。</p>
+</div>
+<h2 id="3-パランティアはどこに立っているのか">3. パランティアはどこに立っているのか</h2>
+<h3 id="モデルではなくその上のレイヤーを売る">モデルではなく、その上のレイヤーを売る</h3>
+<p>パランティアは自社でLLMを作っていません。<br />
+AIPは特定のモデルに縛られない構造なので、顧客が許す範囲に応じてモデルを差し替えます。</p>
+<ul>
+<li><strong id="3-パランティアはどこに立っているのか--セキュリティ等級が許せば">セキュリティ等級が許せば</strong>：Claude、GPT、Geminiのような最上位の商用モデルを専用区域で使います。</li>
+<li><strong id="3-パランティアはどこに立っているのか--完全な閉域網なら">完全な閉域網なら</strong>：ネットワーク内に載せたオープンモデルを使います。</li>
+</ul>
+<p>パランティアが実際に売っているのは、モデルの下と上にあるものです。</p>
+<ul>
+<li><strong id="3-パランティアはどこに立っているのか--foundryオントロジーontology">Foundry／オントロジー（Ontology）</strong>：社内に散らばったデータを「注文」「設備」「患者」のような業務概念にまとめ、概念ごとに権限をかけます。</li>
+<li><strong id="3-パランティアはどこに立っているのか--aip">AIP</strong>：そのオントロジーの上でモデルやエージェントを働かせ、何をしたかを記録（監査）します。</li>
+<li><strong id="3-パランティアはどこに立っているのか--apollo">Apollo</strong>：ネットワークが切り離された環境に、承認済みのソフトウェアとアップデートだけを入れる配布経路です。</li>
+</ul>
+<p>つまり <strong>「オープンモデルか閉じたモデルか」はパランティアにとって本質ではありません。</strong><br />
+モデルは差し替えても、データ統合・権限・監査のレイヤーはパランティアのものであり続けます。</p>
+<h3 id="2026年に出た2つの発表">2026年に出た2つの発表</h3>
+<p><strong>① NVIDIA Nemotronを閉域網へ（2026年6月）</strong><br />
+パランティアとNVIDIAは、米国政府機関が機密・閉域網環境でNemotronのオープンモデルをそのまま、あるいは自前のデータでチューニングして使えるようにする構成を発表しました。<br />
+NVIDIAのハードウェアとモデルの上に、パランティアのAIP、オントロジー、Foundry、Apolloを載せる方式です。<br />
+（<a rel="external" href="https://blogs.nvidia.com/blog/palantir-secure-ai-us-agencies-nemotron-open-models/">NVIDIAブログ</a>）</p>
+<p><strong>② Thinking MachinesのInkling 2とTinkerをAIPへ（2026年12月10日、AIPCon）</strong><br />
+ミラ・ムラティが創業したThinking Machines Labとパランティアが組み、オープンウェイトモデル<strong>Inkling 2</strong>とファインチューニング基盤<strong>Tinker</strong>をAIPに取り込みました。<br />
+報道によると、流れは次のとおりです。</p>
+<ol>
+<li>顧客がFoundryに蓄積された<strong>業務上の意思決定の記録</strong>を選び、学習データにする。</li>
+<li>TinkerでInklingモデルをそのデータに合わせてチューニングする。</li>
+<li>チューニングしたモデルを、AIPで既存の権限・監査の統制のまま使う。</li>
+<li><strong id="3-パランティアはどこに立っているのか--チューニング済みの重みとデータは顧客が所有する">チューニング済みの重みとデータは顧客が所有する。</strong></li>
+</ol>
+<p>デモの例は、電力会社が山火事を防ぐために前もって送電を止めるかどうかを決める判断でした。<br />
+同じイベントでは、NVIDIA DGX機器で作った卓上サイズの社内データセンターも披露されました。<br />
+価格や契約条件は公開されていません。<br />
+（<a rel="external" href="https://finance.yahoo.com/technology/ai/articles/palantir-thinking-machines-lab-partner-115900367.html">Yahoo Financeの報道</a>、<a rel="external" href="https://www.investing.com/news/transcripts/palantir-at-aipcon-12-pushes-enterprise-ai-sovereignty-93CH-5080735">Investing.comのまとめ</a>）</p>
+<div class="callout" data-callout="warning">
+<div class="callout-title" id="3-パランティアはどこに立っているのか--確認が不十分な点">確認が不十分な点</div>
+<p>Inkling 2 Smallの重みがApache 2.0で公開されたという報道もありますが、リリース当初は重みを閉じたまま「安全性の検証後に公開」としており、別途の利用ポリシーもあります。<br />
+実際に使う場合は、公式のHugging Faceページとライセンスを自分で確認する必要があります。</p>
+</div>
+<h2 id="4-インターネットを切れば本当に安全か">4. インターネットを切れば本当に安全か</h2>
+<p>外部へデータが漏れるリスクはほぼなくなります。その意味ではずっと安全なのは確かです。<br />
+しかし、残るリスクは自分で防ぐ必要があります。</p>
+<ul>
+<li><strong id="4-インターネットを切れば本当に安全か--モデルファイルそのもの">モデルファイルそのもの</strong>：公式の配布元から<code>safetensors</code>形式で受け取り、ハッシュを確認します。<code>pickle</code>ベースのファイルは開くだけでコードが実行されることがあります。</li>
+<li><strong id="4-インターネットを切れば本当に安全か--持ち込み経路">持ち込み経路</strong>：モデルと一緒に入ってくるライブラリ・実行ツール・アップデートを検査する手順を設けます。パランティアのApolloが担っているのがまさにこれです。</li>
+<li><strong id="4-インターネットを切れば本当に安全か--学習データの流出">学習データの流出</strong>：社内データでチューニングしたモデルは、そのデータを回答としてそのまま出すことがあります。人事・給与記録でチューニングしたモデルを全社員が使えば、ネットワークを切っていても社内で漏れます。ユーザーごとに権限を分け、機密データはチューニングではなく権限付きの検索（RAG）でつなぐほうが良いです。</li>
+<li><strong id="4-インターネットを切れば本当に安全か--内部者">内部者</strong>：誰が何を尋ね、モデルが何を答えたかの記録を残します。</li>
+</ul>
+<p>この4つまでそろえて初めて「セキュリティ的に安全」と言えます。<br />
+そして、この4つがまさにパランティアが対価を得ている領域だという点が興味深いところです。</p>
+<h2 id="5-私の考え">5. 私の考え</h2>
+<p><strong>企業のAIは、外部のモデルを借りて使う形から、会社が自ら持つモデルを使う形へ向かっていると考えています。</strong></p>
+<ul>
+<li>APIで最上位モデルを使うとトークン料金を払い続けることになり、モデル企業が価格やポリシーを変えれば従うしかありません。</li>
+<li>オープンモデルを社内データでチューニングして重みを自ら持てば、そのモデルは会社の資産になります。</li>
+<li>モデルを一から学習し直す必要はありません。たいていはオープンモデルの上に<strong>RAG（社内文書検索の接続）と軽いファインチューニング</strong>で十分です。</li>
+</ul>
+<p>ただし「モデルを持ち込めば終わり」ではありません。<br />
+チューニング用のデータを整理し、権限を分け、記録を残す作業のほうがはるかに難しく、パランティアはまさにその位置を取ろうとしています。<br />
+そのため、構図は次のようにまとめられます。</p>
+<blockquote>
+<p><strong>モデルは社内サーバー上のオープンモデルが担い、データと権限をまとめる役割はパランティアのようなプラットフォームが担う構造。</strong></p>
+</blockquote>
+<p>残る問いは、そのプラットフォームまで自前で作れる会社がどれだけあるかです。<br />
+作れないなら、モデル企業の代わりにプラットフォーム企業に依存することになるので、モデルを持つことがどこまで本当の所有なのかを考えてみる必要があります。</p>
+<hr />
+<h2 id="出典">出典</h2>
+<ul>
+<li><a rel="external" href="https://blogs.nvidia.com/blog/palantir-secure-ai-us-agencies-nemotron-open-models/">Open Models, Closed Environments: Palantir Brings Secure AI to US Agencies With NVIDIA Nemotron</a>（NVIDIA、2026年6月）</li>
+<li><a rel="external" href="https://finance.yahoo.com/technology/ai/articles/palantir-thinking-machines-lab-partner-115900367.html">Palantir and Thinking Machines Lab Partner to Enable Commercial Customers to Train and Own Their AI Models</a>（2026年12月）</li>
+<li><a rel="external" href="https://www.investing.com/news/transcripts/palantir-at-aipcon-12-pushes-enterprise-ai-sovereignty-93CH-5080735">Palantir at AIPCon 12: pushes enterprise AI sovereignty</a>（Investing.com）</li>
+<li><a rel="external" href="https://letsdatascience.com/news/thinking-machines-lab-releases-inkling-2-small-a-594b-moe-mo-2b2a96ce">Thinking Machines Lab releases Inkling 2 Small</a>（Let's Data Science）</li>
+</ul>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="ja" data-privacy="https://secu-cat.com/ja/privacy">
+  <h2 class="comments-title">コメント</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"すべて見る","backlinks":"この記事へのリンク","c_confirm_delete":"このコメントを削除しますか？","c_delete":"削除","c_empty":"まだコメントはありません。","c_load_error":"コメントを読み込めませんでした。","c_login":"カカオでログインしてコメントする","c_login_failed":"ログインできませんでした。もう一度お試しください。","c_logout":"ログアウト","c_notice":"保存するのはカカオの会員番号、ニックネーム、コメントの内容だけです。コメントを削除すると一緒に削除されます。","c_placeholder":"コメントを書いてください（1000文字まで）。","c_send_error":"コメントを投稿できませんでした。","c_signed_in":"NAMEさんとしてログインしています。","c_slow":"少し時間をおいてから投稿してください。","c_submit":"投稿","c_title":"コメント","count":"N件","explorer":"記事一覧","home":"ホーム","no_results":"該当する記事はありません。","not_found":"ページが見つかりません。","privacy":"プライバシーポリシー","read_time":"N分で読めます","search":"検索","tag_desc":"「TAG」タグが付いた記事の一覧です。セキュリティ猫ブログのTAGに関する記事を新しい順に読めます。","tagline":"セキュリティの勉強とニュースのブログ","tags":"タグ","tags_desc":"セキュリティ猫ブログで使われているすべてのタグの一覧です。タグから記事を探せます。","theme":"ライト · ダーク","toc":"目次"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>この記事へのリンク</h3>
+  <ul><li><a href="https://secu-cat.com/ja/">セキュリティ猫</a></li></ul>
+</section>
+
+    <footer>© 2026 セキュリティ猫 · <a href="https://secu-cat.com/ja/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/ja/privacy">プライバシーポリシー</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="目次">
+  <h3>目次</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#1-最上位モデルを使うには結局社外とつながる必要がある" data-for="1-最上位モデルを使うには結局社外とつながる必要がある">1. 最上位モデルを使うには、結局社外とつながる必要がある</a></li><li class="depth-2"><a href="#2-使える米国製オープンモデル" data-for="2-使える米国製オープンモデル">2. 使える米国製オープンモデル</a></li><li class="depth-3"><a href="#2-使える米国製オープンモデル--openai-gpt-oss" data-for="2-使える米国製オープンモデル--openai-gpt-oss">OpenAI gpt-oss</a></li><li class="depth-3"><a href="#2-使える米国製オープンモデル--meta-llama" data-for="2-使える米国製オープンモデル--meta-llama">Meta Llama</a></li><li class="depth-3"><a href="#2-使える米国製オープンモデル--google-gemma" data-for="2-使える米国製オープンモデル--google-gemma">Google Gemma</a></li><li class="depth-3"><a href="#2-使える米国製オープンモデル--ibm-granite" data-for="2-使える米国製オープンモデル--ibm-granite">IBM Granite</a></li><li class="depth-3"><a href="#2-使える米国製オープンモデル--nvidia-nemotron" data-for="2-使える米国製オープンモデル--nvidia-nemotron">NVIDIA Nemotron</a></li><li class="depth-3"><a href="#2-使える米国製オープンモデル--ai2-olmo" data-for="2-使える米国製オープンモデル--ai2-olmo">Ai2 OLMo</a></li><li class="depth-3"><a href="#2-使える米国製オープンモデル--なぜ米国製なのか" data-for="2-使える米国製オープンモデル--なぜ米国製なのか">なぜ「米国製」なのか</a></li><li class="depth-2"><a href="#3-パランティアはどこに立っているのか" data-for="3-パランティアはどこに立っているのか">3. パランティアはどこに立っているのか</a></li><li class="depth-3"><a href="#3-パランティアはどこに立っているのか--セキュリティ等級が許せば" data-for="3-パランティアはどこに立っているのか--セキュリティ等級が許せば">セキュリティ等級が許せば</a></li><li class="depth-3"><a href="#3-パランティアはどこに立っているのか--完全な閉域網なら" data-for="3-パランティアはどこに立っているのか--完全な閉域網なら">完全な閉域網なら</a></li><li class="depth-3"><a href="#3-パランティアはどこに立っているのか--foundryオントロジーontology" data-for="3-パランティアはどこに立っているのか--foundryオントロジーontology">Foundry／オントロジー（Ontology）</a></li><li class="depth-3"><a href="#3-パランティアはどこに立っているのか--aip" data-for="3-パランティアはどこに立っているのか--aip">AIP</a></li><li class="depth-3"><a href="#3-パランティアはどこに立っているのか--apollo" data-for="3-パランティアはどこに立っているのか--apollo">Apollo</a></li><li class="depth-3"><a href="#3-パランティアはどこに立っているのか--チューニング済みの重みとデータは顧客が所有する" data-for="3-パランティアはどこに立っているのか--チューニング済みの重みとデータは顧客が所有する">チューニング済みの重みとデータは顧客が所有する。</a></li><li class="depth-3"><a href="#3-パランティアはどこに立っているのか--確認が不十分な点" data-for="3-パランティアはどこに立っているのか--確認が不十分な点">確認が不十分な点</a></li><li class="depth-2"><a href="#4-インターネットを切れば本当に安全か" data-for="4-インターネットを切れば本当に安全か">4. インターネットを切れば本当に安全か</a></li><li class="depth-3"><a href="#4-インターネットを切れば本当に安全か--モデルファイルそのもの" data-for="4-インターネットを切れば本当に安全か--モデルファイルそのもの">モデルファイルそのもの</a></li><li class="depth-3"><a href="#4-インターネットを切れば本当に安全か--持ち込み経路" data-for="4-インターネットを切れば本当に安全か--持ち込み経路">持ち込み経路</a></li><li class="depth-3"><a href="#4-インターネットを切れば本当に安全か--学習データの流出" data-for="4-インターネットを切れば本当に安全か--学習データの流出">学習データの流出</a></li><li class="depth-3"><a href="#4-インターネットを切れば本当に安全か--内部者" data-for="4-インターネットを切れば本当に安全か--内部者">内部者</a></li><li class="depth-2"><a href="#5-私の考え" data-for="5-私の考え">5. 私の考え</a></li><li class="depth-2"><a href="#出典" data-for="出典">出典</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

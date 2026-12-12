@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja-JP">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法</title>
+  <meta name="description" content="AIエージェントの判断に任せていた仕事を、型・リント・テスト・検証などの決定的なツールに移す技法を7段階で整理。">
+  <link rel="canonical" href="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory">
+  <meta property="og:site_name" content="セキュリティ猫">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法">
+  <meta property="og:url" content="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://secu-cat.com/ja/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="AIエージェントの判断に任せていた仕事を、型・リント・テスト・検証などの決定的なツールに移す技法を7段階で整理。">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法","description":"AIエージェントの判断に任せていた仕事を、型・リント・テスト・検証などの決定的なツールに移す技法を7段階で整理。","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"ja","url":"https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory","mainEntityOfPage":"https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory","image":"https://secu-cat.com/ja/index-og-image.webp","keywords":["エージェント","ソフトウェア工学","テスト"],"author":{"@type":"Person","name":"セキュリティ猫","url":"https://secu-cat.com/ja/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/ja/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ%20UDGothic%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/ja/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="セキュリティ猫" href="https://secu-cat.com/ja/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/2026-12-08-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4-%ED%8C%A9%ED%86%A0%EB%A6%AC-%EB%8C%80%EC%8B%A0-%EA%B5%AC%EC%B2%B4%EC%A0%81%EC%9D%B8-%EA%B8%B0%EB%B2%95"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/ai-agents/agent-techniques-instead-of-software-factory"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/2026-12-08-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4-%ED%8C%A9%ED%86%A0%EB%A6%AC-%EB%8C%80%EC%8B%A0-%EA%B5%AC%EC%B2%B4%EC%A0%81%EC%9D%B8-%EA%B8%B0%EB%B2%95" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore>한국어</a><span aria-hidden="true">·</span><a href="../../en/ai-agents/agent-techniques-instead-of-software-factory" hreflang="en" lang="en" data-lang="en" data-router-ignore>English</a><span aria-hidden="true">·</span><a href="../../ja/ai-agents/agent-techniques-instead-of-software-factory" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore aria-current="true">日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/ja/">セキュリティ猫</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="記事一覧" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/ja/search.json" data-empty="該当する記事はありません。">
+        <input type="search" placeholder="検索" aria-label="検索" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="ライト · ダーク" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="記事一覧">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/ja/posts">すべて見る</a>
+  <details class="folder" open>
+    <summary>AIエージェント</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update">Anthropic、アラインメントとAI R&amp;Dのリスク評価を引き上げ</a></li>
+      <li><a href="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory" aria-current="page">「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>暗号</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration">RSAを使っている人のための耐量子暗号（PQC）移行ガイド</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>形式検証</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/formal-verification/why-learn-lean">Lean を学ぶ理由：法の抜け穴まで証明する時代</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>セキュリティ動向</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir">閉域網のAIはオープンモデルで、パランティアはその上に</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack">LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/security-news-november-december-2026">最近のセキュリティ動向（2026年11月〜12月初め）</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/ja/tags">タグ</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/ja/">ホーム</a> › <a href="https://secu-cat.com/ja/ai-agents/">AIエージェント</a></nav>
+<h1 class="article-title">「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法</h1>
+<p class="content-meta"><time datetime="2026-12-08">2026-12-08</time>, 8分で読めます</p>
+<ul class="tags"><li><a href="https://secu-cat.com/ja/tags/エージェント">#エージェント</a></li><li><a href="https://secu-cat.com/ja/tags/ソフトウェア工学">#ソフトウェア工学</a></li><li><a href="https://secu-cat.com/ja/tags/テスト">#テスト</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">3行まとめ</div>
+<ul>
+<li><strong>エージェントをうまく使うコツは大げさな「ファクトリー」ではなく、エージェントが判断するはずだったことをコードに判断させることだ。</strong></li>
+<li>型、リント、テスト、形式検証、実行時チェックがその役割を担う。</li>
+<li>エージェントの判断（ルール・スキル・プロンプト）は、どのツールでも決められない狭い領域だけに残し、それも評価（eval）で効果を確かめる。</li>
+</ul>
+</div>
+<div class="callout" data-callout="info">
+<div class="callout-title">この記事のきっかけ</div>
+<p>Lauren Tan（<a rel="external" href="https://x.com/poteto">@poteto</a>）が AI Engineer（AIE）での発表をもとに、「ソフトウェアファクトリー」という言葉の代わりに語るべき具体的な技法を一覧にまとめ、<a rel="external" href="https://x.com/poteto/status/2130046873268334977">Xで共有した</a>。この記事はその一覧の分類に沿って、各技法が何で、エージェントと働くときになぜ役立つのかを自分の言葉で書き直したものだ。原文の文章は引用していない。</p>
+</div>
+<hr />
+<h2 id="0-なぜソフトウェアファクトリーという言葉を捨てるのか">0. なぜ「ソフトウェアファクトリー」という言葉を捨てるのか</h2>
+<p>最近「エージェントでソフトウェアファクトリーを作る」という言い方をよく見かける。最初は「たくさんのエージェントが勝手にコードを量産する工場」というイメージを与える便利な言葉だった。しかし今では人によって意味がばらばらで、聞いても<strong>何をすればいいのか分からない言葉</strong>になった。</p>
+<p>代わりに問うべきなのは次のことだ。</p>
+<ul>
+<li>エージェントが間違ったコードを出したとき、<strong>人が読む前に何がそれを捕まえるのか？</strong></li>
+<li>そのチェックは<strong>毎回同じ結果</strong>を出すのか、それとも別のモデルの判断に頼るのか？</li>
+</ul>
+<p>以下の技法の多くは、<strong>エージェントの判断を決定性（同じ入力なら常に同じ結果）に移す。</strong> すると結果が予測しやすくなり、エージェントが同じ失敗を直すためにトークンを使うことも減る。何より<strong>自分のリポジトリにある自分のコード</strong>なので、特定企業の製品に縛られない。</p>
+<table><thead><tr><th>段階</th><th>何を確かめるか</th><th>いつ捕まえるか</th></tr></thead><tbody>
+<tr><td data-label="段階">1. コードベースの形</td><td data-label="何を確かめるか">間違ったコードを書きにくくする</td><td data-label="いつ捕まえるか">書いた瞬間</td></tr>
+<tr><td data-label="段階">2. 静的解析</td><td data-label="何を確かめるか">ルール違反</td><td data-label="いつ捕まえるか">実行前</td></tr>
+<tr><td data-label="段階">3. テスト</td><td data-label="何を確かめるか">例の入力での動作</td><td data-label="いつ捕まえるか">実行して</td></tr>
+<tr><td data-label="段階">4. 形式手法</td><td data-label="何を確かめるか">すべての入力での動作</td><td data-label="いつ捕まえるか">証明で</td></tr>
+<tr><td data-label="段階">5. 実行時</td><td data-label="何を確かめるか">本番での実際の動作</td><td data-label="いつ捕まえるか">運用中</td></tr>
+<tr><td data-label="段階">6. フィードバックループ</td><td data-label="何を確かめるか">上のチェックをエージェントが使えるようにする</td><td data-label="いつ捕まえるか">変更のたび</td></tr>
+<tr><td data-label="段階">7. エージェントの判断</td><td data-label="何を確かめるか">ツールで決められないものだけ</td><td data-label="いつ捕まえるか">レビュー時</td></tr>
+</tbody></table>
+<h2 id="1-コードベースの形正しいやり方をいちばん簡単なやり方に">1. コードベースの形：正しいやり方をいちばん簡単なやり方に</h2>
+<p>エージェントは<strong>リポジトリにあるコードを見てまねる。</strong> だから、リポジトリ自体が良い例だけを見せるようにするのが最初の段階だ。</p>
+<ul>
+<li><strong id="1-コードベースの形正しいやり方をいちばん簡単なやり方に--型システム不正な状態を表現できないようにする">型システム、「不正な状態を表現できないようにする」</strong><br />
+ありえない組み合わせを型で防ぐ。<br />
+下の例では、上の構造体は「ログインしていないのにトークンがある」状態を作れるが、下の列挙型にはそんな状態を作る方法そのものがない。</li>
+</ul>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">//</span><span style="color: light-dark(#6A737D, #6A737D);"> 悪い例：意味のない状態（logged_in = false, token = Some）が作れる</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">struct</span><span style="color: light-dark(#6F42C1, #B392F0);"> Session</span><span> {</span></span>
+<span class="giallo-l"><span>    logged_in</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> bool</span><span>,</span></span>
+<span class="giallo-l"><span>    token</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> Option</span><span>&lt;</span><span style="color: light-dark(#6F42C1, #B392F0);">String</span><span>&gt;</span><span>,</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">//</span><span style="color: light-dark(#6A737D, #6A737D);"> 良い例：ログインしているときだけトークンが存在する</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">enum</span><span style="color: light-dark(#6F42C1, #B392F0);"> Session</span><span> {</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">    Anonymous</span><span>,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">    LoggedIn</span><span> {</span><span> token</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> String</span><span> }</span><span>,</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<ul>
+<li><strong id="1-コードベースの形正しいやり方をいちばん簡単なやり方に--篩型refinement-type">篩型（refinement type）</strong><br />
+「0より大きい整数」「検証済みのメールアドレス」のように、条件を満たす値だけを持つ型。<br />
+検証は値を作るときに一度だけ行い、その後は型が保証する（「検証するな、パースせよ」）。</li>
+<li><strong id="1-コードベースの形正しいやり方をいちばん簡単なやり方に--リファクタリング深いモジュールdeep-module明確なモジュール境界">リファクタリング、深いモジュール（deep module）、明確なモジュール境界</strong><br />
+深いモジュールとは<strong>外側（インターフェース）が小さく、中身（実装）が大きい</strong>モジュールのこと。<br />
+エージェントが知るべきことが減り、境界を越えて見当違いの内部に触れることも減る。</li>
+<li><strong id="1-コードベースの形正しいやり方をいちばん簡単なやり方に--コードモッドcodemodでリポジトリ全体を変更">コードモッド（codemod）でリポジトリ全体を変更</strong><br />
+APIの名前変更のような大規模な修正は、検索置換ではなく<strong>構文木（AST）を編集するツール</strong>（ast-grep、jscodeshift、Rustの <code>cargo fix</code> など）で行う。<br />
+コメントや文字列の中の同じ単語を誤って変えることがなく、同じ変更を何度でもまったく同じに再実行できる。</li>
+<li><strong id="1-コードベースの形正しいやり方をいちばん簡単なやり方に--デッドコードと古いapiを消す">デッドコードと古いAPIを消す</strong><br />
+使われない古いやり方が残っていると、エージェントはそれを見て**間違ったパターンをコピーする。<br />
+** 消すことがいちばん確実なドキュメントだ。</li>
+</ul>
+<h2 id="2-静的解析実行する前に捕まえる">2. 静的解析：実行する前に捕まえる</h2>
+<p>コードを動かさず、読むだけで問題を見つける。速く、毎回同じ結果を出す。</p>
+<ul>
+<li><strong id="2-静的解析実行する前に捕まえる--型チェックカスタムリントルールフォーマッター">型チェック、カスタムリントルール、フォーマッター</strong><br />
+チーム独自のルール（例：「このモジュールでは <code>unwrap()</code> 禁止」）は、ドキュメントに書かずに**リントルールにする。<br />
+** エージェントがドキュメントを読まなくても、リントは毎回捕まえる。<br />
+フォーマッターはコードの見た目についての議論そのものをなくす。</li>
+<li><strong id="2-静的解析実行する前に捕まえる--アーキテクチャインポート境界チェック依存ルール">アーキテクチャ・インポート境界チェック、依存ルール</strong><br />
+「UI層はDBモジュールを直接呼んではいけない」のような構造ルールをチェックにする。<br />
+エージェントが近道をして層を突き抜けるミスをすぐに捕まえる。</li>
+<li><strong id="2-静的解析実行する前に捕まえる--デッドコード使われていないexportの検出">デッドコード、使われていないexportの検出</strong><br />
+段階1の「消す」を自動で維持し続けてくれる。</li>
+</ul>
+<h2 id="3-テスト例の入力で動作を確かめる">3. テスト：例の入力で動作を確かめる</h2>
+<ul>
+<li><strong id="3-テスト例の入力で動作を確かめる--統合テストエンドツーエンドe2eテスト中心に">統合テスト・エンドツーエンド（E2E）テスト中心に</strong><br />
+単体テストは実装の細部に結びついているため、エージェントが実装を変えるとテストも一緒に変えてしまいがちだ。<br />
+<strong>外から見える動作</strong>を確かめるテストのほうが、エージェントの変更をしっかり押さえる。</li>
+<li><strong id="3-テスト例の入力で動作を確かめる--スナップショットexpectテストゴールデンテスト">スナップショット・expectテスト、ゴールデンテスト</strong><br />
+出力全体をファイルに保存しておき、比較する。<br />
+変わった部分が差分としてすぐ見えるので、人もエージェントも何が変わったかすぐ分かる。</li>
+<li><strong id="3-テスト例の入力で動作を確かめる--プロパティベーステストファジング">プロパティベーステスト、ファジング</strong><br />
+例を人が選ぶのではなく、「どんな入力でもソート結果は長さが同じ」のような<strong>性質</strong>を書いておくと、ツールが大量の入力を作って確かめる。<br />
+ファジングは変な入力を大量に流し込んでクラッシュを探す。</li>
+<li><strong id="3-テスト例の入力で動作を確かめる--モデルベーステスト差分テストdifferential-testing契約テスト">モデルベーステスト、差分テスト（differential testing）、契約テスト</strong><br />
+単純なモデルや**別の実装と結果を比べる。<br />
+** エージェントが性能のためにコードを書き直したなら、古い実装と同じ答えを出すか比べるのがいちばん確実だ。<br />
+契約テストは、サービス同士がやり取りする形式が約束どおりかを確かめる。</li>
+<li><strong id="3-テスト例の入力で動作を確かめる--ミューテーションテスト">ミューテーションテスト</strong><br />
+コードにわざと小さなバグ（<code>&lt;</code> を <code>&lt;=</code> に変えるなど）を入れ、<strong>テストがそれを捕まえるか</strong>を見る。<br />
+エージェントが書いた「通るだけのテスト」を見分けるのに特に向いている。</li>
+</ul>
+<h2 id="4-形式手法すべての入力で動作を証明する">4. 形式手法：すべての入力で動作を証明する</h2>
+<p>テストは選んだ例だけを確かめるが、形式検証は<strong>あらゆる場合</strong>を確かめる。コストが高いので、並行処理、分散プロトコル、暗号のように、間違えると致命的な中核部分に使う。</p>
+<ul>
+<li><strong id="4-形式手法すべての入力で動作を証明する--tla-によるモデル検査">TLA+ によるモデル検査</strong><br />
+設計を数学的な仕様として書くと、ツールがありうるすべての実行順序を探索し、「2つのノードが同時にリーダーになる」といった状況を見つける。</li>
+<li><strong id="4-形式手法すべての入力で動作を証明する--証明支援系leancoq">証明支援系（Lean、Coq）</strong><br />
+コードやアルゴリズムが性質を満たすことを<strong>証明</strong>し、その証明を機械がチェックする。<br />
+エージェントが証明を書き、検査器が正しいか判定する組み合わせが、だんだん現実的になっている。</li>
+<li><strong id="4-形式手法すべての入力で動作を証明する--smtソルバーz3契約による設計design-by-contract">SMTソルバー（Z3）、契約による設計（design by contract）</strong><br />
+関数ごとに事前条件・事後条件・不変条件を書き、ソルバーがその条件を破る入力がないか探す。</li>
+</ul>
+<h2 id="5-実行時実際に何が起きているかを見る">5. 実行時：実際に何が起きているかを見る</h2>
+<ul>
+<li><strong id="5-実行時実際に何が起きているかを見る--実行時検証アサーション不変条件">実行時検証、アサーション、不変条件</strong><br />
+「残高は負にならない」のような条件を、実行中のコードの中で確かめる。<br />
+間違っていれば静かに壊れるのではなく、**すぐに止まる。<br />
+**</li>
+<li><strong id="5-実行時実際に何が起きているかを見る--決定的シミュレーションテストdst記録と再生">決定的シミュレーションテスト（DST）、記録と再生</strong><br />
+ネットワーク・時間・スレッドの順序まで制御した仮想環境でシステムを動かす。<br />
+同じシード（seed）を与えれば<strong>同じバグがまったく同じに再現</strong>される。<br />
+FoundationDB がこの方法で有名で、Antithesis はこれをサービスとして提供している。<br />
+再現できれば、エージェントもデバッグできる。</li>
+<li><strong id="5-実行時実際に何が起きているかを見る--可観測性observabilityとトレーシングフィーチャーフラグカナリアリリース">可観測性（observability）とトレーシング、フィーチャーフラグ、カナリアリリース</strong><br />
+本番で何が起きているかを見て、新しいコードを一部のユーザーにだけ先に有効にする。<br />
+エージェントの変更で問題が起きても、**小さな範囲ですぐに止められる。<br />
+**</li>
+</ul>
+<h2 id="6-フィードバックループ上のすべてをエージェントが使えるように">6. フィードバックループ：上のすべてをエージェントが使えるように</h2>
+<p>チェックがどれだけ良くても、<strong>エージェントが実行できなければ意味がない。</strong></p>
+<ul>
+<li><strong id="6-フィードバックループ上のすべてをエージェントが使えるように--ciゲート">CIゲート</strong><br />
+チェックを通らなければマージできないようにする。<br />
+ルールが「推奨」ではなく「強制」になる。</li>
+<li><strong id="6-フィードバックループ上のすべてをエージェントが使えるように--密閉hermetic再現可能なビルド">密閉（hermetic）・再現可能なビルド</strong><br />
+誰がどこでビルドしても同じ結果になってこそ、エージェントが見た失敗が本当の失敗になる。</li>
+<li><strong id="6-フィードバックループ上のすべてをエージェントが使えるように--サンドボックス環境">サンドボックス環境</strong><br />
+エージェントが思い切り実行して失敗しても、外に被害が出ないようにする。</li>
+<li><strong id="6-フィードバックループ上のすべてをエージェントが使えるように--速いテストループ">速いテストループ</strong><br />
+チェックに10分かかると、エージェントは実行を減らして推測を増やす。<br />
+<strong>数秒で終わるチェック</strong>がいちばんよく使われる。</li>
+<li><strong id="6-フィードバックループ上のすべてをエージェントが使えるように--評価eval">評価（eval）</strong><br />
+段階7の判断領域が実際に結果を良くしているかを測る。</li>
+</ul>
+<h2 id="7-エージェントの判断ツールで決められないものだけ">7. エージェントの判断：ツールで決められないものだけ</h2>
+<p>ルールファイル、スキル、プロンプト、コードレビューは、<strong>上のツールで決められないものだけ</strong>に使う。たとえば「この名前はドメインの用語に合っているか」「この設計はこれから変わる要件に耐えられるか」といったことだ。</p>
+<p>そしてこの領域は必ず<strong>評価（eval）で効果を確かめる。</strong> ルールを1つ足して本当に結果が良くなったのか、トークンが増えただけなのかは、測ってみるまで分からない。評価セットはどのエージェントツールでも自分で作れる。同じ課題セットを、ルールがあるときとないときで実行して結果を比べればいい。</p>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="7-エージェントの判断ツールで決められないものだけ--判断を決定性に移す練習">判断を決定性に移す練習</div>
+<p>エージェントに同じ指摘を2回することになったら、その指摘を<strong>リントルール・型・テストのどれかにできないか</strong>をまず考える。できるならそうし、本当にできないものだけをルールファイルに書く。</p>
+</div>
+<h2 id="8-セキュリティの観点から見ると">8. セキュリティの観点から見ると</h2>
+<p>この一覧は、セキュリティで昔から使われてきたツールとほぼ重なる。</p>
+<ul>
+<li><strong id="8-セキュリティの観点から見ると--静的解析sastと">静的解析（SAST）<strong>と</strong>ファジング</strong>は脆弱性を見つける代表的な技法だ。エージェントが作ったコードにもそのまま使える。</li>
+<li><strong id="8-セキュリティの観点から見ると--サンドボックス">サンドボックス</strong>と<strong>最小権限</strong>は、エージェントが間違ったコマンドを実行しても被害を小さくする。</li>
+<li><strong id="8-セキュリティの観点から見ると--不正な状態を表現できない型">不正な状態を表現できない型</strong>は、「未検証の入力」と「検証済みの入力」を別の型に分けて、インジェクション攻撃を構造的に防ぐのにも使われる。</li>
+</ul>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="8-セキュリティの観点から見ると--試験との関連ポイント韓国の情報セキュリティ技師">試験との関連ポイント：韓国の情報セキュリティ技師</div>
+<ul>
+<li><strong id="8-セキュリティの観点から見ると--静的解析sast">静的解析（SAST）</strong><br />
+ソースコードを実行せずに解析 / <strong>動的解析（DAST）</strong>：実行中のプログラムを検査</li>
+<li><strong id="8-セキュリティの観点から見ると--ファジング">ファジング</strong><br />
+異常・ランダムな入力でエラーや脆弱性を見つける動的テスト技法</li>
+<li><strong id="8-セキュリティの観点から見ると--セキュアコーディング">セキュアコーディング</strong><br />
+入力値検証、エラー処理、最小権限 → 上の型・リント・実行時アサーションは、これをコードで強制する方法</li>
+<li><strong id="8-セキュリティの観点から見ると--形式検証形式手法">形式検証（形式手法）</strong><br />
+高い保証レベル（例：CCの上位EAL）で求められる数学的な検証</li>
+</ul>
+</div>
+<h2 id="まとめ">まとめ</h2>
+<p>いちばん良い「ファクトリー」は、誰かが売る製品ではなく、<strong>自分のコードで自分で設計したもの</strong>だ。上の技法を1つずつ身につけて自分のリポジトリに入れていけば、エージェントが良くなるほど、リポジトリが自分自身を守る力も一緒に大きくなる。知らない技法があれば、エージェントに「この技法を調べて、うちのコードベースの例で説明して」と頼むところから始めればいい。</p>
+<h2 id="参考資料">参考資料</h2>
+<ul>
+<li>原文：<a rel="external" href="https://x.com/poteto/status/2130046873268334977">Lauren Tan（@poteto）のXの投稿</a></li>
+<li>イベント：<a rel="external" href="https://www.ai.engineer/">AI Engineer</a></li>
+<li>型で不正な状態を防ぐ：<a rel="external" href="https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/">Parse, don't validate (Alexis King)</a></li>
+<li>深いモジュール：John Ousterhout, <em>A Philosophy of Software Design</em></li>
+<li>コードモッド：<a rel="external" href="https://ast-grep.github.io/">ast-grep</a></li>
+<li>プロパティベーステスト：<a rel="external" href="https://hypothesis.readthedocs.io/">Hypothesis</a>、<a rel="external" href="https://github.com/proptest-rs/proptest">proptest (Rust)</a></li>
+<li>ミューテーションテスト：<a rel="external" href="https://stryker-mutator.io/">Stryker Mutator</a>、<a rel="external" href="https://mutants.rs/">cargo-mutants (Rust)</a></li>
+<li>TLA+：<a rel="external" href="https://lamport.azurewebsites.net/tla/tla.html">The TLA+ Home Page</a></li>
+<li>証明支援系：<a rel="external" href="https://lean-lang.org/">Lean</a></li>
+<li>SMTソルバー：<a rel="external" href="https://github.com/Z3Prover/z3">Z3</a></li>
+<li>決定的シミュレーション：<a rel="external" href="https://apple.github.io/foundationdb/testing.html">FoundationDB Simulation and Testing</a>、<a rel="external" href="https://antithesis.com/">Antithesis</a></li>
+</ul>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="ja" data-privacy="https://secu-cat.com/ja/privacy">
+  <h2 class="comments-title">コメント</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"すべて見る","backlinks":"この記事へのリンク","c_confirm_delete":"このコメントを削除しますか？","c_delete":"削除","c_empty":"まだコメントはありません。","c_load_error":"コメントを読み込めませんでした。","c_login":"カカオでログインしてコメントする","c_login_failed":"ログインできませんでした。もう一度お試しください。","c_logout":"ログアウト","c_notice":"保存するのはカカオの会員番号、ニックネーム、コメントの内容だけです。コメントを削除すると一緒に削除されます。","c_placeholder":"コメントを書いてください（1000文字まで）。","c_send_error":"コメントを投稿できませんでした。","c_signed_in":"NAMEさんとしてログインしています。","c_slow":"少し時間をおいてから投稿してください。","c_submit":"投稿","c_title":"コメント","count":"N件","explorer":"記事一覧","home":"ホーム","no_results":"該当する記事はありません。","not_found":"ページが見つかりません。","privacy":"プライバシーポリシー","read_time":"N分で読めます","search":"検索","tag_desc":"「TAG」タグが付いた記事の一覧です。セキュリティ猫ブログのTAGに関する記事を新しい順に読めます。","tagline":"セキュリティの勉強とニュースのブログ","tags":"タグ","tags_desc":"セキュリティ猫ブログで使われているすべてのタグの一覧です。タグから記事を探せます。","theme":"ライト · ダーク","toc":"目次"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>この記事へのリンク</h3>
+  <ul><li><a href="https://secu-cat.com/ja/">セキュリティ猫</a></li></ul>
+</section>
+
+    <footer>© 2026 セキュリティ猫 · <a href="https://secu-cat.com/ja/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/ja/privacy">プライバシーポリシー</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="目次">
+  <h3>目次</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#0-なぜソフトウェアファクトリーという言葉を捨てるのか" data-for="0-なぜソフトウェアファクトリーという言葉を捨てるのか">0. なぜ「ソフトウェアファクトリー」という言葉を捨てるのか</a></li><li class="depth-2"><a href="#1-コードベースの形正しいやり方をいちばん簡単なやり方に" data-for="1-コードベースの形正しいやり方をいちばん簡単なやり方に">1. コードベースの形：正しいやり方をいちばん簡単なやり方に</a></li><li class="depth-3"><a href="#1-コードベースの形正しいやり方をいちばん簡単なやり方に--型システム不正な状態を表現できないようにする" data-for="1-コードベースの形正しいやり方をいちばん簡単なやり方に--型システム不正な状態を表現できないようにする">型システム、「不正な状態を表現できないようにする」</a></li><li class="depth-3"><a href="#1-コードベースの形正しいやり方をいちばん簡単なやり方に--篩型refinement-type" data-for="1-コードベースの形正しいやり方をいちばん簡単なやり方に--篩型refinement-type">篩型（refinement type）</a></li><li class="depth-3"><a href="#1-コードベースの形正しいやり方をいちばん簡単なやり方に--リファクタリング深いモジュールdeep-module明確なモジュール境界" data-for="1-コードベースの形正しいやり方をいちばん簡単なやり方に--リファクタリング深いモジュールdeep-module明確なモジュール境界">リファクタリング、深いモジュール（deep module）、明確なモジュール境界</a></li><li class="depth-3"><a href="#1-コードベースの形正しいやり方をいちばん簡単なやり方に--コードモッドcodemodでリポジトリ全体を変更" data-for="1-コードベースの形正しいやり方をいちばん簡単なやり方に--コードモッドcodemodでリポジトリ全体を変更">コードモッド（codemod）でリポジトリ全体を変更</a></li><li class="depth-3"><a href="#1-コードベースの形正しいやり方をいちばん簡単なやり方に--デッドコードと古いapiを消す" data-for="1-コードベースの形正しいやり方をいちばん簡単なやり方に--デッドコードと古いapiを消す">デッドコードと古いAPIを消す</a></li><li class="depth-2"><a href="#2-静的解析実行する前に捕まえる" data-for="2-静的解析実行する前に捕まえる">2. 静的解析：実行する前に捕まえる</a></li><li class="depth-3"><a href="#2-静的解析実行する前に捕まえる--型チェックカスタムリントルールフォーマッター" data-for="2-静的解析実行する前に捕まえる--型チェックカスタムリントルールフォーマッター">型チェック、カスタムリントルール、フォーマッター</a></li><li class="depth-3"><a href="#2-静的解析実行する前に捕まえる--アーキテクチャインポート境界チェック依存ルール" data-for="2-静的解析実行する前に捕まえる--アーキテクチャインポート境界チェック依存ルール">アーキテクチャ・インポート境界チェック、依存ルール</a></li><li class="depth-3"><a href="#2-静的解析実行する前に捕まえる--デッドコード使われていないexportの検出" data-for="2-静的解析実行する前に捕まえる--デッドコード使われていないexportの検出">デッドコード、使われていないexportの検出</a></li><li class="depth-2"><a href="#3-テスト例の入力で動作を確かめる" data-for="3-テスト例の入力で動作を確かめる">3. テスト：例の入力で動作を確かめる</a></li><li class="depth-3"><a href="#3-テスト例の入力で動作を確かめる--統合テストエンドツーエンドe2eテスト中心に" data-for="3-テスト例の入力で動作を確かめる--統合テストエンドツーエンドe2eテスト中心に">統合テスト・エンドツーエンド（E2E）テスト中心に</a></li><li class="depth-3"><a href="#3-テスト例の入力で動作を確かめる--スナップショットexpectテストゴールデンテスト" data-for="3-テスト例の入力で動作を確かめる--スナップショットexpectテストゴールデンテスト">スナップショット・expectテスト、ゴールデンテスト</a></li><li class="depth-3"><a href="#3-テスト例の入力で動作を確かめる--プロパティベーステストファジング" data-for="3-テスト例の入力で動作を確かめる--プロパティベーステストファジング">プロパティベーステスト、ファジング</a></li><li class="depth-3"><a href="#3-テスト例の入力で動作を確かめる--モデルベーステスト差分テストdifferential-testing契約テスト" data-for="3-テスト例の入力で動作を確かめる--モデルベーステスト差分テストdifferential-testing契約テスト">モデルベーステスト、差分テスト（differential testing）、契約テスト</a></li><li class="depth-3"><a href="#3-テスト例の入力で動作を確かめる--ミューテーションテスト" data-for="3-テスト例の入力で動作を確かめる--ミューテーションテスト">ミューテーションテスト</a></li><li class="depth-2"><a href="#4-形式手法すべての入力で動作を証明する" data-for="4-形式手法すべての入力で動作を証明する">4. 形式手法：すべての入力で動作を証明する</a></li><li class="depth-3"><a href="#4-形式手法すべての入力で動作を証明する--tla-によるモデル検査" data-for="4-形式手法すべての入力で動作を証明する--tla-によるモデル検査">TLA+ によるモデル検査</a></li><li class="depth-3"><a href="#4-形式手法すべての入力で動作を証明する--証明支援系leancoq" data-for="4-形式手法すべての入力で動作を証明する--証明支援系leancoq">証明支援系（Lean、Coq）</a></li><li class="depth-3"><a href="#4-形式手法すべての入力で動作を証明する--smtソルバーz3契約による設計design-by-contract" data-for="4-形式手法すべての入力で動作を証明する--smtソルバーz3契約による設計design-by-contract">SMTソルバー（Z3）、契約による設計（design by contract）</a></li><li class="depth-2"><a href="#5-実行時実際に何が起きているかを見る" data-for="5-実行時実際に何が起きているかを見る">5. 実行時：実際に何が起きているかを見る</a></li><li class="depth-3"><a href="#5-実行時実際に何が起きているかを見る--実行時検証アサーション不変条件" data-for="5-実行時実際に何が起きているかを見る--実行時検証アサーション不変条件">実行時検証、アサーション、不変条件</a></li><li class="depth-3"><a href="#5-実行時実際に何が起きているかを見る--決定的シミュレーションテストdst記録と再生" data-for="5-実行時実際に何が起きているかを見る--決定的シミュレーションテストdst記録と再生">決定的シミュレーションテスト（DST）、記録と再生</a></li><li class="depth-3"><a href="#5-実行時実際に何が起きているかを見る--可観測性observabilityとトレーシングフィーチャーフラグカナリアリリース" data-for="5-実行時実際に何が起きているかを見る--可観測性observabilityとトレーシングフィーチャーフラグカナリアリリース">可観測性（observability）とトレーシング、フィーチャーフラグ、カナリアリリース</a></li><li class="depth-2"><a href="#6-フィードバックループ上のすべてをエージェントが使えるように" data-for="6-フィードバックループ上のすべてをエージェントが使えるように">6. フィードバックループ：上のすべてをエージェントが使えるように</a></li><li class="depth-3"><a href="#6-フィードバックループ上のすべてをエージェントが使えるように--ciゲート" data-for="6-フィードバックループ上のすべてをエージェントが使えるように--ciゲート">CIゲート</a></li><li class="depth-3"><a href="#6-フィードバックループ上のすべてをエージェントが使えるように--密閉hermetic再現可能なビルド" data-for="6-フィードバックループ上のすべてをエージェントが使えるように--密閉hermetic再現可能なビルド">密閉（hermetic）・再現可能なビルド</a></li><li class="depth-3"><a href="#6-フィードバックループ上のすべてをエージェントが使えるように--サンドボックス環境" data-for="6-フィードバックループ上のすべてをエージェントが使えるように--サンドボックス環境">サンドボックス環境</a></li><li class="depth-3"><a href="#6-フィードバックループ上のすべてをエージェントが使えるように--速いテストループ" data-for="6-フィードバックループ上のすべてをエージェントが使えるように--速いテストループ">速いテストループ</a></li><li class="depth-3"><a href="#6-フィードバックループ上のすべてをエージェントが使えるように--評価eval" data-for="6-フィードバックループ上のすべてをエージェントが使えるように--評価eval">評価（eval）</a></li><li class="depth-2"><a href="#7-エージェントの判断ツールで決められないものだけ" data-for="7-エージェントの判断ツールで決められないものだけ">7. エージェントの判断：ツールで決められないものだけ</a></li><li class="depth-3"><a href="#7-エージェントの判断ツールで決められないものだけ--判断を決定性に移す練習" data-for="7-エージェントの判断ツールで決められないものだけ--判断を決定性に移す練習">判断を決定性に移す練習</a></li><li class="depth-2"><a href="#8-セキュリティの観点から見ると" data-for="8-セキュリティの観点から見ると">8. セキュリティの観点から見ると</a></li><li class="depth-3"><a href="#8-セキュリティの観点から見ると--静的解析sastと" data-for="8-セキュリティの観点から見ると--静的解析sastと">静的解析（SAST）と</a></li><li class="depth-3"><a href="#8-セキュリティの観点から見ると--サンドボックス" data-for="8-セキュリティの観点から見ると--サンドボックス">サンドボックス</a></li><li class="depth-3"><a href="#8-セキュリティの観点から見ると--不正な状態を表現できない型" data-for="8-セキュリティの観点から見ると--不正な状態を表現できない型">不正な状態を表現できない型</a></li><li class="depth-3"><a href="#8-セキュリティの観点から見ると--試験との関連ポイント韓国の情報セキュリティ技師" data-for="8-セキュリティの観点から見ると--試験との関連ポイント韓国の情報セキュリティ技師">試験との関連ポイント：韓国の情報セキュリティ技師</a></li><li class="depth-3"><a href="#8-セキュリティの観点から見ると--静的解析sast" data-for="8-セキュリティの観点から見ると--静的解析sast">静的解析（SAST）</a></li><li class="depth-3"><a href="#8-セキュリティの観点から見ると--ファジング" data-for="8-セキュリティの観点から見ると--ファジング">ファジング</a></li><li class="depth-3"><a href="#8-セキュリティの観点から見ると--セキュアコーディング" data-for="8-セキュリティの観点から見ると--セキュアコーディング">セキュアコーディング</a></li><li class="depth-3"><a href="#8-セキュリティの観点から見ると--形式検証形式手法" data-for="8-セキュリティの観点から見ると--形式検証形式手法">形式検証（形式手法）</a></li><li class="depth-2"><a href="#まとめ" data-for="まとめ">まとめ</a></li><li class="depth-2"><a href="#参考資料" data-for="参考資料">参考資料</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

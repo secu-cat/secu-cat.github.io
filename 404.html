@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · 보안하는 고양이 · Security Cat</title>
+<script>
+var langs = ["ko", "en", "ja"];
+function pickLang() {
+  try { var saved = localStorage.getItem("lang"); if (langs.indexOf(saved) >= 0) return saved; } catch (_) {}
+  var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+  for (var i = 0; i < prefs.length; i++) {
+    var p = String(prefs[i]).toLowerCase();
+    if (p.indexOf("ja") === 0) return "ja";
+    if (p.indexOf("ko") === 0) return "ko";
+    if (p.indexOf("en") === 0) return "en";
+  }
+  return "en";
+}
+
+var seg = location.pathname.split("/")[1];
+if (langs.indexOf(seg) < 0) location.replace("/" + pickLang() + location.pathname + location.search + location.hash);
+</script>
+<style>body{font-family:monospace;background:#fafafa;color:#18181b;display:grid;place-items:center;height:100vh;margin:0}a{color:inherit}@media(prefers-color-scheme:dark){body{background:#0b111c;color:#cfeae0}}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+</head><body><p>404 · <a href="/">보안하는 고양이 · Security Cat</a></p></body></html>

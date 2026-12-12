@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko-KR">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>폐쇄망 AI는 오픈 모델로, 팔란티어는 그 위에</title>
+  <meta name="description" content="회사 서버 안에서 인터넷을 끊고 AI를 쓰려면 왜 미국산 오픈 모델이 현실적인지, 그리고 팔란티어 AIP가 그 구조에서 어떤 자리를 차지하는지 정리했습니다.">
+  <link rel="canonical" href="https://secu-cat.com/ko/03.-보안-동향/2026-12-12-폐쇄망-ai는-오픈-모델로,-팔란티어는-그-위에">
+  <meta property="og:site_name" content="보안하는 고양이">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="폐쇄망 AI는 오픈 모델로, 팔란티어는 그 위에">
+  <meta property="og:url" content="https://secu-cat.com/ko/03.-보안-동향/2026-12-12-폐쇄망-ai는-오픈-모델로,-팔란티어는-그-위에">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://secu-cat.com/ko/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="회사 서버 안에서 인터넷을 끊고 AI를 쓰려면 왜 미국산 오픈 모델이 현실적인지, 그리고 팔란티어 AIP가 그 구조에서 어떤 자리를 차지하는지 정리했습니다.">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"폐쇄망 AI는 오픈 모델로, 팔란티어는 그 위에","description":"회사 서버 안에서 인터넷을 끊고 AI를 쓰려면 왜 미국산 오픈 모델이 현실적인지, 그리고 팔란티어 AIP가 그 구조에서 어떤 자리를 차지하는지 정리했습니다.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"ko","url":"https://secu-cat.com/ko/03.-보안-동향/2026-12-12-폐쇄망-ai는-오픈-모델로,-팔란티어는-그-위에","mainEntityOfPage":"https://secu-cat.com/ko/03.-보안-동향/2026-12-12-폐쇄망-ai는-오픈-모델로,-팔란티어는-그-위에","image":"https://secu-cat.com/ko/index-og-image.webp","keywords":["AI보안","오픈모델","팔란티어","폐쇄망"],"author":{"@type":"Person","name":"보안하는 고양이","url":"https://secu-cat.com/ko/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/ko/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum%20Gothic%20Coding%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/ko/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="보안하는 고양이" href="https://secu-cat.com/ko/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/03.-%EB%B3%B4%EC%95%88-%EB%8F%99%ED%96%A5/2026-12-12-%ED%8F%90%EC%87%84%EB%A7%9D-ai%EB%8A%94-%EC%98%A4%ED%94%88-%EB%AA%A8%EB%8D%B8%EB%A1%9C%2C-%ED%8C%94%EB%9E%80%ED%8B%B0%EC%96%B4%EB%8A%94-%EA%B7%B8-%EC%9C%84%EC%97%90"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/security-news/air-gapped-ai-open-models-palantir"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/03.-%EB%B3%B4%EC%95%88-%EB%8F%99%ED%96%A5/2026-12-12-%ED%8F%90%EC%87%84%EB%A7%9D-ai%EB%8A%94-%EC%98%A4%ED%94%88-%EB%AA%A8%EB%8D%B8%EB%A1%9C%2C-%ED%8C%94%EB%9E%80%ED%8B%B0%EC%96%B4%EB%8A%94-%EA%B7%B8-%EC%9C%84%EC%97%90" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore aria-current="true">한국어</a><span aria-hidden="true">·</span><a href="../../en/security-news/air-gapped-ai-open-models-palantir" hreflang="en" lang="en" data-lang="en" data-router-ignore>English</a><span aria-hidden="true">·</span><a href="../../ja/security-news/air-gapped-ai-open-models-palantir" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore>日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/ko/">보안하는 고양이</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="글 목록" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/ko/search.json" data-empty="찾는 글이 없습니다.">
+        <input type="search" placeholder="검색" aria-label="검색" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="밝게 · 어둡게" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="글 목록">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/ko/posts">전체 보기</a>
+  <details class="folder" open>
+    <summary>보안 동향</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/03.-보안-동향/2026-12-12-폐쇄망-ai는-오픈-모델로,-팔란티어는-그-위에" aria-current="page">폐쇄망 AI는 오픈 모델로, 팔란티어는 그 위에</a></li>
+      <li><a href="https://secu-cat.com/ko/03.-보안-동향/2026-12-07-lg에너지솔루션-랜섬웨어-공격">LG에너지솔루션 랜섬웨어 공격 정리 (2026년 12월)</a></li>
+      <li><a href="https://secu-cat.com/ko/03.-보안-동향/2026-12-06-최근-보안-동향">최근 보안 동향 (2026년 11월 ~ 12월 초)</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>AI 에이전트</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/ai-에이전트/2026-12-11-anthropic-위험-보고서-업데이트">Anthropic, 정렬·AI R&amp;D 위험 평가를 올렸습니다</a></li>
+      <li><a href="https://secu-cat.com/ko/ai-에이전트/2026-12-08-소프트웨어-팩토리-대신-구체적인-기법">&#39;소프트웨어 팩토리&#39; 대신: 에이전트 결과를 좋게 만드는 구체적인 기법들</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>암호</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/암호/2026-12-06-rsa에서-양자내성암호로-바꾸는-법">RSA 쓰는 사람을 위한 양자내성암호(PQC) 전환 가이드</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>형식 검증</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ko/형식-검증/2026-12-10-lean을-공부해야-하는-이유">린(Lean) 코드를 공부해야 하는 이유: 법의 허점까지 증명하는 시대</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/ko/tags">태그</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/ko/">홈</a> › <a href="https://secu-cat.com/ko/03.-보안-동향/">보안 동향</a></nav>
+<h1 class="article-title">폐쇄망 AI는 오픈 모델로, 팔란티어는 그 위에</h1>
+<p class="content-meta"><time datetime="2026-12-12">2026-12-12</time>, 6분 분량</p>
+<ul class="tags"><li><a href="https://secu-cat.com/ko/tags/AI보안">#AI보안</a></li><li><a href="https://secu-cat.com/ko/tags/오픈모델">#오픈모델</a></li><li><a href="https://secu-cat.com/ko/tags/팔란티어">#팔란티어</a></li><li><a href="https://secu-cat.com/ko/tags/폐쇄망">#폐쇄망</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">세 줄 요약</div>
+<ul>
+<li><strong>회사 서버 안에서 인터넷을 완전히 끊고 AI를 쓰려면, 지금은 오픈 모델이 사실상 유일한 선택입니다.</strong> 최상위 상용 모델은 가중치를 고객에게 주지 않기 때문입니다.</li>
+<li>팔란티어는 자체 모델을 파는 회사가 아니라, 여러 모델을 고객 망 안에서 회사 데이터와 권한·감사 체계에 연결해 주는 <strong>관리 계층</strong>을 파는 회사입니다.</li>
+<li>2026년 12월 팔란티어가 Thinking Machines Lab과 손잡고 "오픈 모델 + 자체 데이터로 파인튜닝 + 가중치는 고객 소유" 구조를 AIP에 넣으면서, 이 방향이 더 분명해졌습니다.</li>
+</ul>
+</div>
+<div class="callout" data-callout="info">
+<div class="callout-title">이 글의 출발점</div>
+<p>기업이 AI를 회사 안에서만 쓰는 방법을 두고 이야기를 나누다가, 제 생각을 정리한 글입니다.<br />
+제 입장은 <strong>"미국산 오픈 모델을 들여와 인터넷을 끊고, 회사 데이터로 특화시키면 된다"</strong> 입니다.<br />
+팔란티어 관련 내용은 공개된 발표와 보도를 기준으로 썼고, 실제 구축 방식은 고객마다 다릅니다.</p>
+</div>
+<hr />
+<h2 id="1-최상위-모델을-쓰려면-결국-회사-밖과-연결돼야-한다">1. 최상위 모델을 쓰려면 결국 회사 밖과 연결돼야 한다</h2>
+<p>GPT, Claude, Gemini 같은 최상위 상용 모델은 <strong>가중치(weights)를 고객에게 넘겨주지 않습니다.</strong><br />
+그래서 이 모델들을 쓰려면 어떤 형태로든 회사 밖 시설과 연결돼야 합니다.</p>
+<table><thead><tr><th>방식</th><th>데이터가 가는 곳</th><th>누가 쓸 수 있나</th></tr></thead><tbody>
+<tr><td data-label="방식">공용 API</td><td data-label="데이터가 가는 곳">인터넷을 거쳐 모델 회사 서버</td><td data-label="누가 쓸 수 있나">누구나</td></tr>
+<tr><td data-label="방식">전용선·PrivateLink</td><td data-label="데이터가 가는 곳">공용 인터넷은 안 거치지만 클라우드 회사 시설은 거침</td><td data-label="누가 쓸 수 있나">클라우드 계약을 맺은 기업</td></tr>
+<tr><td data-label="방식">기밀 전용 클라우드</td><td data-label="데이터가 가는 곳">인터넷과 물리적으로 끊긴 정부 전용 구역</td><td data-label="누가 쓸 수 있나">미국 정부·국방</td></tr>
+<tr><td data-label="방식">완전한 사내 설치</td><td data-label="데이터가 가는 곳">회사 서버 안</td><td data-label="누가 쓸 수 있나">일반 기업은 사실상 불가</td></tr>
+</tbody></table>
+<p>팔란티어가 미국 국방·정보기관에 Claude를 쓰게 한 사례(2024년 11월, Anthropic·AWS와 협력)도 세 번째 줄, <strong>정부 전용 기밀 클라우드</strong>에 해당합니다.<br />
+일반 기업이 따라 할 수 있는 길은 아닙니다.</p>
+<p>그래서 <strong>"회사 서버 안에서 완전히 끊고 쓴다"</strong> 는 조건을 걸면, 남는 답은 오픈 모델입니다.</p>
+<h2 id="2-쓸-만한-미국산-오픈-모델">2. 쓸 만한 미국산 오픈 모델</h2>
+<p>오픈 모델은 가중치 파일을 한 번 내려받아 사내 서버로 옮기면, 그다음부터는 인터넷 없이 돌릴 수 있습니다.</p>
+<ul>
+<li><strong id="2-쓸-만한-미국산-오픈-모델--openai-gpt-oss">OpenAI gpt-oss</strong>: 추론 성능이 좋고 서버 한 대로도 돌릴 수 있습니다.</li>
+<li><strong id="2-쓸-만한-미국산-오픈-모델--meta-llama">Meta Llama</strong>: 가장 널리 쓰여서 자료와 파인튜닝 도구가 많습니다.</li>
+<li><strong id="2-쓸-만한-미국산-오픈-모델--google-gemma">Google Gemma</strong>, <strong>Microsoft Phi</strong>: 작고 가벼워서 작은 GPU에도 맞습니다.</li>
+<li><strong id="2-쓸-만한-미국산-오픈-모델--ibm-granite">IBM Granite</strong>: Apache 2.0 라이선스라 상업적 제약이 적고, GPU 한 장으로 돌아가는 크기가 많습니다.</li>
+<li><strong id="2-쓸-만한-미국산-오픈-모델--nvidia-nemotron">NVIDIA Nemotron</strong>: 상업 사용이 허용되고 NVIDIA GPU에 최적화돼 있습니다. 큰 모델은 고사양 GPU가 여러 장 필요합니다.</li>
+<li><strong id="2-쓸-만한-미국산-오픈-모델--ai2-olmo">Ai2 OLMo</strong>: 학습 데이터까지 공개해서 출처를 검증하기 가장 쉽습니다.</li>
+</ul>
+<p>실행 도구(vLLM, Ollama 등)도 설치 파일째 같이 반입하면 됩니다.<br />
+라이선스는 모델마다 다르므로 상업적으로 쓰려면 반드시 확인해야 합니다.</p>
+<div class="callout" data-callout="note">
+<div class="callout-title" id="2-쓸-만한-미국산-오픈-모델--왜-미국산인가">왜 &quot;미국산&quot;인가</div>
+<p>성능만 보면 중국산 오픈 모델(Moonshot AI의 Kimi, DeepSeek, Qwen 등)도 뛰어납니다.<br />
+하지만 공공기관이나 보안이 중요한 회사는 출처 때문에 도입을 꺼리는 경우가 많습니다.<br />
+다만 "미국산"은 <strong>출처를 믿을 근거</strong>일 뿐, 그 자체로 보안 대책은 아닙니다. 아래 4장에서 다룹니다.</p>
+</div>
+<h2 id="3-팔란티어는-어디에-서-있나">3. 팔란티어는 어디에 서 있나</h2>
+<h3 id="모델이-아니라-그-위의-계층을-판다">모델이 아니라 그 위의 계층을 판다</h3>
+<p>팔란티어는 자체 LLM을 만들지 않습니다.<br />
+AIP는 특정 모델에 묶이지 않는 구조라서, 고객이 허용하는 범위에 따라 모델을 골라 끼웁니다.</p>
+<ul>
+<li><strong id="3-팔란티어는-어디에-서-있나--보안-등급이-허용되면">보안 등급이 허용되면</strong>: Claude, GPT, Gemini 같은 최상위 상용 모델을 전용 구역에서 씁니다.</li>
+<li><strong id="3-팔란티어는-어디에-서-있나--완전-폐쇄망이면">완전 폐쇄망이면</strong>: 망 안에 올린 오픈 모델을 씁니다.</li>
+</ul>
+<p>팔란티어가 실제로 파는 것은 모델 아래와 위에 있는 것들입니다.</p>
+<ul>
+<li><strong id="3-팔란티어는-어디에-서-있나--foundry--온톨로지ontology">Foundry / 온톨로지(Ontology)</strong>: 회사의 흩어진 데이터를 "주문", "설비", "환자" 같은 업무 개념으로 묶고, 개념마다 권한을 겁니다.</li>
+<li><strong id="3-팔란티어는-어디에-서-있나--aip">AIP</strong>: 그 온톨로지 위에서 모델과 에이전트가 일하게 하고, 무엇을 했는지 기록(감사)합니다.</li>
+<li><strong id="3-팔란티어는-어디에-서-있나--apollo">Apollo</strong>: 망이 끊긴 환경에 소프트웨어와 업데이트를 승인된 것만 들여보내는 배포 통로입니다.</li>
+</ul>
+<p>즉 <strong>"오픈 모델이냐 폐쇄형이냐"는 팔란티어에게 핵심이 아닙니다.</strong><br />
+모델은 바꿔 끼워도, 데이터 통합·권한·감사 계층은 계속 팔란티어 것입니다.</p>
+<h3 id="2026년에-나온-두-가지-발표">2026년에 나온 두 가지 발표</h3>
+<p><strong>① NVIDIA Nemotron을 폐쇄망에 (2026년 6월)</strong><br />
+팔란티어와 NVIDIA는 미국 정부 기관이 기밀·폐쇄망 환경에서 Nemotron 오픈 모델을 그대로 쓰거나 자기 데이터로 튜닝해 쓸 수 있게 하는 구성을 발표했습니다.<br />
+NVIDIA의 하드웨어와 모델 위에 팔란티어의 AIP, 온톨로지, Foundry, Apollo를 얹는 방식입니다.<br />
+(<a rel="external" href="https://blogs.nvidia.com/blog/palantir-secure-ai-us-agencies-nemotron-open-models/">NVIDIA 블로그</a>)</p>
+<p><strong>② Thinking Machines의 Inkling 2와 Tinker를 AIP에 (2026년 12월 10일, AIPCon)</strong><br />
+미라 무라티가 세운 Thinking Machines Lab과 팔란티어가 손잡고, 오픈웨이트 모델 <strong>Inkling 2</strong>와 파인튜닝 플랫폼 <strong>Tinker</strong>를 AIP에 넣었습니다.<br />
+보도에 따르면 흐름은 이렇습니다.</p>
+<ol>
+<li>고객이 Foundry에 쌓인 <strong>업무 의사결정 기록</strong>을 골라 학습 데이터로 만든다.</li>
+<li>Tinker로 Inkling 모델을 그 데이터에 맞게 튜닝한다.</li>
+<li>튜닝한 모델을 AIP에서 기존 권한·감사 통제 그대로 쓴다.</li>
+<li><strong id="3-팔란티어는-어디에-서-있나--튜닝된-가중치와-데이터는-고객이-소유한다">튜닝된 가중치와 데이터는 고객이 소유한다.</strong></li>
+</ol>
+<p>시연 예시는 전력회사가 산불을 막으려고 전기를 미리 끊을지 정하는 결정이었습니다.<br />
+같은 행사에서 NVIDIA DGX 장비로 만든 탁상용 사내 데이터센터도 선보였습니다.<br />
+가격이나 계약 조건은 공개되지 않았습니다.<br />
+(<a rel="external" href="https://finance.yahoo.com/technology/ai/articles/palantir-thinking-machines-lab-partner-115900367.html">Yahoo Finance 보도</a>, <a rel="external" href="https://www.investing.com/news/transcripts/palantir-at-aipcon-12-pushes-enterprise-ai-sovereignty-93CH-5080735">Investing.com 정리</a>)</p>
+<div class="callout" data-callout="warning">
+<div class="callout-title" id="3-팔란티어는-어디에-서-있나--확인이-덜-된-부분">확인이 덜 된 부분</div>
+<p>Inkling 2 Small 가중치가 Apache 2.0으로 공개됐다는 보도가 있지만, 출시 당시에는 가중치를 닫아 둔 채 "안전성 검증 후 공개"라고 했고 별도 사용 정책도 있습니다.<br />
+실제로 쓰려면 공식 Hugging Face 페이지와 라이선스를 직접 확인해야 합니다.</p>
+</div>
+<h2 id="4-인터넷을-끊으면-정말-안전한가">4. 인터넷을 끊으면 정말 안전한가</h2>
+<p>외부로 데이터가 새는 위험은 거의 사라집니다. 그 점에서 훨씬 안전한 건 맞습니다.<br />
+하지만 남는 위험은 직접 막아야 합니다.</p>
+<ul>
+<li><strong id="4-인터넷을-끊으면-정말-안전한가--모델-파일-자체">모델 파일 자체</strong>: 공식 배포처에서 <code>safetensors</code> 형식으로 받고 해시를 확인합니다. <code>pickle</code> 기반 파일은 열기만 해도 코드가 실행될 수 있습니다.</li>
+<li><strong id="4-인터넷을-끊으면-정말-안전한가--반입-경로">반입 경로</strong>: 모델과 함께 들어오는 라이브러리·실행 도구·업데이트를 검사하는 절차를 둡니다. 팔란티어의 Apollo가 하는 일이 바로 이것입니다.</li>
+<li><strong id="4-인터넷을-끊으면-정말-안전한가--학습-데이터-유출">학습 데이터 유출</strong>: 회사 데이터로 튜닝한 모델은 그 데이터를 답변으로 그대로 내놓을 수 있습니다. 인사·급여 기록으로 튜닝한 모델을 전 직원이 쓰면, 망을 끊어도 내부에서 새어 나갑니다. 사용자별 권한을 나누고, 민감한 데이터는 튜닝 대신 권한이 걸린 검색(RAG)으로 붙이는 편이 낫습니다.</li>
+<li><strong id="4-인터넷을-끊으면-정말-안전한가--내부자">내부자</strong>: 누가 무엇을 물었고 모델이 무엇을 답했는지 기록을 남깁니다.</li>
+</ul>
+<p>이 네 가지까지 갖춰야 "보안적으로 안전하다"고 말할 수 있습니다.<br />
+그리고 이 네 가지가 정확히 팔란티어가 돈을 받는 영역이라는 점이 흥미롭습니다.</p>
+<h2 id="5-제-생각">5. 제 생각</h2>
+<p><strong>기업 AI는 외부 모델을 빌려 쓰는 쪽에서, 회사가 직접 가진 모델을 쓰는 쪽으로 가고 있다고 봅니다.</strong></p>
+<ul>
+<li>API로 최상위 모델을 쓰면 토큰 요금을 계속 내야 하고, 모델 회사가 가격이나 정책을 바꾸면 따라갈 수밖에 없습니다.</li>
+<li>오픈 모델을 회사 데이터로 튜닝해서 가중치를 직접 가지면, 그 모델은 회사 자산이 됩니다.</li>
+<li>처음부터 모델을 새로 학습할 필요는 없습니다. 보통은 오픈 모델 위에 <strong>RAG(사내 문서 검색 연결)와 가벼운 파인튜닝</strong>이면 충분합니다.</li>
+</ul>
+<p>다만 "모델만 들여오면 끝"은 아닙니다.<br />
+튜닝에 쓸 데이터를 정리하고, 권한을 나누고, 기록을 남기는 일이 훨씬 어렵고, 팔란티어는 바로 그 자리를 차지하려 합니다.<br />
+그래서 구도는 이렇게 정리됩니다.</p>
+<blockquote>
+<p><strong>모델은 회사 서버 안의 오픈 모델이 맡고, 데이터와 권한을 묶는 일은 팔란티어 같은 플랫폼이 맡는 구조.</strong></p>
+</blockquote>
+<p>남는 질문은, 그 플랫폼까지 직접 만들 수 있는 회사가 얼마나 되느냐입니다.<br />
+못 만든다면 모델 회사 대신 플랫폼 회사에 종속되는 것이니, 모델을 가진다는 것이 어디까지가 진짜 소유인지 따져 볼 필요가 있습니다.</p>
+<hr />
+<h2 id="출처">출처</h2>
+<ul>
+<li><a rel="external" href="https://blogs.nvidia.com/blog/palantir-secure-ai-us-agencies-nemotron-open-models/">Open Models, Closed Environments: Palantir Brings Secure AI to US Agencies With NVIDIA Nemotron</a> (NVIDIA, 2026년 6월)</li>
+<li><a rel="external" href="https://finance.yahoo.com/technology/ai/articles/palantir-thinking-machines-lab-partner-115900367.html">Palantir and Thinking Machines Lab Partner to Enable Commercial Customers to Train and Own Their AI Models</a> (2026년 12월)</li>
+<li><a rel="external" href="https://www.investing.com/news/transcripts/palantir-at-aipcon-12-pushes-enterprise-ai-sovereignty-93CH-5080735">Palantir at AIPCon 12: pushes enterprise AI sovereignty</a> (Investing.com)</li>
+<li><a rel="external" href="https://letsdatascience.com/news/thinking-machines-lab-releases-inkling-2-small-a-594b-moe-mo-2b2a96ce">Thinking Machines Lab releases Inkling 2 Small</a> (Let's Data Science)</li>
+</ul>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="ko" data-privacy="https://secu-cat.com/ko/privacy">
+  <h2 class="comments-title">댓글</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"전체 보기","backlinks":"이 글을 가리키는 글","c_confirm_delete":"이 댓글을 지울까요?","c_delete":"삭제","c_empty":"아직 댓글이 없습니다.","c_load_error":"댓글을 불러오지 못했습니다.","c_login":"카카오로 로그인하고 댓글 쓰기","c_login_failed":"로그인하지 못했습니다. 다시 시도해 주세요.","c_logout":"로그아웃","c_notice":"카카오 회원번호와 닉네임, 댓글 내용만 저장합니다. 댓글을 지우면 함께 지워집니다.","c_placeholder":"댓글을 남겨 주세요. (1000자까지)","c_send_error":"댓글을 등록하지 못했습니다.","c_signed_in":"NAME 님으로 로그인했습니다.","c_slow":"잠시 뒤에 다시 등록해 주세요.","c_submit":"등록","c_title":"댓글","count":"글 N개","explorer":"글 목록","home":"홈","no_results":"찾는 글이 없습니다.","not_found":"페이지를 찾을 수 없습니다.","privacy":"개인정보 처리방침","read_time":"N분 분량","search":"검색","tag_desc":"'TAG' 태그가 붙은 글 모음입니다. 보안하는 고양이 블로그에서 TAG 관련 글을 최신순으로 볼 수 있습니다.","tagline":"보안 공부와 보안 소식 블로그","tags":"태그","tags_desc":"보안하는 고양이 블로그의 모든 태그 목록입니다.","theme":"밝게 · 어둡게","toc":"목차"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>이 글을 가리키는 글</h3>
+  <ul><li><a href="https://secu-cat.com/ko/">보안하는 고양이</a></li></ul>
+</section>
+
+    <footer>© 2026 보안하는 고양이 · <a href="https://secu-cat.com/ko/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/ko/privacy">개인정보 처리방침</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="목차">
+  <h3>목차</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#1-최상위-모델을-쓰려면-결국-회사-밖과-연결돼야-한다" data-for="1-최상위-모델을-쓰려면-결국-회사-밖과-연결돼야-한다">1. 최상위 모델을 쓰려면 결국 회사 밖과 연결돼야 한다</a></li><li class="depth-2"><a href="#2-쓸-만한-미국산-오픈-모델" data-for="2-쓸-만한-미국산-오픈-모델">2. 쓸 만한 미국산 오픈 모델</a></li><li class="depth-3"><a href="#2-쓸-만한-미국산-오픈-모델--openai-gpt-oss" data-for="2-쓸-만한-미국산-오픈-모델--openai-gpt-oss">OpenAI gpt-oss</a></li><li class="depth-3"><a href="#2-쓸-만한-미국산-오픈-모델--meta-llama" data-for="2-쓸-만한-미국산-오픈-모델--meta-llama">Meta Llama</a></li><li class="depth-3"><a href="#2-쓸-만한-미국산-오픈-모델--google-gemma" data-for="2-쓸-만한-미국산-오픈-모델--google-gemma">Google Gemma</a></li><li class="depth-3"><a href="#2-쓸-만한-미국산-오픈-모델--ibm-granite" data-for="2-쓸-만한-미국산-오픈-모델--ibm-granite">IBM Granite</a></li><li class="depth-3"><a href="#2-쓸-만한-미국산-오픈-모델--nvidia-nemotron" data-for="2-쓸-만한-미국산-오픈-모델--nvidia-nemotron">NVIDIA Nemotron</a></li><li class="depth-3"><a href="#2-쓸-만한-미국산-오픈-모델--ai2-olmo" data-for="2-쓸-만한-미국산-오픈-모델--ai2-olmo">Ai2 OLMo</a></li><li class="depth-3"><a href="#2-쓸-만한-미국산-오픈-모델--왜-미국산인가" data-for="2-쓸-만한-미국산-오픈-모델--왜-미국산인가">왜 &quot;미국산&quot;인가</a></li><li class="depth-2"><a href="#3-팔란티어는-어디에-서-있나" data-for="3-팔란티어는-어디에-서-있나">3. 팔란티어는 어디에 서 있나</a></li><li class="depth-3"><a href="#3-팔란티어는-어디에-서-있나--보안-등급이-허용되면" data-for="3-팔란티어는-어디에-서-있나--보안-등급이-허용되면">보안 등급이 허용되면</a></li><li class="depth-3"><a href="#3-팔란티어는-어디에-서-있나--완전-폐쇄망이면" data-for="3-팔란티어는-어디에-서-있나--완전-폐쇄망이면">완전 폐쇄망이면</a></li><li class="depth-3"><a href="#3-팔란티어는-어디에-서-있나--foundry--온톨로지ontology" data-for="3-팔란티어는-어디에-서-있나--foundry--온톨로지ontology">Foundry / 온톨로지(Ontology)</a></li><li class="depth-3"><a href="#3-팔란티어는-어디에-서-있나--aip" data-for="3-팔란티어는-어디에-서-있나--aip">AIP</a></li><li class="depth-3"><a href="#3-팔란티어는-어디에-서-있나--apollo" data-for="3-팔란티어는-어디에-서-있나--apollo">Apollo</a></li><li class="depth-3"><a href="#3-팔란티어는-어디에-서-있나--튜닝된-가중치와-데이터는-고객이-소유한다" data-for="3-팔란티어는-어디에-서-있나--튜닝된-가중치와-데이터는-고객이-소유한다">튜닝된 가중치와 데이터는 고객이 소유한다.</a></li><li class="depth-3"><a href="#3-팔란티어는-어디에-서-있나--확인이-덜-된-부분" data-for="3-팔란티어는-어디에-서-있나--확인이-덜-된-부분">확인이 덜 된 부분</a></li><li class="depth-2"><a href="#4-인터넷을-끊으면-정말-안전한가" data-for="4-인터넷을-끊으면-정말-안전한가">4. 인터넷을 끊으면 정말 안전한가</a></li><li class="depth-3"><a href="#4-인터넷을-끊으면-정말-안전한가--모델-파일-자체" data-for="4-인터넷을-끊으면-정말-안전한가--모델-파일-자체">모델 파일 자체</a></li><li class="depth-3"><a href="#4-인터넷을-끊으면-정말-안전한가--반입-경로" data-for="4-인터넷을-끊으면-정말-안전한가--반입-경로">반입 경로</a></li><li class="depth-3"><a href="#4-인터넷을-끊으면-정말-안전한가--학습-데이터-유출" data-for="4-인터넷을-끊으면-정말-안전한가--학습-데이터-유출">학습 데이터 유출</a></li><li class="depth-3"><a href="#4-인터넷을-끊으면-정말-안전한가--내부자" data-for="4-인터넷을-끊으면-정말-안전한가--내부자">내부자</a></li><li class="depth-2"><a href="#5-제-생각" data-for="5-제-생각">5. 제 생각</a></li><li class="depth-2"><a href="#출처" data-for="출처">출처</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

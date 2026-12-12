@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ja-JP">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>Lean を学ぶ理由：法の抜け穴まで証明する時代</title>
+  <meta name="description" content="テストは選んだ例だけを確かめ、Lean の証明はすべての場合を確かめる。法の欠陥を定理として証明した global-law と AWS Cedar の例から、Lean を学ぶ理由をまとめた。">
+  <link rel="canonical" href="https://secu-cat.com/ja/formal-verification/why-learn-lean">
+  <meta property="og:site_name" content="セキュリティ猫">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lean を学ぶ理由：法の抜け穴まで証明する時代">
+  <meta property="og:url" content="https://secu-cat.com/ja/formal-verification/why-learn-lean">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://secu-cat.com/ja/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="テストは選んだ例だけを確かめ、Lean の証明はすべての場合を確かめる。法の欠陥を定理として証明した global-law と AWS Cedar の例から、Lean を学ぶ理由をまとめた。">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Lean を学ぶ理由：法の抜け穴まで証明する時代","description":"テストは選んだ例だけを確かめ、Lean の証明はすべての場合を確かめる。法の欠陥を定理として証明した global-law と AWS Cedar の例から、Lean を学ぶ理由をまとめた。","datePublished":"2026-12-10","dateModified":"2026-12-10","inLanguage":"ja","url":"https://secu-cat.com/ja/formal-verification/why-learn-lean","mainEntityOfPage":"https://secu-cat.com/ja/formal-verification/why-learn-lean","image":"https://secu-cat.com/ja/index-og-image.webp","keywords":["形式検証","Lean","ソフトウェア工学"],"author":{"@type":"Person","name":"セキュリティ猫","url":"https://secu-cat.com/ja/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/ja/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ%20UDGothic%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/ja/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="セキュリティ猫" href="https://secu-cat.com/ja/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/%ED%98%95%EC%8B%9D-%EA%B2%80%EC%A6%9D/2026-12-10-lean%EC%9D%84-%EA%B3%B5%EB%B6%80%ED%95%B4%EC%95%BC-%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/formal-verification/why-learn-lean"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/formal-verification/why-learn-lean"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/formal-verification/why-learn-lean"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/%ED%98%95%EC%8B%9D-%EA%B2%80%EC%A6%9D/2026-12-10-lean%EC%9D%84-%EA%B3%B5%EB%B6%80%ED%95%B4%EC%95%BC-%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore>한국어</a><span aria-hidden="true">·</span><a href="../../en/formal-verification/why-learn-lean" hreflang="en" lang="en" data-lang="en" data-router-ignore>English</a><span aria-hidden="true">·</span><a href="../../ja/formal-verification/why-learn-lean" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore aria-current="true">日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/ja/">セキュリティ猫</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="記事一覧" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/ja/search.json" data-empty="該当する記事はありません。">
+        <input type="search" placeholder="検索" aria-label="検索" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="ライト · ダーク" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="記事一覧">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/ja/posts">すべて見る</a>
+  <details class="folder">
+    <summary>AIエージェント</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update">Anthropic、アラインメントとAI R&amp;Dのリスク評価を引き上げ</a></li>
+      <li><a href="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory">「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>暗号</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration">RSAを使っている人のための耐量子暗号（PQC）移行ガイド</a></li>
+    </ul>
+  </details>
+  <details class="folder" open>
+    <summary>形式検証</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/formal-verification/why-learn-lean" aria-current="page">Lean を学ぶ理由：法の抜け穴まで証明する時代</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>セキュリティ動向</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir">閉域網のAIはオープンモデルで、パランティアはその上に</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack">LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/security-news-november-december-2026">最近のセキュリティ動向（2026年11月〜12月初め）</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/ja/tags">タグ</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/ja/">ホーム</a> › <a href="https://secu-cat.com/ja/formal-verification/">形式検証</a></nav>
+<h1 class="article-title">Lean を学ぶ理由：法の抜け穴まで証明する時代</h1>
+<p class="content-meta"><time datetime="2026-12-10">2026-12-10</time>, 7分で読めます</p>
+<ul class="tags"><li><a href="https://secu-cat.com/ja/tags/形式検証">#形式検証</a></li><li><a href="https://secu-cat.com/ja/tags/Lean">#Lean</a></li><li><a href="https://secu-cat.com/ja/tags/ソフトウェア工学">#ソフトウェア工学</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">3行まとめ</div>
+<ul>
+<li><strong>Lean はコードを動かす言語であり、そのコードが正しいことを数学的に証明する道具でもある。</strong></li>
+<li>テストは自分が選んだ例だけを確かめるが、証明はありうるすべての場合を確かめる。</li>
+<li>いまや Lean で法の抜け穴を証明し（global-law）、クラウドの権限ポリシーを検証し（AWS Cedar）、AI が解いた数学を採点している。</li>
+</ul>
+</div>
+<div class="callout" data-callout="info">
+<div class="callout-title">この記事のきっかけ</div>
+<p>世界の法を git リポジトリにまとめた <a rel="external" href="https://github.com/lexifina/global-law">lexifina/global-law</a> には、条文の論理的な誤りを Lean の定理として証明した <code>lean-proofs/</code> フォルダがある。<br />
+この記事はそのリポジトリの内容を自分の言葉でまとめ、セキュリティを学ぶ立場から Lean を学ぶ理由を加えたものだ。<br />
+引用した Lean のコードは、リポジトリの CC0（誰でも自由に使える）コードを短くしたもの。</p>
+</div>
+<hr />
+<h2 id="1-lean-とは">1. Lean とは</h2>
+<p>Lean は<strong>関数型プログラミング言語</strong>であり、**証明支援系（proof assistant）**でもある。<br />
+2013年にマイクロソフト・リサーチのレオナルド・デ・モウラ（Leonardo de Moura）が始めた。<br />
+現在の Lean 4 は2021年に登場し、Lean 自身で書き直されている。<br />
+2023年からは非営利団体の Lean FRO が開発を率いている。</p>
+<p>テストと証明の違いは次のとおり。</p>
+<table><thead><tr><th></th><th>テスト</th><th>Lean の証明</th></tr></thead><tbody>
+<tr><td data-label="">確かめる範囲</td><td data-label="テスト">自分が選んだいくつかの入力</td><td data-label="Lean の証明">ありうるすべての入力</td></tr>
+<tr><td data-label="">結果の意味</td><td data-label="テスト">「この例では正しかった」</td><td data-label="Lean の証明">「どんな場合でも正しい」</td></tr>
+<tr><td data-label="">誰が確かめるか</td><td data-label="テスト">テストの実行結果</td><td data-label="Lean の証明">Lean の検査器（カーネル）</td></tr>
+<tr><td data-label="">前提</td><td data-label="テスト">コードの中に隠れている</td><td data-label="Lean の証明">定義として書かれている</td></tr>
+</tbody></table>
+<p>Lean では「この関数はいつもこう動く」を**定理（theorem）**として書き、その証明も書く。<br />
+証明が一か所でも間違っていれば、Lean は受け付けない。<br />
+だから証明が通れば、定義した前提のもとでは反例がないということになる。</p>
+<h2 id="2-法を-git-に入れその誤りを-lean-で証明したリポジトリ">2. 法を git に入れ、その誤りを Lean で証明したリポジトリ</h2>
+<p><a rel="external" href="https://github.com/lexifina/global-law">global-law</a> は世界の法を一つの git 履歴にまとめたリポジトリだ。<br />
+法が一つ施行されるたびに、コミットが一つ積まれる。<br />
+そのため <code>git blame</code> のように、<strong>どの法がこの条文のこの言葉を書いたのか</strong>、ある日付にどの条文が施行中だったのかがすぐに分かる。</p>
+<p>このリポジトリはさらに一歩進んでいる。<br />
+条文に潜む<strong>機械的な誤り</strong>を自動で探した。</p>
+<ul>
+<li><strong id="2-法を-git-に入れその誤りを-lean-で証明したリポジトリ--探し方">探し方</strong><br />
+107か国の法の記録を検出器で読み、約7万4千件に印を付けた。<br />
+言語モデルで絞り込んだあと、強い候補は官報や公式の法令集で人が直接確認した。</li>
+<li><strong id="2-法を-git-に入れその誤りを-lean-で証明したリポジトリ--多かった誤り">多かった誤り</strong><br />
+すでに過ぎた日付「まで」適用するとした条文、新しい条文の施行前に古い条文が先に廃止された空白、なくなった通貨（マルク、ペセタなど）で書かれた金額、削除された条文を指す参照など。</li>
+<li><strong id="2-法を-git-に入れその誤りを-lean-で証明したリポジトリ--注意点">注意点</strong><br />
+リポジトリは、これらは公式資料で確認した立法上の誤りだが、裁判で争われたことはない<strong>理論的な研究</strong>だと明記している。<br />
+多くは検討すると意図されたものか、すでに直されたものだとも書いている。</li>
+</ul>
+<p>そして、最もはっきりした誤りは <code>lean-proofs/</code> フォルダで <strong>Lean の定理として証明</strong>されている。</p>
+<h2 id="3-例を一つ読む科せない過料">3. 例を一つ読む：科せない過料</h2>
+<p>ドイツの武器法施行令（AWaffV）には次のような構造があった。</p>
+<ul>
+<li><strong id="3-例を一つ読む科せない過料--過料の規定">過料の規定</strong>（§ 34 第11号）<br />
+「§ 12 第2項第2文に反して射撃場を運営または利用した者」に過料を科す。</li>
+<li><strong id="3-例を一つ読む科せない過料--指している義務の規定">指している義務の規定</strong>（§ 12 第2項第2文）<br />
+「運営を禁止された射撃場は、それ以上運営も利用もできない」という条文。<br />
+2020年9月1日に削除された。</li>
+<li><strong id="3-例を一つ読む科せない過料--移った禁止">移った禁止</strong><br />
+同じ禁止は武器法（WaffG）§ 27a に移ったが、過料の規定はいまも削除された § 12 を指している。</li>
+</ul>
+<p>ドイツでは過料を科すには法律上の正確な根拠が必要で、似た条文を持ち出す類推解釈は許されない。<br />
+そのため、<strong>禁止は生きているのに過料は科せない</strong>状態になる。</p>
+<p>Lean ではまず「条文」をこう定義する。</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="lean"><span class="giallo-l"><span>-- 日付（YYYYMMDD の数）を入れると、施行中なら条文の内容を、そうでなければ none を返す</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">abbrev</span><span style="color: light-dark(#6F42C1, #B392F0);"> Provision</span><span> := Date → Option String</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>-- ほかの条文の義務を指す過料の規定</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">structure</span><span style="color: light-dark(#6F42C1, #B392F0);"> BlanketRule</span><span style="color: light-dark(#D73A49, #F97583);"> where</span></span>
+<span class="giallo-l"><span>  rule : Provision      -- 過料の規定そのもの</span></span>
+<span class="giallo-l"><span>  pointsAt : Provision  -- それが指す条文</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>-- 二つの条文がどちらも施行中のときだけ過料を科せる</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">def</span><span style="color: light-dark(#6F42C1, #B392F0);"> BlanketRule.applicable</span><span> (b : BlanketRule) (d : Date) : Bool :=</span></span>
+<span class="giallo-l"><span>  inForce b.rule d &amp;&amp; inForce b.pointsAt d</span></span></code></pre>
+<p>次に「指している条文が廃止されたら、その日から過料は決して適用できない」を<strong>すべての日付について</strong>証明する。</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="lean"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">theorem</span><span style="color: light-dark(#6F42C1, #B392F0);"> dead_reference</span><span> (b : BlanketRule) (r : Date) (h : repealedFrom b.pointsAt r) :</span></span>
+<span class="giallo-l"><span>    ∀ d, r ≤ d → b.applicable d = </span><span style="color: light-dark(#005CC5, #79B8FF);">false</span><span> := </span><span style="color: light-dark(#D73A49, #F97583);">by</span></span>
+<span class="giallo-l"><span>  intro d hd</span></span>
+<span class="giallo-l"><span>  simp [BlanketRule.applicable, inForce, h d hd]</span></span></code></pre>
+<p>この一般的な定理を実際の条文に当てはめると、結論は一行で出る。</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="lean"><span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">/--</span><span style="color: light-dark(#6A737D, #6A737D);"> 2020年9月1日から：禁止は施行中で、その違反への過料は適用できない </span><span style="color: light-dark(#6A737D, #6A737D);">-/</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">theorem</span><span style="color: light-dark(#6F42C1, #B392F0);"> banned_but_unfineable</span><span> :</span></span>
+<span class="giallo-l"><span>    ∀ d, deletedOn ≤ d → inForce waffg27a_2 d = </span><span style="color: light-dark(#005CC5, #79B8FF);">true</span><span> ∧ fine.applicable d = </span><span style="color: light-dark(#005CC5, #79B8FF);">false</span><span> :=</span></span>
+<span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">  fun</span><span> d hd =&gt; ⟨ban_survives d hd, fine_dead d hd⟩</span></span></code></pre>
+<p>ここで大事な点が二つある。</p>
+<ul>
+<li><strong id="3-例を一つ読む科せない過料---d-はすべての日付だ"><code>∀ d</code> は「すべての日付」だ。</strong><br />
+テストなら2021年1月1日、2025年5月5日のように、いくつかの日付を入れてみるだろう。<br />
+証明は2020年9月1日以降の<strong>すべての日</strong>について成り立つことを示す。</li>
+<li><strong id="3-例を一つ読む科せない過料--反論も証明として表れる">反論も証明として表れる。</strong><br />
+リポジトリは「裁判所が § 12 を § 27a と読んでくれるなら（類推を認めるなら）、過料はまた適用される」という定理（<code>analogy_would_rescue</code>）も証明している。<br />
+つまりこの抜け穴は、<strong>「削除された参照」と「類推禁止の原則」という二つの前提がそろったときだけ</strong>生じることを Lean が正確に示している。</li>
+</ul>
+<p>言葉で行う法律の議論では、こうした前提がぼやけやすい。<br />
+Lean では前提が定義として書かれているので、前提を変えるとどの証明が壊れるかがすぐに見える。</p>
+<h2 id="4-なぜ-lean-を学ぶのか">4. なぜ Lean を学ぶのか</h2>
+<h3 id="4-1-ai-がコードを書く時代には検証がより大事になる">4-1. AI がコードを書く時代には「検証」がより大事になる</h3>
+<p>AI がコードや証明を書く速さは、人が読む速さを超えている。<br />
+だから<strong>人がすべて読まなくても信頼できる検査</strong>が必要になる。<br />
+Lean はその役割を果たす。<br />
+AI が書いた証明でも、Lean のカーネルが通せば正しく、間違っていれば受け付けられない。</p>
+<p>数学ではすでにそう使われている。</p>
+<ul>
+<li><strong id="4-なぜ-lean-を学ぶのか--alphaproofgoogle-deepmind">AlphaProof（Google DeepMind）</strong><br />
+Lean で国際数学オリンピック（IMO）2024 の問題を解き、銀メダル相当に達した。</li>
+<li><strong id="4-なぜ-lean-を学ぶのか--aristotleharmonic">Aristotle（Harmonic）</strong><br />
+IMO 2025 で金メダル相当の成績を出した。Lean 4 と数学ライブラリ Mathlib で完全な証明を出したときだけ、解けたと数えている。</li>
+</ul>
+<h3 id="4-2-セキュリティの実務でもすでに使われている">4-2. セキュリティの実務でもすでに使われている</h3>
+<p>AWS の権限ポリシー言語 <strong>Cedar</strong> が代表的な例だ。</p>
+<ul>
+<li><strong id="4-なぜ-lean-を学ぶのか--何をしたか">何をしたか</strong><br />
+Cedar の評価器、認可器、検証器を Lean でモデル化し、その性質を証明した。<br />
+実際のサービスは Rust のコードで動き、Lean のモデルと Rust のコードが同じ答えを出すかを差分テストで比べ続けている。</li>
+<li><strong id="4-なぜ-lean-を学ぶのか--何が見つかったか">何が見つかったか</strong><br />
+証明の作業中に、検証器のバグが4つ見つかった。</li>
+<li><strong id="4-なぜ-lean-を学ぶのか--どう運用しているか">どう運用しているか</strong><br />
+モデルと証明、差分テストが最新でなければ、新しい Cedar のバージョンは出さない。</li>
+</ul>
+<p>権限ポリシーは、間違えればそのままセキュリティ事故につながる分野だ。<br />
+「このポリシーはどんな要求にも管理者権限を与えない」といった性質を、いくつかの例ではなく<strong>すべての要求</strong>について確かめられるのが Lean の強みだ。</p>
+<h3 id="4-3-ルールを扱う仕事はどれも同じ構造をしている">4-3. ルールを扱う仕事はどれも同じ構造をしている</h3>
+<p>global-law の誤りを見ると、セキュリティ担当者が毎日見る問題と構造が同じだ。<br />
+次の組み合わせは、理解を助けるために自分で付けたたとえだ。</p>
+<table><thead><tr><th>法では</th><th>セキュリティで似ているもの</th></tr></thead><tbody>
+<tr><td data-label="法では">削除された条文を指す過料の規定</td><td data-label="セキュリティで似ているもの">すでに消したグループやロールを指すアクセスポリシー</td></tr>
+<tr><td data-label="法では">公布前に効力が生じる条文</td><td data-label="セキュリティで似ているもの">承認前に適用されたファイアウォールのルール</td></tr>
+<tr><td data-label="法では">期限が切れてから延長された条文</td><td data-label="セキュリティで似ているもの">期限切れの後に更新された証明書と、その間の空白</td></tr>
+<tr><td data-label="法では">同じ日に同じ条文を変えた二つの改正</td><td data-label="セキュリティで似ているもの">同じリソースを同時に変えた二つの設定変更</td></tr>
+</tbody></table>
+<p>ルールと日付と参照が絡む所なら、どこでも同じ方法が使える。<br />
+global-law も同じやり方で、202の税制を Lean でモデル化する作業を別に進めている。</p>
+<h3 id="4-4-考え方が変わる">4-4. 考え方が変わる</h3>
+<p>Lean を使うと、**「自分は何を前提にしているのか」**を必ず書くことになる。<br />
+3章の例のように、結論がどの前提に頼っているかまで見えるようになる。<br />
+セキュリティ設計のレビューで「どの仮定が崩れたらこの防御は破られるか」を問う習慣と同じだ。</p>
+<h2 id="5-どう始めるか">5. どう始めるか</h2>
+<ul>
+<li><strong id="5-どう始めるか--インストールと文書">インストールと文書</strong><br />
+<a rel="external" href="https://lean-lang.org/">lean-lang.org</a> から Lean 4 と VS Code の拡張機能をインストールできる。</li>
+<li><strong id="5-どう始めるか--ゲームから始める">ゲームから始める</strong><br />
+Natural Number Game は、ブラウザで自然数の性質を一つずつ証明しながら Lean の文法を覚えるゲームだ。</li>
+<li><strong id="5-どう始めるか--教材">教材</strong><br />
+<em>Theorem Proving in Lean 4</em> で証明を、<em>Functional Programming in Lean</em> でプログラミングを学べる。</li>
+<li><strong id="5-どう始めるか--この記事の例を自分で動かす">この記事の例を自分で動かす</strong><br />
+global-law のリポジトリを取得して <code>cd lean-proofs &amp;&amp; lake build</code> を実行すると、条文についての証明がすべて検査される。</li>
+</ul>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="5-どう始めるか--試験との関連--韓国の情報セキュリティ技師試験">試験との関連 — 韓国の情報セキュリティ技師試験</div>
+<ul>
+<li><strong id="5-どう始めるか--形式手法formal-methods">形式手法（Formal Methods）</strong><br />
+数学的な論理で仕様を書き、証明する開発・検証の方法。Lean のような証明支援系が代表的な道具。</li>
+<li><strong id="5-どう始めるか--ccコモンクライテリアeal7">CC（コモンクライテリア）EAL7</strong><br />
+最も高い保証レベルで、形式的に検証された設計（Formally verified design）を求める。</li>
+<li><strong id="5-どう始めるか--アクセス制御ポリシーの検証">アクセス制御ポリシーの検証</strong><br />
+ポリシーが意図したアクセスだけを許すかを確かめること。Cedar は形式手法でそれを行った例。</li>
+<li><strong id="5-どう始めるか--構成管理">構成管理</strong><br />
+変更の履歴を残し、誰が何を変えたかを追う管理。global-law が法に git を使ったのと同じ考え方。</li>
+</ul>
+</div>
+<h2 id="まとめ">まとめ</h2>
+<p>テストが守ってくれるのは「自分が思いついた場合」までだ。<br />
+Lean の証明は「思いつかなかった場合」まで守り、その結論がどの前提に頼っているかも見せてくれる。<br />
+法の抜け穴、権限ポリシー、AI が作ったコードのように、<strong>間違えると高くつくルール</strong>を扱うほど、Lean を知っている人にできることが増える。</p>
+<h2 id="参考資料">参考資料</h2>
+<ul>
+<li><a rel="external" href="https://github.com/lexifina/global-law">lexifina/global-law</a>：世界の法の git リポジトリ</li>
+<li><a rel="external" href="https://github.com/lexifina/global-law/tree/main/vulnerabilities">global-law の vulnerabilities フォルダ</a>：立法上の誤りの分類と件数</li>
+<li><a rel="external" href="https://github.com/lexifina/global-law/tree/main/lean-proofs">global-law の lean-proofs フォルダ</a>：条文の誤りの Lean による証明</li>
+<li><a rel="external" href="https://lean-lang.org/">Lean 公式サイト</a></li>
+<li><a rel="external" href="https://en.wikipedia.org/wiki/Lean_(proof_assistant)">Lean (proof assistant), Wikipedia</a></li>
+<li><a rel="external" href="https://lean-lang.org/use-cases/cedar/">Lean Powers Secure Software at AWS: Cedar (lean-lang.org)</a></li>
+<li><a rel="external" href="https://aws.amazon.com/blogs/opensource/lean-into-verified-software-development/">Lean Into Verified Software Development (AWS Open Source Blog)</a></li>
+<li><a rel="external" href="https://arxiv.org/html/2407.01688v1">How We Built Cedar: A Verification-Guided Approach (arXiv 2407.01688)</a></li>
+<li><a rel="external" href="https://arxiv.org/abs/2510.01346">Aristotle: IMO-level Automated Theorem Proving (arXiv 2510.01346)</a></li>
+</ul>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="ja" data-privacy="https://secu-cat.com/ja/privacy">
+  <h2 class="comments-title">コメント</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"すべて見る","backlinks":"この記事へのリンク","c_confirm_delete":"このコメントを削除しますか？","c_delete":"削除","c_empty":"まだコメントはありません。","c_load_error":"コメントを読み込めませんでした。","c_login":"カカオでログインしてコメントする","c_login_failed":"ログインできませんでした。もう一度お試しください。","c_logout":"ログアウト","c_notice":"保存するのはカカオの会員番号、ニックネーム、コメントの内容だけです。コメントを削除すると一緒に削除されます。","c_placeholder":"コメントを書いてください（1000文字まで）。","c_send_error":"コメントを投稿できませんでした。","c_signed_in":"NAMEさんとしてログインしています。","c_slow":"少し時間をおいてから投稿してください。","c_submit":"投稿","c_title":"コメント","count":"N件","explorer":"記事一覧","home":"ホーム","no_results":"該当する記事はありません。","not_found":"ページが見つかりません。","privacy":"プライバシーポリシー","read_time":"N分で読めます","search":"検索","tag_desc":"「TAG」タグが付いた記事の一覧です。セキュリティ猫ブログのTAGに関する記事を新しい順に読めます。","tagline":"セキュリティの勉強とニュースのブログ","tags":"タグ","tags_desc":"セキュリティ猫ブログで使われているすべてのタグの一覧です。タグから記事を探せます。","theme":"ライト · ダーク","toc":"目次"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>この記事へのリンク</h3>
+  <ul><li><a href="https://secu-cat.com/ja/">セキュリティ猫</a></li></ul>
+</section>
+
+    <footer>© 2026 セキュリティ猫 · <a href="https://secu-cat.com/ja/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/ja/privacy">プライバシーポリシー</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="目次">
+  <h3>目次</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#1-lean-とは" data-for="1-lean-とは">1. Lean とは</a></li><li class="depth-2"><a href="#2-法を-git-に入れその誤りを-lean-で証明したリポジトリ" data-for="2-法を-git-に入れその誤りを-lean-で証明したリポジトリ">2. 法を git に入れ、その誤りを Lean で証明したリポジトリ</a></li><li class="depth-3"><a href="#2-法を-git-に入れその誤りを-lean-で証明したリポジトリ--探し方" data-for="2-法を-git-に入れその誤りを-lean-で証明したリポジトリ--探し方">探し方</a></li><li class="depth-3"><a href="#2-法を-git-に入れその誤りを-lean-で証明したリポジトリ--多かった誤り" data-for="2-法を-git-に入れその誤りを-lean-で証明したリポジトリ--多かった誤り">多かった誤り</a></li><li class="depth-3"><a href="#2-法を-git-に入れその誤りを-lean-で証明したリポジトリ--注意点" data-for="2-法を-git-に入れその誤りを-lean-で証明したリポジトリ--注意点">注意点</a></li><li class="depth-2"><a href="#3-例を一つ読む科せない過料" data-for="3-例を一つ読む科せない過料">3. 例を一つ読む：科せない過料</a></li><li class="depth-3"><a href="#3-例を一つ読む科せない過料--過料の規定" data-for="3-例を一つ読む科せない過料--過料の規定">過料の規定</a></li><li class="depth-3"><a href="#3-例を一つ読む科せない過料--指している義務の規定" data-for="3-例を一つ読む科せない過料--指している義務の規定">指している義務の規定</a></li><li class="depth-3"><a href="#3-例を一つ読む科せない過料--移った禁止" data-for="3-例を一つ読む科せない過料--移った禁止">移った禁止</a></li><li class="depth-3"><a href="#3-例を一つ読む科せない過料---d-はすべての日付だ" data-for="3-例を一つ読む科せない過料---d-はすべての日付だ">∀ d は「すべての日付」だ。</a></li><li class="depth-3"><a href="#3-例を一つ読む科せない過料--反論も証明として表れる" data-for="3-例を一つ読む科せない過料--反論も証明として表れる">反論も証明として表れる。</a></li><li class="depth-2"><a href="#4-なぜ-lean-を学ぶのか" data-for="4-なぜ-lean-を学ぶのか">4. なぜ Lean を学ぶのか</a></li><li class="depth-3"><a href="#4-なぜ-lean-を学ぶのか--alphaproofgoogle-deepmind" data-for="4-なぜ-lean-を学ぶのか--alphaproofgoogle-deepmind">AlphaProof（Google DeepMind）</a></li><li class="depth-3"><a href="#4-なぜ-lean-を学ぶのか--aristotleharmonic" data-for="4-なぜ-lean-を学ぶのか--aristotleharmonic">Aristotle（Harmonic）</a></li><li class="depth-3"><a href="#4-なぜ-lean-を学ぶのか--何をしたか" data-for="4-なぜ-lean-を学ぶのか--何をしたか">何をしたか</a></li><li class="depth-3"><a href="#4-なぜ-lean-を学ぶのか--何が見つかったか" data-for="4-なぜ-lean-を学ぶのか--何が見つかったか">何が見つかったか</a></li><li class="depth-3"><a href="#4-なぜ-lean-を学ぶのか--どう運用しているか" data-for="4-なぜ-lean-を学ぶのか--どう運用しているか">どう運用しているか</a></li><li class="depth-2"><a href="#5-どう始めるか" data-for="5-どう始めるか">5. どう始めるか</a></li><li class="depth-3"><a href="#5-どう始めるか--インストールと文書" data-for="5-どう始めるか--インストールと文書">インストールと文書</a></li><li class="depth-3"><a href="#5-どう始めるか--ゲームから始める" data-for="5-どう始めるか--ゲームから始める">ゲームから始める</a></li><li class="depth-3"><a href="#5-どう始めるか--教材" data-for="5-どう始めるか--教材">教材</a></li><li class="depth-3"><a href="#5-どう始めるか--この記事の例を自分で動かす" data-for="5-どう始めるか--この記事の例を自分で動かす">この記事の例を自分で動かす</a></li><li class="depth-3"><a href="#5-どう始めるか--試験との関連--韓国の情報セキュリティ技師試験" data-for="5-どう始めるか--試験との関連--韓国の情報セキュリティ技師試験">試験との関連 — 韓国の情報セキュリティ技師試験</a></li><li class="depth-3"><a href="#5-どう始めるか--形式手法formal-methods" data-for="5-どう始めるか--形式手法formal-methods">形式手法（Formal Methods）</a></li><li class="depth-3"><a href="#5-どう始めるか--ccコモンクライテリアeal7" data-for="5-どう始めるか--ccコモンクライテリアeal7">CC（コモンクライテリア）EAL7</a></li><li class="depth-3"><a href="#5-どう始めるか--アクセス制御ポリシーの検証" data-for="5-どう始めるか--アクセス制御ポリシーの検証">アクセス制御ポリシーの検証</a></li><li class="depth-3"><a href="#5-どう始めるか--構成管理" data-for="5-どう始めるか--構成管理">構成管理</a></li><li class="depth-2"><a href="#まとめ" data-for="まとめ">まとめ</a></li><li class="depth-2"><a href="#参考資料" data-for="参考資料">参考資料</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>

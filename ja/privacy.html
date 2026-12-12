@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja-JP">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>プライバシーポリシー · セキュリティ猫</title>
+  <meta name="description" content="セキュリティ猫ブログが扱う個人情報と、その保護方法の説明です。">
+  <link rel="canonical" href="https://secu-cat.com/ja/privacy">
+  <meta property="og:site_name" content="セキュリティ猫">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="プライバシーポリシー">
+  <meta property="og:url" content="https://secu-cat.com/ja/privacy">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://secu-cat.com/ja/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="セキュリティ猫ブログが扱う個人情報と、その保護方法の説明です。">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/ja/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ%20UDGothic%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/ja/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="セキュリティ猫" href="https://secu-cat.com/ja/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/privacy"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/privacy"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/privacy"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/privacy"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../ko/privacy" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore>한국어</a><span aria-hidden="true">·</span><a href="../en/privacy" hreflang="en" lang="en" data-lang="en" data-router-ignore>English</a><span aria-hidden="true">·</span><a href="../ja/privacy" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore aria-current="true">日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/ja/">セキュリティ猫</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="記事一覧" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/ja/search.json" data-empty="該当する記事はありません。">
+        <input type="search" placeholder="検索" aria-label="検索" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="ライト · ダーク" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="記事一覧">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/ja/posts">すべて見る</a>
+  <details class="folder">
+    <summary>AIエージェント</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update">Anthropic、アラインメントとAI R&amp;Dのリスク評価を引き上げ</a></li>
+      <li><a href="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory">「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>暗号</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration">RSAを使っている人のための耐量子暗号（PQC）移行ガイド</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>形式検証</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/formal-verification/why-learn-lean">Lean を学ぶ理由：法の抜け穴まで証明する時代</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>セキュリティ動向</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir">閉域網のAIはオープンモデルで、パランティアはその上に</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack">LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/security-news-november-december-2026">最近のセキュリティ動向（2026年11月〜12月初め）</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/ja/tags">タグ</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/ja/">ホーム</a></nav>
+<h1 class="article-title">プライバシーポリシー</h1>
+<div class="plain-page">
+<p>セキュリティ猫（secu-cat.com、以下「ブログ」）は個人が運営するブログです。<br />
+韓国の個人情報保護法に沿って、ブログが扱う個人情報と保護方法を説明します。<br />
+韓国語版を正本とします。</p>
+<p>施行日：2026年12月11日</p>
+<h2 id="1-xi-uge-ren-qing-bao-tomu-de">1. 扱う個人情報と目的</h2>
+<h3 id="komento-kakaoroguin">コメント（カカオログイン）</h3>
+<p>コメントを書くにはカカオでログインする必要があります。<br />
+カカオの同意画面で同意した項目だけを受け取ります。</p>
+<table><thead><tr><th>項目</th><th>目的</th></tr></thead><tbody>
+<tr><td data-label="項目">カカオ会員番号</td><td data-label="目的">自分のコメントの区別、削除、連続投稿の制限（スパム対策）</td></tr>
+<tr><td data-label="項目">カカオのニックネーム</td><td data-label="目的">投稿者名の表示</td></tr>
+<tr><td data-label="項目">コメント内容、投稿時刻、投稿先の記事</td><td data-label="目的">コメントの掲載</td></tr>
+</tbody></table>
+<p>メールアドレス、電話番号、プロフィール写真、性別、誕生日などは受け取りません。<br />
+カカオが発行するアクセストークンは、ニックネームを読むために一度だけ使い、すぐに破棄します。<br />
+コメントサーバーは IP アドレスを保存しません。</p>
+<h3 id="fang-wen-tong-ji">訪問統計</h3>
+<p>どの記事がどれだけ読まれているかを知るため、GoatCounter で訪問統計を取っています。<br />
+ページのアドレスとタイトル、参照元、画面の幅、ブラウザと OS の種類、国が使われます。<br />
+Cookie は使わず、GoatCounter は IP アドレスを保存しないとしています。<br />
+統計は運営者だけが見ます。</p>
+<h3 id="guang-gao-google-adsense">広告（Google AdSense）</h3>
+<p>ブログの運営費のため、Google AdSense の広告を掲載しています。<br />
+Google などの第三者配信事業者は Cookie を使用して、読者がこのブログや他のウェブサイトを過去に訪問した記録に基づいて広告を配信します。<br />
+Google は広告 Cookie を使用することにより、読者がこのブログや他のサイトにアクセスした際の情報に基づいて、読者に広告を配信できます。<br />
+このとき使われる情報（Cookie の識別子、IP アドレス、ブラウザの情報、閲覧したページなど）は、運営者ではなく Google が収集・処理します。<br />
+運営者がこの情報を受け取ったり見たりすることはありません。<br />
+詳しくは <a rel="external" href="https://policies.google.com/technologies/partner-sites?hl=ja">Google によるパートナーサイトの情報の使用方法</a> をご覧ください。</p>
+<h2 id="2-ge-ren-qing-bao-noliu-re">2. 個人情報の流れ</h2>
+<svg class="dataflow" viewBox="0 0 420 800" role="img" aria-labelledby="df-title" xmlns="http://www.w3.org/2000/svg">
+<title id="df-title">個人情報の流れと暗号化の場所</title>
+<style>.dataflow{display:block;width:100%;max-width:480px;margin:1.2rem auto;font-family:inherit}.df-box{fill:var(--light);stroke:var(--gray);stroke-width:1.4}.df-key{fill:var(--light);stroke:var(--secondary);stroke-width:1.4;stroke-dasharray:5 4}.df-srv{fill:var(--light);stroke:var(--secondary);stroke-width:2}.df-algo{fill:var(--highlight);stroke:var(--secondary);stroke-width:1}.df-dash{stroke-dasharray:5 4}.df-line{fill:none;stroke:var(--gray);stroke-width:1.4}.df-kline{fill:none;stroke:var(--secondary);stroke-width:1.4;stroke-dasharray:5 4}.df-t{fill:var(--dark);font-size:15px;font-weight:600}.df-s{fill:var(--gray);font-size:12px}.df-r{fill:var(--darkgray);font-size:13px}.df-a{fill:var(--secondary);font-size:12.5px;font-weight:700}.df-c{fill:var(--gray);font-size:11.5px}.df-n{fill:var(--dark);font-size:13px;font-weight:700}.df-l{fill:var(--secondary);font-size:11.5px;font-weight:600}.df-h{fill:var(--dark);font-size:14px;font-weight:700}.df-head{fill:var(--gray)}</style>
+<defs><marker id="df-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="df-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="df-h" x="10" y="20">コメントを書くとき</text>
+<rect class="df-box" x="130" y="32" width="160" height="48" rx="8"/><text class="df-t" x="210.0" y="52.5" text-anchor="middle">読者のブラウザ</text><text class="df-s" x="210.0" y="69.5" text-anchor="middle">スマホ・PC</text>
+<rect class="df-box" x="10" y="128" width="150" height="48" rx="8"/><text class="df-t" x="85.0" y="148.5" text-anchor="middle">カカオログイン</text><text class="df-s" x="85.0" y="165.5" text-anchor="middle">kauth.kakao.com</text>
+<path class="df-line" d="M150,80 L102,124" marker-end="url(#df-arrow)"/>
+<text class="df-n" x="70" y="98" text-anchor="middle">①</text>
+<text class="df-l" x="70" y="112" text-anchor="middle">TLS 1.3</text>
+<path class="df-line" d="M85,176 L85,206" marker-end="url(#df-arrow)"/>
+<text class="df-l" x="92" y="192">② TLS 1.3</text>
+<text class="df-c" x="92" y="205">会員番号・ニックネーム</text>
+<path class="df-line" d="M270,80 L300,206" marker-end="url(#df-arrow)"/>
+<text class="df-l" x="296" y="118">③ TLS 1.3</text>
+<text class="df-c" x="304" y="132">コメント</text>
+<rect class="df-srv" x="10" y="210" width="400" height="214" rx="10"/>
+<text class="df-t" x="210" y="236" text-anchor="middle">コメントサーバー · Cloudflare Workers</text>
+<text class="df-s" x="210" y="256" text-anchor="middle">保存する前に、ここで暗号化します</text>
+<text class="df-c" x="26" y="284">個人情報</text>
+<text class="df-c" x="224" y="284" text-anchor="middle">アルゴリズム</text>
+<text class="df-c" x="310" y="284">結果</text>
+<text class="df-r" x="26" y="311">カカオ会員番号</text><path class="df-line" d="M140,306 L156,306" marker-end="url(#df-arrow)"/><rect class="df-algo" x="160" y="294" width="128" height="24" rx="12"/><text class="df-a" x="224" y="311" text-anchor="middle">HMAC-SHA-256</text><path class="df-line" d="M292,306 L306,306" marker-end="url(#df-arrow)"/><text class="df-r" x="310" y="311">ハッシュ</text>
+<text class="df-r" x="26" y="345">ニックネーム</text><path class="df-line" d="M140,340 L156,340" marker-end="url(#df-arrow)"/><rect class="df-algo" x="160" y="328" width="128" height="24" rx="12"/><text class="df-a" x="224" y="345" text-anchor="middle">AES-256-GCM</text><path class="df-line" d="M292,340 L306,340" marker-end="url(#df-arrow)"/><text class="df-r" x="310" y="345">暗号文</text>
+<text class="df-r" x="26" y="379">コメント内容</text><path class="df-line" d="M140,374 L156,374" marker-end="url(#df-arrow)"/><rect class="df-algo" x="160" y="362" width="128" height="24" rx="12"/><text class="df-a" x="224" y="379" text-anchor="middle">AES-256-GCM</text><path class="df-line" d="M292,374 L306,374" marker-end="url(#df-arrow)"/><text class="df-r" x="310" y="379">暗号文</text>
+<text class="df-r" x="26" y="413">ログイン情報</text><path class="df-line" d="M140,408 L156,408" marker-end="url(#df-arrow)"/><rect class="df-algo" x="160" y="396" width="128" height="24" rx="12"/><text class="df-a" x="224" y="413" text-anchor="middle">AES-256-GCM</text><path class="df-line" d="M292,408 L306,408" marker-end="url(#df-arrow)"/><text class="df-r" x="310" y="413">Cookie 暗号文</text>
+<rect class="df-key" x="10" y="470" width="190" height="80" rx="8"/><text class="df-t" x="105.0" y="498.0" text-anchor="middle">暗号鍵</text><text class="df-s" x="105.0" y="515.0" text-anchor="middle">Cloudflare のシークレット 2つ</text><text class="df-s" x="105.0" y="532.0" text-anchor="middle">HKDF-SHA-256 → 用途別の鍵 3つ</text>
+<path class="df-kline" d="M105,470 L105,428" marker-end="url(#df-arrow)"/>
+<rect class="df-box" x="220" y="470" width="190" height="80" rx="8"/><text class="df-t" x="315.0" y="489.5" text-anchor="middle">コメント DB</text><text class="df-s" x="315.0" y="506.5" text-anchor="middle">Cloudflare D1</text><text class="df-s" x="315.0" y="523.5" text-anchor="middle">ハッシュと暗号文だけ保存</text><text class="df-s" x="315.0" y="540.5" text-anchor="middle">+ ストレージ暗号化</text>
+<path class="df-line" d="M315,424 L315,466" marker-end="url(#df-arrow)"/>
+<text class="df-n" x="322" y="450">④</text>
+<text class="df-s" x="210" y="572" text-anchor="middle">Cookie の暗号文はブラウザに保存 (HttpOnly・Secure)</text>
+<line class="df-line df-dash" x1="10" y1="586" x2="410" y2="586"/>
+<text class="df-h" x="10" y="612">ページを開くとき</text>
+<rect class="df-box" x="130" y="624" width="160" height="40" rx="8"/><text class="df-t" x="210.0" y="649.0" text-anchor="middle">読者のブラウザ</text>
+<rect class="df-box" x="10" y="708" width="125" height="50" rx="8"/><text class="df-t" x="72.5" y="729.5" text-anchor="middle">GitHub Pages</text><text class="df-s" x="72.5" y="746.5" text-anchor="middle">ページ</text>
+<rect class="df-box" x="147.5" y="708" width="125" height="50" rx="8"/><text class="df-t" x="210.0" y="729.5" text-anchor="middle">Google Fonts</text><text class="df-s" x="210.0" y="746.5" text-anchor="middle">フォント</text>
+<rect class="df-box" x="285" y="708" width="125" height="50" rx="8"/><text class="df-t" x="347.5" y="729.5" text-anchor="middle">GoatCounter</text><text class="df-s" x="347.5" y="746.5" text-anchor="middle">訪問統計</text>
+<path class="df-line" d="M180,664 L74,704" marker-end="url(#df-arrow)"/>
+<path class="df-line" d="M210,664 L210,704" marker-end="url(#df-arrow)"/>
+<path class="df-line" d="M240,664 L346,704" marker-end="url(#df-arrow)"/>
+<text class="df-l" x="216" y="690">TLS 1.3</text>
+<text class="df-s" x="210" y="786" text-anchor="middle">運営者のパソコンはどの経路にもありません。</text>
+</svg>
+<ol>
+<li>読者がカカオでログインします。</li>
+<li>カカオがコメントサーバーに会員番号とニックネームを伝えます。</li>
+<li>書いたコメントがコメントサーバーに直接届きます。</li>
+<li>コメントサーバーが保存する前に暗号化し、データベースに入れます。</li>
+</ol>
+<p>①〜③はすべて TLS 1.3（HTTPS）で通信中に暗号化されます。<br />
+④で使うアルゴリズムは次のとおりです。</p>
+<ul>
+<li><strong>カカオ会員番号</strong><br />
+HMAC-SHA-256 でハッシュします。<br />
+同じ人かどうかは分かりますが、元の番号には戻せません。</li>
+<li><strong>ニックネーム、コメント内容</strong><br />
+AES-256-GCM で暗号化します。<br />
+値ごとに新しい乱数（IV）を使うので、同じ内容でも毎回違う暗号文になります。</li>
+<li><strong>ログイン情報</strong><br />
+AES-256-GCM で暗号化した Cookie として、読者のブラウザにだけ保存します。</li>
+</ul>
+<p>暗号鍵は、Cloudflare のシークレット2つから HKDF-SHA-256 で用途別の鍵3つ（データ、会員番号、Cookie）を作って使います。<br />
+鍵はデータベースとは別に保管するので、データベースだけが漏れても内容は読めません。<br />
+データベースは Cloudflare によってストレージでも暗号化されます。<br />
+ページを開くと、GitHub（ページ）、Google（フォント、広告）、GoatCounter（訪問統計）にそれぞれ TLS で要求が送られます。<br />
+運営者のパソコンはどの経路も通りません。</p>
+<h2 id="3-chu-li-nogen-ju">3. 処理の根拠</h2>
+<p>コメントの情報は、カカオの同意画面で得た本人の同意に基づいて扱います。<br />
+訪問統計は、個人を特定できない形でのみ扱います。<br />
+広告は Google が自社のポリシーに従って扱い、読者は9の方法でパーソナライズド広告を無効にできます。</p>
+<h2 id="4-bao-cun-qi-jian-toxue-chu">4. 保存期間と削除</h2>
+<ul>
+<li><strong>コメント</strong><br />
+投稿者または運営者が削除するまで保存し、削除するとデータベースからすぐに消します。<br />
+ただし、サービス提供者（Cloudflare）の復元用の記録に最大30日（現在のプランでは7日）残り、その後自動で消えます。</li>
+<li><strong>ログイン Cookie</strong><br />
+ログインから30日後、またはログアウトで消えます。</li>
+<li><strong>訪問統計</strong><br />
+GoatCounter のポリシーに従います。</li>
+</ul>
+<h2 id="5-an-hao-hua-toan-quan-dui-ce">5. 暗号化と安全対策</h2>
+<p>コメントの個人情報は、データベースに保存する前に暗号化します。</p>
+<table><thead><tr><th>項目</th><th>保存方法</th></tr></thead><tbody>
+<tr><td data-label="項目">カカオ会員番号</td><td data-label="保存方法">秘密鍵を使った HMAC-SHA-256 ハッシュ。元の番号には戻せません。</td></tr>
+<tr><td data-label="項目">ニックネーム</td><td data-label="保存方法">AES-256-GCM で暗号化</td></tr>
+<tr><td data-label="項目">コメント内容</td><td data-label="保存方法">AES-256-GCM で暗号化</td></tr>
+<tr><td data-label="項目">ログイン Cookie</td><td data-label="保存方法">AES-256-GCM で暗号化、HttpOnly・Secure・SameSite=Lax</td></tr>
+</tbody></table>
+<p>暗号鍵はデータベースとは別に保管します。<br />
+データベースはサービス提供者によっても保存時に暗号化されます。<br />
+通信はすべて HTTPS で暗号化されます。<br />
+ほかのサイトから送られたコメントの投稿・削除の要求は拒否します。</p>
+<h2 id="6-di-san-zhe-henoti-gong">6. 第三者への提供</h2>
+<p>ブログは個人情報を第三者に提供しません。<br />
+コメントに表示されるニックネームと内容は、すべての訪問者が見られます。</p>
+<h2 id="7-wei-tuo-toguo-wai-yi-zhuan">7. 委託と国外移転</h2>
+<p>ブログの運営に次のサービスを使うため、一部の情報は韓国の外で処理されます。</p>
+<table><thead><tr><th>受け取る先（国）</th><th>情報</th><th>目的</th><th>時期・方法</th></tr></thead><tbody>
+<tr><td data-label="受け取る先（国）">Cloudflare, Inc.（米国）</td><td data-label="情報">コメント情報（暗号化済み）、コメントサーバーのアクセス記録</td><td data-label="目的">コメントサーバーとデータベースの運営</td><td data-label="時期・方法">コメントを読み書きするとき、ネットワーク経由</td></tr>
+<tr><td data-label="受け取る先（国）">GoatCounter（国外）</td><td data-label="情報">訪問統計の項目</td><td data-label="目的">訪問統計</td><td data-label="時期・方法">ページを開いたとき、ネットワーク経由</td></tr>
+<tr><td data-label="受け取る先（国）">GitHub, Inc.（米国）</td><td data-label="情報">ブログのアクセス記録</td><td data-label="目的">ブログの配信</td><td data-label="時期・方法">ページを開いたとき、ネットワーク経由</td></tr>
+<tr><td data-label="受け取る先（国）">Google LLC（米国）</td><td data-label="情報">フォント要求の記録</td><td data-label="目的">フォント（Google Fonts）の提供</td><td data-label="時期・方法">ページを開いたとき、ネットワーク経由</td></tr>
+<tr><td data-label="受け取る先（国）">Google LLC（米国）</td><td data-label="情報">広告 Cookie、IP アドレス、ブラウザの情報、閲覧したページ</td><td data-label="目的">広告（Google AdSense）の配信と測定</td><td data-label="時期・方法">ページを開いたとき、ネットワーク経由</td></tr>
+</tbody></table>
+<p>保存期間は各サービスのポリシーに従い、コメント情報は4のとおりです。<br />
+国外移転を望まない場合は、コメントを書かないでください。<br />
+ページを開くだけでも GitHub と Google にアクセス記録が残ります。</p>
+<p>カカオログインそのものは株式会社カカオが、同社のプライバシーポリシーに従って処理します。</p>
+<h2 id="8-cookie-toburauzanobao-cun-ling-yu">8. Cookie とブラウザの保存領域</h2>
+<table><thead><tr><th>名前</th><th>場所</th><th>用途</th><th>期間</th></tr></thead><tbody>
+<tr><td data-label="名前"><code>sc_session</code></td><td data-label="場所">comments.secu-cat.com の Cookie</td><td data-label="用途">コメント用のログイン維持（暗号化）</td><td data-label="期間">30日</td></tr>
+<tr><td data-label="名前"><code>sc_state</code></td><td data-label="場所">comments.secu-cat.com の Cookie</td><td data-label="用途">カカオログインの偽造防止（暗号化）</td><td data-label="期間">10分</td></tr>
+<tr><td data-label="名前"><code>theme</code></td><td data-label="場所">ブラウザの保存領域</td><td data-label="用途">ライト・ダーク表示の設定</td><td data-label="期間">消すまで</td></tr>
+<tr><td data-label="名前"><code>skipgc</code></td><td data-label="場所">ブラウザの保存領域</td><td data-label="用途">訪問統計から外す設定（任意）</td><td data-label="期間">消すまで</td></tr>
+</tbody></table>
+<p>上記のほか、Google AdSense が広告の配信と測定のために、Google や広告パートナーの Cookie を保存することがあります。<br />
+その種類と期間は Google のポリシーに従います。<br />
+Cookie を拒否しても、コメント用のログインが使えないだけで、記事は読めます。</p>
+<h2 id="9-ben-ren-noquan-li">9. 本人の権利</h2>
+<ul>
+<li><strong>コメントの削除</strong><br />
+ログインして自分のコメントの「削除」を押すと、すぐに消えます。</li>
+<li><strong>カカオとの連携解除</strong><br />
+カカオトーク → 設定 → カカオアカウント → 連携サービス管理 で「보안하는 고양이」の連携を解除できます。<br />
+解除しても書いたコメントは残るので、先にコメントを削除してください。</li>
+<li><strong>訪問統計から外す</strong><br />
+<a href="/ja/#toggle-goatcounter">このリンク</a>を押すと、そのブラウザの訪問は数えません。<br />
+結果はポップアップでお知らせします。<br />
+もう一度数えるようにするには、同じリンクをもう一度押してください。<br />
+設定はリンクを押したブラウザだけに効くので、端末やブラウザごとに押してください。</li>
+<li><strong>パーソナライズド広告を無効にする</strong><br />
+<a rel="external" href="https://adssettings.google.com">Google 広告設定</a>でパーソナライズド広告を無効にできます。<br />
+他の配信事業者のパーソナライズド広告は <a rel="external" href="https://www.aboutads.info/choices/">www.aboutads.info</a> で無効にできます。<br />
+ブラウザで Cookie を拒否すると広告 Cookie も保存されず、記事はそのまま読めます。</li>
+<li><strong>その他の要求</strong><br />
+閲覧、訂正、削除、処理停止は、下の連絡先にご連絡ください。<br />
+本人確認のうえ、速やかに対応します。</li>
+</ul>
+<h2 id="10-14sui-wei-man-nofang">10. 14歳未満の方</h2>
+<p>ブログは14歳未満の方のコメントを受け付けません。</p>
+<h2 id="11-lian-luo-xian">11. 連絡先</h2>
+<ul>
+<li>個人情報保護責任者：ブログ運営者（セキュリティ猫）</li>
+<li>連絡先：<a rel="external" href="https://github.com/secu-cat">GitHub @secu-cat</a></li>
+</ul>
+<p>韓国の個人情報侵害申告センター（privacy.kisa.or.kr、118）や個人情報紛争調整委員会（www.kopico.go.kr、1833-6972）にも相談できます。</p>
+<h2 id="12-bian-geng">12. 変更</h2>
+<p>このポリシーを変更するときは、このページで内容と施行日をお知らせします。</p>
+
+</div>
+
+    <footer>© 2026 セキュリティ猫 · <a href="https://secu-cat.com/ja/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/ja/privacy">プライバシーポリシー</a></footer>
+  </main>
+  <aside class="sidebar right"></aside>
+</div>
+</body>
+</html>

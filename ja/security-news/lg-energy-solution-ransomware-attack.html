@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ja-JP">
+<head><meta name="darkreader-lock">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(_){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("saved-theme",t)})()</script>
+  <title>LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）</title>
+  <meta name="description" content="LGエナジーソリューションへのランサムウェアとみられる攻撃と世界の生産停止(2026年12月)を、確認された事実だけで整理。">
+  <link rel="canonical" href="https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack">
+  <meta property="og:site_name" content="セキュリティ猫">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）">
+  <meta property="og:url" content="https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://secu-cat.com/ja/index-og-image.webp">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:description" content="LGエナジーソリューションへのランサムウェアとみられる攻撃と世界の生産停止(2026年12月)を、確認された事実だけで整理。">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）","description":"LGエナジーソリューションへのランサムウェアとみられる攻撃と世界の生産停止(2026年12月)を、確認された事実だけで整理。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"ja","url":"https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack","mainEntityOfPage":"https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack","image":"https://secu-cat.com/ja/index-og-image.webp","keywords":["セキュリティ動向","ランサムウェア"],"author":{"@type":"Person","name":"セキュリティ猫","url":"https://secu-cat.com/ja/"}}</script>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://secu-cat.com/ja/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ%20UDGothic%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C600%3B1%2C700&family=JetBrains%20Mono%3Awght%40400%3B600&display=swap">
+  <link rel="stylesheet" href="https://secu-cat.com/ja/style.css?h=275a1b56df780af40e17">
+  <link rel="alternate" type="application/rss+xml" title="セキュリティ猫" href="https://secu-cat.com/ja/index.xml">
+  <script>window.goatcounter={endpoint:"https://secu-cat.goatcounter.com/count"}</script>
+  <script src="/gc-count.js?v=f27f0536" defer></script>
+  <script src="/search.js?v=86973dd8" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){try{goatcounter.count()}catch(_){}})</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6401702895330808" crossorigin="anonymous"></script>
+<link rel="alternate" hreflang="ko" href="https://secu-cat.com/ko/03.-%EB%B3%B4%EC%95%88-%EB%8F%99%ED%96%A5/2026-12-07-lg%EC%97%90%EB%84%88%EC%A7%80%EC%86%94%EB%A3%A8%EC%85%98-%EB%9E%9C%EC%84%AC%EC%9B%A8%EC%96%B4-%EA%B3%B5%EA%B2%A9"/><link rel="alternate" hreflang="en" href="https://secu-cat.com/en/security-news/lg-energy-solution-ransomware-attack"/><link rel="alternate" hreflang="ja" href="https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack"/><link rel="alternate" hreflang="x-default" href="https://secu-cat.com/en/security-news/lg-energy-solution-ransomware-attack"/><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-switch a");if(a){try{localStorage.setItem("lang",a.dataset.lang)}catch(_){}}},true)</script><script src="/toc-current.js?v=35c6d698" defer></script><script src="/chart-frames.js?v=e20e2628" defer></script><script src="/reading.js?v=fa25af6d" defer></script></head>
+<body class=""><nav class="lang-switch" aria-label="Language"><a href="../../ko/03.-%EB%B3%B4%EC%95%88-%EB%8F%99%ED%96%A5/2026-12-07-lg%EC%97%90%EB%84%88%EC%A7%80%EC%86%94%EB%A3%A8%EC%85%98-%EB%9E%9C%EC%84%AC%EC%9B%A8%EC%96%B4-%EA%B3%B5%EA%B2%A9" hreflang="ko" lang="ko" data-lang="ko" data-router-ignore>한국어</a><span aria-hidden="true">·</span><a href="../../en/security-news/lg-energy-solution-ransomware-attack" hreflang="en" lang="en" data-lang="en" data-router-ignore>English</a><span aria-hidden="true">·</span><a href="../../ja/security-news/lg-energy-solution-ransomware-attack" hreflang="ja" lang="ja" data-lang="ja" data-router-ignore aria-current="true">日本語</a></nav>
+<div class="page">
+  <aside class="sidebar left">
+    <h2 class="page-title"><a href="https://secu-cat.com/ja/">セキュリティ猫</a></h2>
+    <div class="tools">
+      <button class="theme-toggle explorer-toggle" type="button" aria-label="記事一覧" onclick="this.closest('.sidebar').classList.toggle('open')">☰</button>
+      <div class="search" data-index="https://secu-cat.com/ja/search.json" data-empty="該当する記事はありません。">
+        <input type="search" placeholder="検索" aria-label="検索" autocomplete="off">
+        <ul class="search-results"></ul>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="ライト · ダーク" onclick="var r=document.documentElement,t=r.getAttribute('saved-theme')==='dark'?'light':'dark';r.setAttribute('saved-theme',t);try{localStorage.setItem('theme',t)}catch(_){}">◐</button>
+    </div><nav class="explorer" aria-label="記事一覧">
+  <a class="explorer-top explorer-all" href="https://secu-cat.com/ja/posts">すべて見る</a>
+  <details class="folder">
+    <summary>AIエージェント</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/ai-agents/anthropic-risk-report-update">Anthropic、アラインメントとAI R&amp;Dのリスク評価を引き上げ</a></li>
+      <li><a href="https://secu-cat.com/ja/ai-agents/agent-techniques-instead-of-software-factory">「ソフトウェアファクトリー」の代わりに：エージェントの結果を良くする具体的な技法</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>暗号</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/cryptography/rsa-to-post-quantum-cryptography-migration">RSAを使っている人のための耐量子暗号（PQC）移行ガイド</a></li>
+    </ul>
+  </details>
+  <details class="folder">
+    <summary>形式検証</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/formal-verification/why-learn-lean">Lean を学ぶ理由：法の抜け穴まで証明する時代</a></li>
+    </ul>
+  </details>
+  <details class="folder" open>
+    <summary>セキュリティ動向</summary>
+    <ul>
+      <li><a href="https://secu-cat.com/ja/security-news/air-gapped-ai-open-models-palantir">閉域網のAIはオープンモデルで、パランティアはその上に</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/lg-energy-solution-ransomware-attack" aria-current="page">LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）</a></li>
+      <li><a href="https://secu-cat.com/ja/security-news/security-news-november-december-2026">最近のセキュリティ動向（2026年11月〜12月初め）</a></li>
+    </ul>
+  </details>
+  <a class="explorer-top" href="https://secu-cat.com/ja/tags">タグ</a>
+</nav>
+  </aside>
+  <main class="center">
+    
+<nav class="breadcrumbs"><a href="https://secu-cat.com/ja/">ホーム</a> › <a href="https://secu-cat.com/ja/security-news/">セキュリティ動向</a></nav>
+<h1 class="article-title">LGエナジーソリューションのランサムウェア攻撃まとめ（2026年12月）</h1>
+<p class="content-meta"><time datetime="2026-12-07">2026-12-07</time>, 6分で読めます</p>
+<ul class="tags"><li><a href="https://secu-cat.com/ja/tags/セキュリティ動向">#セキュリティ動向</a></li><li><a href="https://secu-cat.com/ja/tags/ランサムウェア">#ランサムウェア</a></li></ul>
+<article>
+<div class="callout" data-callout="summary">
+<div class="callout-title">3行まとめ</div>
+<ul>
+<li>12月6日未明、LGエナジーソリューションがランサムウェアとみられるサイバー攻撃を受けた。</li>
+<li>同社は国内外のシステムを遮断し、<strong>世界中の工場で生産を止めた</strong>。</li>
+<li>同じ日にLG CNSが一部系列会社のクラウドPCで侵入の痕跡を見つけ、LG電子・LGディスプレイ・LGイノテックも予防措置に入った。</li>
+</ul>
+</div>
+<div class="callout" data-callout="warning">
+<div class="callout-title">注意</div>
+<ul>
+<li>12月7日午後（韓国時間）までの報道から<strong>事実だけを選び、自分の言葉で書き直した記事</strong>。</li>
+<li>報道記事の文章はそのまま使っておらず、原文は末尾の出典リンクから読める。</li>
+<li>事件は進行中で、内容が変わる可能性がある。</li>
+<li>攻撃グループ、身代金の要求、ランサムウェアの種類は<strong>まだ公式に確認されていない</strong>。</li>
+<li>（未確認）と書いたものは海外のまとめサイトにだけ出ている内容。</li>
+</ul>
+</div>
+<hr />
+<h2 id="1-タイムライン">1. タイムライン</h2>
+<p>2日間で何がいつ止まったかを一目で見た図。バーにマウスを重ねるかタップすると時刻が出る。</p>
+<iframe class="ztd-chart-frame" src="/charts/lg-timeline.ja.html?v=c359b930" title="LGエナジーソリューション ランサムウェアの経緯" loading="lazy" style="width:100%;height:380px;border:0;display:block"></iframe>
+<h2 id="2-会社の発表">2. 会社の発表</h2>
+<ul>
+<li><strong id="2-会社の発表--まず被害拡大を止めた">まず被害拡大を止めた</strong><br />
+国内外のシステムを先に遮断した。<br />
+工場の生産停止は攻撃そのものより、<strong>自らネットワークを切った結果</strong>に近い。</li>
+<li><strong id="2-会社の発表--対策は済んだという立場">対策は済んだという立場</strong><br />
+会社の説明では、侵入への対策を用意し、すでに全システムに適用した。（ZDNet）</li>
+<li><strong id="2-会社の発表--工場は一つずつ戻す">工場は一つずつ戻す</strong><br />
+セキュリティ点検と現場の安全確認が終わり次第、<strong>法人単位で順番に</strong>稼働を再開する計画。（公示、聯合ニュース）</li>
+<li><strong id="2-会社の発表--調査はまだ続いている">調査はまだ続いている</strong><br />
+緊急対応は昼夜を問わず続いており、侵入経路や被害の規模、業績への影響はまだ調査中。（聯合ニュース）</li>
+</ul>
+<div class="callout" data-callout="note">
+<div class="callout-title" id="2-会社の発表--まだ分からないこと">まだ分からないこと</div>
+<ul>
+<li>どのランサムウェアか、どのグループか、身代金を要求されたか</li>
+<li>データが外部に持ち出されたか（最近のランサムウェアは<strong>暗号化の前にデータを盗む二重恐喝</strong>が基本）</li>
+<li>11/27の流出と12/6の攻撃がつながっているか（会社が関連性を確認中）</li>
+</ul>
+</div>
+<h2 id="3-lg系列会社の状況">3. LG系列会社の状況</h2>
+<table><thead><tr><th>会社</th><th>状況（12/7の報道時点）</th></tr></thead><tbody>
+<tr><td data-label="会社">LGエナジーソリューション</td><td data-label="状況（12/7の報道時点）">全世界で生産停止、再開時期は未定</td></tr>
+<tr><td data-label="会社">LG CNS</td><td data-label="状況（12/7の報道時点）">系列会社のクラウドPCで侵入の痕跡を検知して遮断。個人情報・顧客情報の流出は現時点で確認されていない。自社と一部系列会社のシステムは復旧</td></tr>
+<tr><td data-label="会社">LG電子</td><td data-label="状況（12/7の報道時点）">社内クラウドPCを停止し、ローカルPCでの業務に切り替え。システム障害ではなく予防措置と説明</td></tr>
+<tr><td data-label="会社">LGディスプレイ</td><td data-label="状況（12/7の報道時点）">週末に異常な侵入の試み → 緊急防御措置の後、社内ネットワークを再稼働</td></tr>
+<tr><td data-label="会社">LGイノテック</td><td data-label="状況（12/7の報道時点）">社内クラウドPCへの接続を一時停止（予防措置）</td></tr>
+<tr><td data-label="会社">LGユープラス</td><td data-label="状況（12/7の報道時点）">特に異常なし</td></tr>
+</tbody></table>
+<p>LG CNSはグループのITを担う会社。系列会社が<strong>同じクラウドPC（VDI）環境を共有している</strong>ため、一社が破られると他社に広がるおそれがあり、グループ全体で一斉に門を閉じたとみられる。（報道をもとにした筆者の解釈）</p>
+<h2 id="4-なぜ工場まで止めたのか">4. なぜ工場まで止めたのか</h2>
+<p>ランサムウェアは最初に入り込んだPC一台では終わらない。社内ネットワークを動き回り（<strong>横展開</strong>、lateral movement）、管理者権限を得て、バックアップやサーバーを探し出し一斉に暗号化する。</p>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="plain"><span class="giallo-l"><span>初期侵入（フィッシング・窃取したアカウント・VPNの脆弱性など）</span></span>
+<span class="giallo-l"><span>  → 内部偵察、権限昇格</span></span>
+<span class="giallo-l"><span>  → 横展開（AD、VDI、ファイルサーバー）</span></span>
+<span class="giallo-l"><span>  → データ持ち出し（二重恐喝）</span></span>
+<span class="giallo-l"><span>  → バックアップを削除してから一斉に暗号化</span></span></code></pre>
+<p>工場側（OT、運用技術）のシステムは生産計画や設備制御とつながっている。事務系ネットワーク（IT）と工場ネットワーク（OT）が完全に分かれていなければ、事務系で始まった感染が工場の設備まで届きうる。そこで同社は<strong>工場が感染する前に接続を切って生産を止める</strong>ことを選んだ。記事に引用されたセキュリティ業界の見方も同じ方向だ。遮断が遅れていれば技術資料が漏れたり、設備の制御まで危うくなったりした可能性があるという。（聯合ニュース、ZDNet）</p>
+<h2 id="5-似た事例">5. 似た事例</h2>
+<ul>
+<li><strong id="5-似た事例--colonial-pipeline米国">Colonial Pipeline（米国）</strong> · 2021年5月<br />
+DarkSideランサムウェア。感染したのは事務系ネットワークだけだったが、安全のためパイプライン全体を停止</li>
+<li><strong id="5-似た事例--jaguar-land-rover英国">Jaguar Land Rover（英国）</strong> · 2025年9月<br />
+サイバー攻撃で世界中の工場の生産が数週間止まった</li>
+<li><strong id="5-似た事例--アサヒグループ日本">アサヒグループ（日本）</strong> · 2025年9〜10月<br />
+ランサムウェアで国内の受注・出荷システムがまひ</li>
+<li><strong id="5-似た事例--lgエナジーソリューション">LGエナジーソリューション</strong> · 2026年12月<br />
+ランサムウェアとみられる攻撃、全世界で生産停止</li>
+</ul>
+<p>聯合ニュースは、韓国の大企業がハッキングで海外工場まで止めたことを異例と見た。筆者が注目するのは、一般消費者と取引しない電池のようなB2B製造業もランサムウェアの格好の標的だという点だ。工場が止まると日々の損失が大きく、身代金の圧力が強くなるからだ。KISAも今年の攻撃対象が製造・エネルギーなどに広がったと指摘している。（JKN）</p>
+<h2 id="6-確認されていない話">6. 確認されていない話</h2>
+<ul>
+<li>（未確認）海外のまとめサイトには、11/27の流出は<strong>偽造したAPI呼び出し</strong>でアカウント管理システムにアクセスしたものだという内容がある。氏名・部署・メール・内線番号が露出し、12/6の数日前に社員へパスワード変更の案内があったという。</li>
+<li>（未確認）同じサイトには、2025年11月にランサムウェアグループAkiraがLGエナジーソリューションのデータ1.7TBを盗んだと主張したという内容もある。今回の攻撃との関係は分かっていない。</li>
+<li>（未確認）被害地域として韓国のほかに中国・ポーランド・北米が挙げられているが、韓国の報道で名前が出ているのは梧倉工場だけ。</li>
+</ul>
+<h2 id="7-教訓">7. 教訓</h2>
+<ol>
+<li><strong id="7-教訓--アカウント流出は予告編かもしれない">アカウント流出は予告編かもしれない</strong>: 11/27の社員情報流出から10日で大きな攻撃が来た。関連性は未確認だが、アカウントや連絡先が流出したら<strong>パスワードのリセット、MFAの強制、標的型フィッシングへの警戒</strong>をすぐに行うべき。</li>
+<li><strong id="7-教訓--共用vdiは諸刃の剣">共用VDIは諸刃の剣</strong>: 管理しやすい分、破られると複数の会社が一緒に危険になる。系列会社ごとの分離と接続ログの監視が必要。</li>
+<li><strong id="7-教訓--itとotの分離">ITとOTの分離</strong>: 事務系の感染が工場設備に届かないようネットワークを分け、その間の経路を最小限にする。</li>
+<li><strong id="7-教訓--切り離す準備">切り離す準備</strong>: 今回のように素早く遮断するには、どのシステムをどの順で切り、どの順で戻すかを事前に決めておく必要がある。それがBCP/DRP。</li>
+<li><strong id="7-教訓--オフラインバックアップ">オフラインバックアップ</strong>: ランサムウェアはまずバックアップを消す。ネットワークから離したバックアップがあれば、身代金なしで復旧できる。</li>
+</ol>
+<div class="callout" data-callout="tip">
+<div class="callout-title" id="7-教訓--試験との関連--韓国の情報セキュリティ技師">試験との関連 — 韓国の情報セキュリティ技師</div>
+<ul>
+<li><strong id="7-教訓--bcp--drp">BCP / DRP</strong><br />
+事業継続計画と災害復旧計画。<br />
+主要指標は<strong>RTO</strong>（目標復旧時間）と<strong>RPO</strong>（目標復旧時点）。<br />
+同社は事業継続マネジメントシステムの国際規格<strong>ISO 22301</strong>の認証を本社と梧倉工場で取得している。</li>
+<li><strong id="7-教訓--侵害事故の申告">侵害事故の申告</strong><br />
+韓国の情報通信網法では、侵害事故を知ってから<strong>24時間以内に科学技術情報通信部またはKISAへ申告</strong>しなければならない。<br />
+個人情報の流出なら、個人情報保護法により<strong>72時間以内</strong>に本人への通知と個人情報保護委員会・KISAへの申告が必要。</li>
+<li><strong id="7-教訓--ランサムウェア対応の順序">ランサムウェア対応の順序</strong><br />
+感染端末の隔離（ネットワーク遮断）→ 申告 → 証拠保全（フォレンジック）→ 原因の除去 → バックアップから復旧。<br />
+<strong>すぐに電源を切るとメモリ上の証拠が消える</strong>ことも合わせて出題される。</li>
+<li><strong id="7-教訓--二重恐喝double-extortion">二重恐喝（double extortion）</strong><br />
+暗号化＋盗んだデータの公開による脅迫。</li>
+<li><strong id="7-教訓--横展開への防御">横展開への防御</strong><br />
+ネットワーク分離、最小権限、管理者アカウントの分離、EDR。</li>
+</ul>
+</div>
+<hr />
+<h2 id="出典">出典</h2>
+<p>事実確認に使った報道。報道記事の見出しの代わりに、内容を短く書いた。</p>
+<ul>
+<li><a rel="external" href="https://zdnet.co.kr/view/?no=20261207101851">ZDNet Korea、12/7（韓国語）</a> — 生産停止、対策の適用、11/27の社員情報流出</li>
+<li><a rel="external" href="https://www.segye.com/newsView/20261207507063">世界日報（聯合ニュース）、12/7（韓国語）</a> — 公示内容、会社の立場、KISAへの申告</li>
+<li><a rel="external" href="https://www.sentv.co.kr/article/view/sentv202612070143">ソウル経済TV、12/7（韓国語）</a> — LG CNS・電子・ディスプレイ・イノテック・ユープラスの状況</li>
+<li><a rel="external" href="https://www.kgnews.co.kr/news/article.html?no=922713">京畿新聞、12/7（韓国語）</a> — 公示の時刻、順次再開の方針</li>
+<li><a rel="external" href="https://www.mt.co.kr/en/industry/2026/12/06/2026120618362352341">MoneyToday英語版、12/6</a> — 第一報、11/27の流出範囲</li>
+<li><a rel="external" href="https://news.jkn.co.kr/editions/english/post/1149016">JKN英語版、12/7</a> — ISO 22301認証、KISAによる今年の動向</li>
+<li><a rel="external" href="https://newzino.com/story/lg-energy-solution-ransomware">Newzino、海外報道のまとめ</a> — （未確認）と書いた内容</li>
+</ul>
+<div class="callout" data-callout="info">
+<div class="callout-title" id="出典--この記事の著作権について">この記事の著作権について</div>
+<p>事実関係は上の報道を参考にし、文章・表・分析はすべて自分で書いた。会社の発表はそのまま引用せず要約した。記事の写真や画像は使っていない。似た事例の表と試験との関連は、公開されている一般的な知識をまとめたもの。</p>
+</div>
+
+</article>
+<section id="comments" class="comments" data-api="https://comments.secu-cat.com" data-lang="ja" data-privacy="https://secu-cat.com/ja/privacy">
+  <h2 class="comments-title">コメント</h2>
+  <script type="application/json" class="comments-t">{"all_posts":"すべて見る","backlinks":"この記事へのリンク","c_confirm_delete":"このコメントを削除しますか？","c_delete":"削除","c_empty":"まだコメントはありません。","c_load_error":"コメントを読み込めませんでした。","c_login":"カカオでログインしてコメントする","c_login_failed":"ログインできませんでした。もう一度お試しください。","c_logout":"ログアウト","c_notice":"保存するのはカカオの会員番号、ニックネーム、コメントの内容だけです。コメントを削除すると一緒に削除されます。","c_placeholder":"コメントを書いてください（1000文字まで）。","c_send_error":"コメントを投稿できませんでした。","c_signed_in":"NAMEさんとしてログインしています。","c_slow":"少し時間をおいてから投稿してください。","c_submit":"投稿","c_title":"コメント","count":"N件","explorer":"記事一覧","home":"ホーム","no_results":"該当する記事はありません。","not_found":"ページが見つかりません。","privacy":"プライバシーポリシー","read_time":"N分で読めます","search":"検索","tag_desc":"「TAG」タグが付いた記事の一覧です。セキュリティ猫ブログのTAGに関する記事を新しい順に読めます。","tagline":"セキュリティの勉強とニュースのブログ","tags":"タグ","tags_desc":"セキュリティ猫ブログで使われているすべてのタグの一覧です。タグから記事を探せます。","theme":"ライト · ダーク","toc":"目次"}</script>
+  <noscript><p class="comments-note">JavaScript</p></noscript>
+</section>
+<script src="/comments.js?v=862a6bfe" defer></script>
+<section class="backlinks">
+  <h3>この記事へのリンク</h3>
+  <ul><li><a href="https://secu-cat.com/ja/">セキュリティ猫</a></li></ul>
+</section>
+
+    <footer>© 2026 セキュリティ猫 · <a href="https://secu-cat.com/ja/index.xml">RSS</a> · <a href="https://github.com/secu-cat">GitHub</a> · <a href="https://secu-cat.com/ja/privacy">プライバシーポリシー</a></footer>
+  </main>
+  <aside class="sidebar right">
+<nav class="toc" aria-label="目次">
+  <h3>目次</h3>
+  <ul class="toc-content overflow"><li class="depth-2"><a href="#1-タイムライン" data-for="1-タイムライン">1. タイムライン</a></li><li class="depth-2"><a href="#2-会社の発表" data-for="2-会社の発表">2. 会社の発表</a></li><li class="depth-3"><a href="#2-会社の発表--まず被害拡大を止めた" data-for="2-会社の発表--まず被害拡大を止めた">まず被害拡大を止めた</a></li><li class="depth-3"><a href="#2-会社の発表--対策は済んだという立場" data-for="2-会社の発表--対策は済んだという立場">対策は済んだという立場</a></li><li class="depth-3"><a href="#2-会社の発表--工場は一つずつ戻す" data-for="2-会社の発表--工場は一つずつ戻す">工場は一つずつ戻す</a></li><li class="depth-3"><a href="#2-会社の発表--調査はまだ続いている" data-for="2-会社の発表--調査はまだ続いている">調査はまだ続いている</a></li><li class="depth-3"><a href="#2-会社の発表--まだ分からないこと" data-for="2-会社の発表--まだ分からないこと">まだ分からないこと</a></li><li class="depth-2"><a href="#3-lg系列会社の状況" data-for="3-lg系列会社の状況">3. LG系列会社の状況</a></li><li class="depth-2"><a href="#4-なぜ工場まで止めたのか" data-for="4-なぜ工場まで止めたのか">4. なぜ工場まで止めたのか</a></li><li class="depth-2"><a href="#5-似た事例" data-for="5-似た事例">5. 似た事例</a></li><li class="depth-3"><a href="#5-似た事例--colonial-pipeline米国" data-for="5-似た事例--colonial-pipeline米国">Colonial Pipeline（米国）</a></li><li class="depth-3"><a href="#5-似た事例--jaguar-land-rover英国" data-for="5-似た事例--jaguar-land-rover英国">Jaguar Land Rover（英国）</a></li><li class="depth-3"><a href="#5-似た事例--アサヒグループ日本" data-for="5-似た事例--アサヒグループ日本">アサヒグループ（日本）</a></li><li class="depth-3"><a href="#5-似た事例--lgエナジーソリューション" data-for="5-似た事例--lgエナジーソリューション">LGエナジーソリューション</a></li><li class="depth-2"><a href="#6-確認されていない話" data-for="6-確認されていない話">6. 確認されていない話</a></li><li class="depth-2"><a href="#7-教訓" data-for="7-教訓">7. 教訓</a></li><li class="depth-3"><a href="#7-教訓--アカウント流出は予告編かもしれない" data-for="7-教訓--アカウント流出は予告編かもしれない">アカウント流出は予告編かもしれない</a></li><li class="depth-3"><a href="#7-教訓--共用vdiは諸刃の剣" data-for="7-教訓--共用vdiは諸刃の剣">共用VDIは諸刃の剣</a></li><li class="depth-3"><a href="#7-教訓--itとotの分離" data-for="7-教訓--itとotの分離">ITとOTの分離</a></li><li class="depth-3"><a href="#7-教訓--切り離す準備" data-for="7-教訓--切り離す準備">切り離す準備</a></li><li class="depth-3"><a href="#7-教訓--オフラインバックアップ" data-for="7-教訓--オフラインバックアップ">オフラインバックアップ</a></li><li class="depth-3"><a href="#7-教訓--試験との関連--韓国の情報セキュリティ技師" data-for="7-教訓--試験との関連--韓国の情報セキュリティ技師">試験との関連 — 韓国の情報セキュリティ技師</a></li><li class="depth-3"><a href="#7-教訓--bcp--drp" data-for="7-教訓--bcp--drp">BCP / DRP</a></li><li class="depth-3"><a href="#7-教訓--侵害事故の申告" data-for="7-教訓--侵害事故の申告">侵害事故の申告</a></li><li class="depth-3"><a href="#7-教訓--ランサムウェア対応の順序" data-for="7-教訓--ランサムウェア対応の順序">ランサムウェア対応の順序</a></li><li class="depth-3"><a href="#7-教訓--二重恐喝double-extortion" data-for="7-教訓--二重恐喝double-extortion">二重恐喝（double extortion）</a></li><li class="depth-3"><a href="#7-教訓--横展開への防御" data-for="7-教訓--横展開への防御">横展開への防御</a></li><li class="depth-2"><a href="#出典" data-for="出典">出典</a></li><li class="depth-3"><a href="#出典--この記事の著作権について" data-for="出典--この記事の著作権について">この記事の著作権について</a></li></ul>
+</nav>
+</aside>
+</div>
+</body>
+</html>
